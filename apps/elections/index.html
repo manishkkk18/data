@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>India Votes: The Delimitation Calculator</title>
+  <meta name="description" content="Lok Sabha seats have been shared among India's states on 1971 population for fifty years. See how many people each MP represents today, and how seats would move under each redrawing scenario." />
+  <meta name="theme-color" content="#f7f5ef" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://manishkkk18.github.io/data/india/elections/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="India from data" />
+  <meta property="og:title" content="India Votes: The Delimitation Calculator" />
+  <meta property="og:description" content="Lok Sabha seats are still shared out on the 1971 census. Here is how many people each MP represents, state by state, and where seats would move if India redrew the map." />
+  <meta property="og:url" content="https://manishkkk18.github.io/data/india/elections/" />
+  <!-- Image: apps/home/public/og/elections.jpg, made by apps/home/scripts/capture.mjs. -->
+  <meta property="og:image" content="https://manishkkk18.github.io/data/india/og/elections.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Who would gain seats if India redrew its electoral map? People per MP in Rajasthan and Kerala, and seat changes for Uttar Pradesh and Tamil Nadu." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="India Votes: The Delimitation Calculator" />
+  <meta name="twitter:image" content="https://manishkkk18.github.io/data/india/og/elections.jpg" />
+  <meta name="author" content="Manish" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="css/votes.css" />
+  <link rel="preload" href="data/states.json" as="fetch" crossorigin="anonymous" />
+  <!-- Visitor counts: GoatCounter, same account as the other India-from-data pages (no cookies). -->
+  <script data-goatcounter="https://manishkukreja.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip" href="#calculator">Skip to the calculator</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <span class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" width="22" height="22"><use href="#ink" /></svg> India Votes</span>
+      <nav aria-label="Sections">
+        <a class="home-link" href="/data/india/" title="India from data: all projects"><span aria-hidden="true">←</span> All projects</a>
+        <a href="#weight">Per MP</a><a href="#calculator">Calculator</a><a href="#regions">Regions</a><a href="#method">Method</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="kicker">India from data <span class="tag">· India Votes, part 1: delimitation</span></p>
+        <h1 id="hero-title">Who would gain seats if India redrew its electoral map?</h1>
+        <p class="hero-sub">Since 1976, each state's share of Lok Sabha seats has stayed fixed on its 1971 population. Populations have grown at very different rates since then, so an MP in one state now represents far more people than an MP in another. This page shows the arithmetic: today's gaps, and how seats would move under each way of redrawing.</p>
+        <div class="stats">
+          <div class="stat">
+            <p class="label">People per MP, projected 2026</p>
+            <div class="pair">
+              <div><p class="big num" id="stat-hi">–</p><p class="unit" id="stat-hi-name"></p></div>
+              <div><p class="big num" id="stat-lo">–</p><p class="unit" id="stat-lo-name"></p></div>
+            </div>
+            <p class="cap" id="stat-gap-cap"></p>
+          </div>
+          <div class="stat">
+            <p class="label">Seats if the 543 were shared on the 2011 census</p>
+            <div class="pair">
+              <div><p class="big num" id="stat-gain">–</p><p class="unit" id="stat-gain-name"></p></div>
+              <div><p class="big num" id="stat-loss">–</p><p class="unit" id="stat-loss-name"></p></div>
+            </div>
+            <p class="cap" id="stat-move-cap"></p>
+          </div>
+        </div>
+        <aside class="status" aria-labelledby="status-title">
+          <h2 id="status-title">Where things stand <span class="asof">· 1 December 2026</span></h2>
+          <ul>
+            <li><b>The freeze.</b> The 42nd Amendment (1976) froze each state's seats on the 1971 census; the 84th Amendment (2001) extended the freeze until the figures of the first census taken after 2026 are published.</li>
+            <li><b>The 2026 bills.</b> The Constitution (131st Amendment) Bill and the Delimitation Bill, introduced on 16 April 2026, would have raised the Lok Sabha's cap to 850 (up to 815 from states, 35 from UTs) and redrawn seats on the 2011 census. PRS lists the amendment bill as negatived on 17 April 2026 and the Delimitation Bill as withdrawn on 30 November 2026. (<a href="https://prsindia.org/billtrack/the-delimitation-bill-2026">PRS</a>)</li>
+            <li><b>What comes next.</b> Census 2027 has a reference date of 1 March 2027. Once its figures are published, the freeze lapses, and the next delimitation, along with the one-third of seats reserved for women under the 106th Amendment (2023), will follow from it. PRS judges that this is unlikely to be finished before the 2029 Lok Sabha election.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="weight" class="block" aria-labelledby="weight-title">
+      <div class="wrap">
+        <p class="kicker">1 · One MP, how many people?</p>
+        <h2 id="weight-title">How many people does each state's MP represent?</h2>
+        <p class="lede" id="weight-lede"></p>
+        <div class="legend" id="weight-legend"></div>
+        <figure>
+          <div class="chart" id="weight-chart"></div>
+          <div class="tip" id="weight-tip" hidden></div>
+          <figcaption class="note">People per Lok Sabha seat with today's seats, using each year's population. States and UTs split after 1971 are shown together (Andhra Pradesh and Telangana; Jammu &amp; Kashmir and Ladakh; Dadra &amp; Nagar Haveli and Daman &amp; Diu) so all three years compare like with like. The dashed line is the all-India average for 2026.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="calculator" class="block band" aria-labelledby="calc-title">
+      <div class="wrap">
+        <p class="kicker">2 · The calculator</p>
+        <h2 id="calc-title">Redraw the Lok Sabha yourself</h2>
+        <p class="lede">Choose how many seats there are, whose population they follow, and which protections apply. Every number below is arithmetic on official population figures; none of it predicts what a Delimitation Commission would decide.</p>
+
+        <div class="controls" role="group" aria-label="Scenario">
+          <div class="ctl">
+            <span class="ctl-label" id="mode-label">Scenario</span>
+            <div class="seg" role="group" aria-labelledby="mode-label" id="mode">
+              <button type="button" data-v="same" aria-pressed="true">Keep 543 seats</button>
+              <button type="button" data-v="expand" aria-pressed="false">Expand by population</button>
+              <button type="button" data-v="uniform" aria-pressed="false">Same rise everywhere</button>
+            </div>
+          </div>
+          <div class="ctl" id="total-ctl" hidden>
+            <label class="ctl-label" for="total">Total seats <output id="total-out" class="num" for="total">815</output></label>
+            <input type="range" id="total" min="543" max="1000" step="1" value="815" />
+            <div class="presets"><button type="button" data-t="815">815 (PRS, +50%)</button><button type="button" data-t="850">850 (proposed cap)</button></div>
+          </div>
+          <div class="ctl" id="uplift-ctl" hidden>
+            <label class="ctl-label" for="uplift">Rise for every state <output id="uplift-out" class="num" for="uplift">50%</output></label>
+            <input type="range" id="uplift" min="0" max="100" step="5" value="50" />
+          </div>
+          <div class="ctl" id="base-ctl">
+            <span class="ctl-label" id="base-label">Population</span>
+            <div class="seg" role="group" aria-labelledby="base-label" id="base">
+              <button type="button" data-v="pop2011" aria-pressed="true">Census 2011</button>
+              <button type="button" data-v="pop2026" aria-pressed="false">Projected 2026</button>
+            </div>
+          </div>
+          <div class="ctl checks">
+            <label><input type="checkbox" id="keep-small" checked /> Small states and UTs keep their seats</label>
+            <label id="noloss-wrap" hidden><input type="checkbox" id="no-loss" /> No state goes below today's seats</label>
+          </div>
+        </div>
+
+        <div class="tiles" id="tiles" aria-live="polite"></div>
+
+        <div class="legend">
+          <span class="key"><span class="sw" style="background:var(--gain)"></span>Seats gained</span>
+          <span class="key"><span class="sw" style="background:var(--loss)"></span>Seats lost</span>
+          <span class="key"><span class="sw" style="background:var(--steel)"></span>Kept today's seats by rule</span>
+        </div>
+        <figure>
+          <div class="chart" id="change-chart"></div>
+          <div class="tip" id="change-tip" hidden></div>
+          <figcaption class="note" id="change-note"></figcaption>
+        </figure>
+        <details class="table-view">
+          <summary>Every state and UT (table)</summary>
+          <div class="tbl-scroll" id="calc-table"></div>
+        </details>
+      </div>
+    </section>
+
+    <section id="regions" class="block" aria-labelledby="regions-title">
+      <div class="wrap">
+        <p class="kicker">3 · North, south, east, west</p>
+        <h2 id="regions-title">How would each region's share change?</h2>
+        <p class="lede" id="regions-lede"></p>
+        <div class="legend">
+          <span class="key"><span class="sw" style="background:var(--today)"></span>Share of seats today</span>
+          <span class="key"><span class="sw" style="background:var(--accent)"></span>Share under the scenario above</span>
+        </div>
+        <div class="chart" id="region-chart"></div>
+        <div class="tip" id="region-tip" hidden></div>
+        <p class="note" id="region-note"></p>
+      </div>
+    </section>
+
+    <section class="block band next" aria-labelledby="next-title">
+      <div class="wrap">
+        <p class="kicker">Coming next in India Votes</p>
+        <h2 id="next-title">Fortresses, swing seats and votes vs seats</h2>
+        <p class="lede">The next parts map every Lok Sabha seat's history (how often it changed hands, and which seats vote with the winning side) and compare each party's share of votes with its share of seats, from Lok Dhaba's election results (TCPD, Ashoka University).</p>
+      </div>
+    </section>
+
+    <section id="method" class="block" aria-labelledby="method-title">
+      <div class="wrap method">
+        <p class="kicker">Methodology &amp; sources</p>
+        <h2 id="method-title">How this was made</h2>
+        <div class="method-grid">
+          <div>
+            <h3>Population</h3>
+            <p>1971 and 2011: Census of India, <a href="https://censusindia.gov.in/nada/index.php/catalog/43333">Table A-02, Decadal variation in population 1901–2011</a>, which gives every census on 2011 boundaries, so "1971" means the population of today's states then. 2026: the <a href="https://nhm.gov.in/New_Updates_2018/Report_Population_Projection_2019.pdf">Report of the Technical Group on Population Projections 2011–2036</a> (National Commission on Population, MoHFW), Table 21, projected population on 1 March 2026. It is a projection, not a count: Census 2027 will replace it.</p>
+          </div>
+          <div>
+            <h3>Seats</h3>
+            <p>Today's 543 seats, from the Delimitation Order of 2008, with Andhra Pradesh's 42 split 25 + 17 with Telangana in 2014 and Jammu &amp; Kashmir's 6 split 5 + 1 with Ladakh in 2019. Units split after 1971 are kept together so the three years compare like with like.</p>
+          </div>
+          <div>
+            <h3>The arithmetic</h3>
+            <p>Seats are shared in proportion to population by the largest-remainder method, and every unit gets at least one. <b>Small states and UTs keep their seats</b> applies Article 81's exception for states of 60 lakh people or fewer, and keeps the seats of UTs other than Delhi and Jammu &amp; Kashmir/Ladakh, which Parliament sets. <b>Same rise everywhere</b> multiplies each state's seats and rounds. Women's seats are one-third of each state's seats, rounded (Article 330A). The Rajya Sabha ratio uses its 245 members.</p>
+          </div>
+          <div>
+            <h3>What this is not</h3>
+            <p>A Delimitation Commission also draws constituency boundaries, reserves seats for Scheduled Castes and Tribes, and may round differently; PRS's own table, for instance, adds up to 548 rather than 543. These figures show the scale and direction of change, not a forecast. Neutral by design: no party, no prediction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- The support card (packages/support), added when the site is built. -->
+  <div class="wrap"><!--support:card--></div>
+
+  <footer class="wrap foot">
+    <p class="connect">Liked the data and visuals? <a href="/data/india/#contact">Connect with me →</a><span class="sep"> · </span><a href="/data/india/">All projects</a><span class="sep"> · </span><a href="#support">Support ☕</a></p>
+    <p>Also by me: <a href="/data/india/night-lights/">India Night Lights</a>, <a href="/data/india/smoke-watch/">India Smoke Watch</a>, <a href="/data/india/monsoon/">The Monsoon, District by District</a> and <a href="/data/india/manufacturing-insights/">Is India Actually Becoming a Factory?</a></p>
+    <p>Made from public data by the Census of India and the National Commission on Population (MoHFW), with bill details from PRS Legislative Research. Code and data pipeline are on <a href="https://github.com/manishkkk18/data/tree/main/apps/elections">GitHub</a>.</p>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ink" viewBox="0 0 32 32"><rect x="12" y="3" width="8" height="18" rx="4" fill="currentColor" /><path d="M7 21h18v8H7z" fill="currentColor" opacity=".35" /></symbol>
+  </svg>
+
+  <script src="vendor/d3.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

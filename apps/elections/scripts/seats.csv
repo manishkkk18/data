@@ -1,0 +1,37 @@
+state,type,seats,unit,region
+Andhra Pradesh,state,25,Andhra Pradesh & Telangana,South
+Telangana,state,17,Andhra Pradesh & Telangana,South
+Arunachal Pradesh,state,2,Arunachal Pradesh,Northeast
+Assam,state,14,Assam,Northeast
+Bihar,state,40,Bihar,East
+Chhattisgarh,state,11,Chhattisgarh,Central
+Goa,state,2,Goa,West
+Gujarat,state,26,Gujarat,West
+Haryana,state,10,Haryana,North
+Himachal Pradesh,state,4,Himachal Pradesh,North
+Jharkhand,state,14,Jharkhand,East
+Karnataka,state,28,Karnataka,South
+Kerala,state,20,Kerala,South
+Madhya Pradesh,state,29,Madhya Pradesh,Central
+Maharashtra,state,48,Maharashtra,West
+Manipur,state,2,Manipur,Northeast
+Meghalaya,state,2,Meghalaya,Northeast
+Mizoram,state,1,Mizoram,Northeast
+Nagaland,state,1,Nagaland,Northeast
+Odisha,state,21,Odisha,East
+Punjab,state,13,Punjab,North
+Rajasthan,state,25,Rajasthan,North
+Sikkim,state,1,Sikkim,Northeast
+Tamil Nadu,state,39,Tamil Nadu,South
+Tripura,state,2,Tripura,Northeast
+Uttar Pradesh,state,80,Uttar Pradesh,North
+Uttarakhand,state,5,Uttarakhand,North
+West Bengal,state,42,West Bengal,East
+Andaman & Nicobar Islands,ut,1,Andaman & Nicobar Islands,East
+Chandigarh,ut,1,Chandigarh,North
+Dadra & Nagar Haveli and Daman & Diu,ut,2,Dadra & Nagar Haveli and Daman & Diu,West
+NCT of Delhi,ut,7,NCT of Delhi,North
+Jammu & Kashmir,ut,5,Jammu & Kashmir and Ladakh,North
+Ladakh,ut,1,Jammu & Kashmir and Ladakh,North
+Lakshadweep,ut,1,Lakshadweep,South
+Puducherry,ut,1,Puducherry,South

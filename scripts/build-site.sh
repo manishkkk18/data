@@ -6,6 +6,7 @@
 #   _site/india/smoke-watch/    -> India Smoke Watch                (apps/smoke-watch/web)
 #   _site/india/monsoon/        -> The Monsoon, District by District (apps/monsoon, static, no build)
 #   _site/india/manufacturing-insights/ -> Is India Actually Becoming a Factory? (static, no build)
+#   _site/india/elections/      -> India Votes: The Delimitation Calculator (static, no build)
 # Each app builds from its own folder with its own lockfile; data comes from the repo
 # (Night Lights) or the smoke-watch-data branch checked out into apps/smoke-watch/data
 # beforehand (Smoke Watch's live files). Run from the repo root.
@@ -40,6 +41,11 @@ node "$ROOT/packages/support/inject.mjs" "$OUT/india/monsoon" monsoon
 mkdir -p "$OUT/india/manufacturing-insights"
 (cd "$ROOT/apps/manufacturing-insights" && cp -R index.html favicon.svg css js vendor data "$OUT/india/manufacturing-insights/")
 node "$ROOT/packages/support/inject.mjs" "$OUT/india/manufacturing-insights" india-manufacturing
+
+# India Votes (the delimitation calculator) is static too; its pipeline (scripts/) stays behind.
+mkdir -p "$OUT/india/elections"
+(cd "$ROOT/apps/elections" && cp -R index.html favicon.svg css js vendor data "$OUT/india/elections/")
+node "$ROOT/packages/support/inject.mjs" "$OUT/india/elections" india-votes
 
 cp "$ROOT/site/index.html" "$ROOT/site/404.html" "$OUT/"
 touch "$OUT/.nojekyll"

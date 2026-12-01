@@ -7,3 +7,6 @@ __pycache__/
 .pytest_cache/
 .claude/settings.local.json
 _site/
+
+# India Votes: source files fetch.py downloads (11 MB PDF), not committed
+apps/elections/scripts/raw/

@@ -1,0 +1,427 @@
+{
+ "units": [
+  {
+   "name": "Uttar Pradesh",
+   "region": "North",
+   "seats": 80,
+   "members": [
+    "Uttar Pradesh"
+   ],
+   "ut": false,
+   "pop1971": 83848797,
+   "pop2011": 199812341,
+   "pop2026": 242859000
+  },
+  {
+   "name": "Maharashtra",
+   "region": "West",
+   "seats": 48,
+   "members": [
+    "Maharashtra"
+   ],
+   "ut": false,
+   "pop1971": 50412235,
+   "pop2011": 112374333,
+   "pop2026": 129308000
+  },
+  {
+   "name": "Bihar",
+   "region": "East",
+   "seats": 40,
+   "members": [
+    "Bihar"
+   ],
+   "ut": false,
+   "pop1971": 42126236,
+   "pop2011": 104099452,
+   "pop2026": 132265000
+  },
+  {
+   "name": "West Bengal",
+   "region": "East",
+   "seats": 42,
+   "members": [
+    "West Bengal"
+   ],
+   "ut": false,
+   "pop1971": 44312011,
+   "pop2011": 91276115,
+   "pop2026": 100522000
+  },
+  {
+   "name": "Andhra Pradesh & Telangana",
+   "region": "South",
+   "seats": 42,
+   "members": [
+    "Andhra Pradesh",
+    "Telangana"
+   ],
+   "ut": false,
+   "pop1971": 43502708,
+   "pop2011": 84580777,
+   "pop2026": 92345000
+  },
+  {
+   "name": "Madhya Pradesh",
+   "region": "Central",
+   "seats": 29,
+   "members": [
+    "Madhya Pradesh"
+   ],
+   "ut": false,
+   "pop1971": 30016625,
+   "pop2011": 72626809,
+   "pop2026": 89673000
+  },
+  {
+   "name": "Tamil Nadu",
+   "region": "South",
+   "seats": 39,
+   "members": [
+    "Tamil Nadu"
+   ],
+   "ut": false,
+   "pop1971": 41199168,
+   "pop2011": 72147030,
+   "pop2026": 77546000
+  },
+  {
+   "name": "Rajasthan",
+   "region": "North",
+   "seats": 25,
+   "members": [
+    "Rajasthan"
+   ],
+   "ut": false,
+   "pop1971": 25765806,
+   "pop2011": 68548437,
+   "pop2026": 83642000
+  },
+  {
+   "name": "Karnataka",
+   "region": "South",
+   "seats": 28,
+   "members": [
+    "Karnataka"
+   ],
+   "ut": false,
+   "pop1971": 29299014,
+   "pop2011": 61095297,
+   "pop2026": 68962000
+  },
+  {
+   "name": "Gujarat",
+   "region": "West",
+   "seats": 26,
+   "members": [
+    "Gujarat"
+   ],
+   "ut": false,
+   "pop1971": 26697475,
+   "pop2011": 60439692,
+   "pop2026": 74086000
+  },
+  {
+   "name": "Odisha",
+   "region": "East",
+   "seats": 21,
+   "members": [
+    "Odisha"
+   ],
+   "ut": false,
+   "pop1971": 21944615,
+   "pop2011": 41974218,
+   "pop2026": 44677000
+  },
+  {
+   "name": "Kerala",
+   "region": "South",
+   "seats": 20,
+   "members": [
+    "Kerala"
+   ],
+   "ut": false,
+   "pop1971": 21347375,
+   "pop2011": 33406061,
+   "pop2026": 36207000
+  },
+  {
+   "name": "Jharkhand",
+   "region": "East",
+   "seats": 14,
+   "members": [
+    "Jharkhand"
+   ],
+   "ut": false,
+   "pop1971": 14227133,
+   "pop2011": 32988134,
+   "pop2026": 40958000
+  },
+  {
+   "name": "Assam",
+   "region": "Northeast",
+   "seats": 14,
+   "members": [
+    "Assam"
+   ],
+   "ut": false,
+   "pop1971": 14625152,
+   "pop2011": 31205576,
+   "pop2026": 36717000
+  },
+  {
+   "name": "Punjab",
+   "region": "North",
+   "seats": 13,
+   "members": [
+    "Punjab"
+   ],
+   "ut": false,
+   "pop1971": 13551060,
+   "pop2011": 27743338,
+   "pop2026": 31318000
+  },
+  {
+   "name": "Chhattisgarh",
+   "region": "Central",
+   "seats": 11,
+   "members": [
+    "Chhattisgarh"
+   ],
+   "ut": false,
+   "pop1971": 11637494,
+   "pop2011": 25545198,
+   "pop2026": 31211000
+  },
+  {
+   "name": "Haryana",
+   "region": "North",
+   "seats": 10,
+   "members": [
+    "Haryana"
+   ],
+   "ut": false,
+   "pop1971": 10036431,
+   "pop2011": 25351462,
+   "pop2026": 31299000
+  },
+  {
+   "name": "NCT of Delhi",
+   "region": "North",
+   "seats": 7,
+   "members": [
+    "NCT of Delhi"
+   ],
+   "ut": true,
+   "pop1971": 4065698,
+   "pop2011": 16787941,
+   "pop2026": 22540000
+  },
+  {
+   "name": "Jammu & Kashmir and Ladakh",
+   "region": "North",
+   "seats": 6,
+   "members": [
+    "Jammu & Kashmir",
+    "Ladakh"
+   ],
+   "ut": true,
+   "pop1971": 4616632,
+   "pop2011": 12541302,
+   "pop2026": 14201000
+  },
+  {
+   "name": "Uttarakhand",
+   "region": "North",
+   "seats": 5,
+   "members": [
+    "Uttarakhand"
+   ],
+   "ut": false,
+   "pop1971": 4492724,
+   "pop2011": 10086292,
+   "pop2026": 11993000
+  },
+  {
+   "name": "Himachal Pradesh",
+   "region": "North",
+   "seats": 4,
+   "members": [
+    "Himachal Pradesh"
+   ],
+   "ut": false,
+   "pop1971": 3460434,
+   "pop2011": 6864602,
+   "pop2026": 7579000
+  },
+  {
+   "name": "Tripura",
+   "region": "Northeast",
+   "seats": 2,
+   "members": [
+    "Tripura"
+   ],
+   "ut": false,
+   "pop1971": 1556342,
+   "pop2011": 3673917,
+   "pop2026": 4260000
+  },
+  {
+   "name": "Meghalaya",
+   "region": "Northeast",
+   "seats": 2,
+   "members": [
+    "Meghalaya"
+   ],
+   "ut": false,
+   "pop1971": 1011699,
+   "pop2011": 2966889,
+   "pop2026": 3440000
+  },
+  {
+   "name": "Manipur",
+   "region": "Northeast",
+   "seats": 2,
+   "members": [
+    "Manipur"
+   ],
+   "ut": false,
+   "pop1971": 1072753,
+   "pop2011": 2855794,
+   "pop2026": 3311000
+  },
+  {
+   "name": "Nagaland",
+   "region": "Northeast",
+   "seats": 1,
+   "members": [
+    "Nagaland"
+   ],
+   "ut": false,
+   "pop1971": 516449,
+   "pop2011": 1978502,
+   "pop2026": 2294000
+  },
+  {
+   "name": "Goa",
+   "region": "West",
+   "seats": 2,
+   "members": [
+    "Goa"
+   ],
+   "ut": false,
+   "pop1971": 795120,
+   "pop2011": 1458545,
+   "pop2026": 1598000
+  },
+  {
+   "name": "Arunachal Pradesh",
+   "region": "Northeast",
+   "seats": 2,
+   "members": [
+    "Arunachal Pradesh"
+   ],
+   "ut": false,
+   "pop1971": 467511,
+   "pop2011": 1383727,
+   "pop2026": 1604000
+  },
+  {
+   "name": "Puducherry",
+   "region": "South",
+   "seats": 1,
+   "members": [
+    "Puducherry"
+   ],
+   "ut": true,
+   "pop1971": 471707,
+   "pop2011": 1247953,
+   "pop2026": 1757000
+  },
+  {
+   "name": "Mizoram",
+   "region": "Northeast",
+   "seats": 1,
+   "members": [
+    "Mizoram"
+   ],
+   "ut": false,
+   "pop1971": 332390,
+   "pop2011": 1097206,
+   "pop2026": 1272000
+  },
+  {
+   "name": "Chandigarh",
+   "region": "North",
+   "seats": 1,
+   "members": [
+    "Chandigarh"
+   ],
+   "ut": true,
+   "pop1971": 257251,
+   "pop2011": 1055450,
+   "pop2026": 1267000
+  },
+  {
+   "name": "Sikkim",
+   "region": "Northeast",
+   "seats": 1,
+   "members": [
+    "Sikkim"
+   ],
+   "ut": false,
+   "pop1971": 209843,
+   "pop2011": 610577,
+   "pop2026": 708000
+  },
+  {
+   "name": "Dadra & Nagar Haveli and Daman & Diu",
+   "region": "West",
+   "seats": 2,
+   "members": [
+    "Dadra & Nagar Haveli and Daman & Diu"
+   ],
+   "ut": true,
+   "pop1971": 136821,
+   "pop2011": 586956,
+   "pop2026": 1541000
+  },
+  {
+   "name": "Andaman & Nicobar Islands",
+   "region": "East",
+   "seats": 1,
+   "members": [
+    "Andaman & Nicobar Islands"
+   ],
+   "ut": true,
+   "pop1971": 115133,
+   "pop2011": 380581,
+   "pop2026": 406000
+  },
+  {
+   "name": "Lakshadweep",
+   "region": "South",
+   "seats": 1,
+   "members": [
+    "Lakshadweep"
+   ],
+   "ut": true,
+   "pop1971": 31810,
+   "pop2011": 64473,
+   "pop2026": 70000
+  }
+ ],
+ "india": {
+  "pop1971": 548159652,
+  "pop2011": 1210854977,
+  "pop2026": 1423435000
+ },
+ "rajya_sabha": 245,
+ "sources": {
+  "census": "Census of India 2011, Table A-02: Decadal variation in population 1901-2011 (2011 boundaries)",
+  "census_url": "https://censusindia.gov.in/nada/index.php/catalog/43333",
+  "projection": "Report of the Technical Group on Population Projections 2011-2036, National Commission on Population (MoHFW), Table 21, 1 March 2026",
+  "projection_url": "https://nhm.gov.in/New_Updates_2018/Report_Population_Projection_2019.pdf",
+  "seats": "Delimitation of Parliamentary and Assembly Constituencies Order, 2008, with the Andhra Pradesh Reorganisation Act 2014 (25 + 17) and the Jammu and Kashmir Reorganisation Act 2019 (5 + 1)"
+ }
+}
