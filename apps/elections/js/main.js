@@ -108,7 +108,9 @@ const gapToday = voteGap(U, "pop2026", (u) => u.seats);
   const m26 = allocate(U, { mode: "same", base: "pop2026", keepSmall: true });
   const g26 = voteGap(U, "pop2026", (u) => m26.get(u.name));
   $("stat-vgap").textContent = times(gapToday.ratio);
-  $("stat-vgap-cap").textContent = `An MP from ${short(hi.u.name)} represents ${times(gapToday.ratio)} as many people as one from ${short(lo.u.name)}. Re-sharing the 543 seats on projected 2026 population would bring this gap down to ${times(g26.ratio)}.`;
+  const g11 = voteGap(U, "pop2011", (u) => u.seats);
+  $("stat-vgap-cap").textContent = `With today's seats and projected 2026 population, an MP from ${short(hi.u.name)} represents ${times(gapToday.ratio)} as many people as one from ${short(lo.u.name)}. ` +
+    `Re-sharing the 543 seats on that population would bring the gap down to ${times(g26.ratio)}. (On the Census 2011 count, the calculator's default, today's gap is ${times(g11.ratio)}.)`;
 
   const s = [...heroRows].sort((a, b) => b.d - a.d);
   const g = s[0], l = s.at(-1);
@@ -296,27 +298,31 @@ function tiles() {
   const utSeats = d3.sum(result.filter((r) => r.u.ut), (r) => r.next);
   const tile = (label, big, cap) => `<div class="tile"><p class="t-label">${label}</p><p class="t-big">${big}</p><p class="t-cap">${cap}</p></div>`;
   $("tiles").innerHTML =
-    tile("Vote value gap", `${times(g0.ratio)} → ${times(g1.ratio)}`,
-      `Most ÷ fewest people per MP among states of over 60 lakh (${BASE_LABEL[S.base]}). Today: ${short(g0.hi.u.name)} vs ${short(g0.lo.u.name)}; here: ${short(g1.hi.u.name)} vs ${short(g1.lo.u.name)}.`) +
+    tile(`Vote value gap, ${BASE_LABEL[S.base]}`, `${times(g0.ratio)} → ${times(g1.ratio)}`,
+      `Most ÷ fewest people per MP among states of over 60 lakh: today's seats, then this scenario. Today: ${short(g0.hi.u.name)} vs ${short(g0.lo.u.name)}; here: ${short(g1.hi.u.name)} vs ${short(g1.lo.u.name)}.`) +
     tile("Lok Sabha seats", int(total), S.mode === "bill" ? `${total - utSeats} from states + ${utSeats} from UTs (held at today's seats)`
       : total === 543 ? "Same as today" : `${signed(total - 543)} on today's 543${uni() && total !== Math.round(543 * (1 + S.uplift)) ? `; rounding each unit up adds ${total - Math.round(543 * (1 + S.uplift))}` : ""}`) +
     tile("Lok Sabha : Rajya Sabha", `${(total / data.rajya_sabha).toFixed(1)} : 1`, `Today 2.2 : 1 (Rajya Sabha: ${data.rajya_sabha} members). Matters in joint sittings.`) +
     tile("Seats for women", `${int(womenTotal(total))}`, `One-third of ${int(total)}, once the 106th Amendment takes effect`) +
-    tile("Biggest change in share", pts(pp(winner)),
-      `${short(winner.u.name)} (${winner.now} → ${winner.next}). Biggest fall: ${short(loser.u.name)}, ${pts(pp(loser))} (${loser.now} → ${loser.next}).`);
+    (uni()
+      ? tile("Shares barely move", `±${d3.max(result, (r) => Math.abs(pp(r))).toFixed(1)} pts`,
+        "The largest change in any state's or UT's share of all seats: a uniform rise keeps today's proportions, apart from rounding.")
+      : tile("Biggest change in share", pts(pp(winner)),
+        `${short(winner.u.name)} (${winner.now} → ${winner.next}). Biggest fall: ${short(loser.u.name)}, ${pts(pp(loser))} (${loser.now} → ${loser.next}).`));
 
   $("announce").textContent = `${describe()}: ${int(total)} seats. Vote value gap ${times(g0.ratio)} today, ${times(g1.ratio)} under this scenario. ` +
     `Biggest share gain ${short(winner.u.name)}, ${winner.next} seats; biggest fall ${short(loser.u.name)}, ${loser.next} seats.`;
 
   const kept = result.filter((r) => r.kept);
   const how = S.mode === "same" ? `The 543 seats shared by ${BASE_LABEL[S.base]} population`
-    : S.mode === "bill" ? `${BILL_STATE_SEATS} seats shared among the states by ${BASE_LABEL[S.base]} population; the UTs hold today's ${utSeats} (assumption: the bill set only a cap of ${BILL_UT_CAP})`
+    : S.mode === "bill" ? `${BILL_STATE_SEATS} seats shared among the states by ${BASE_LABEL[S.base]} population. UTs are held at today's ${utSeats} seats, an assumption: the bill set only a ${BILL_UT_CAP}-seat cap. So Delhi stays at ${delhi.seats}, although its share of India's population would give it about ${Math.round((delhi[S.base] / data.india[S.base]) * BILL_STATE_SEATS)} of ${BILL_STATE_SEATS} seats`
     : S.mode === "expand" ? `Illustrative: ${S.total} seats shared among all states and UTs by ${BASE_LABEL[S.base]} population${S.noLoss ? ", with no state going below today's seats" : ""}`
     : `Every state and UT's seats raised by ${Math.round(S.uplift * 100)}% and rounded half up, so 1-seat units ${Math.floor(1 + S.uplift + 0.5) > 1 ? `become ${Math.floor(1 + S.uplift + 0.5)}` : "stay at 1"} and the total is ${total}`;
   $("change-note").textContent = `${how}. ${kept.length ? `${kept.length} small states and UTs keep today's seats (grey; the summary row opens to list them).` : "No unit is exempt."} ` +
     `Bars show the change from today's seats; the number is the new total.${S.mode !== "same" ? " When the House grows, almost every state gains seats: the share chart below shows who gains relative to the rest." : ""}`;
 }
 const uni = () => S.mode === "uniform";
+const delhi = byName.get("NCT of Delhi");
 
 function drawTileMap() {
   drawTiles(calcTiles, result, ttip, `Tile map of seats per state and UT under this scenario: ${describe()}. The table below gives every figure.`);
