@@ -1,42 +1,45 @@
-// Seat arithmetic for the delimitation calculator. Pure functions, no DOM.
+// Seat arithmetic for the delimitation calculator. Pure functions, no DOM; tested by
+// tests/alloc.test.mjs (run: node apps/elections/tests/alloc.test.mjs).
 //
-// Every scenario is plain apportionment: hand out a total number of seats in proportion to
-// population (largest-remainder / Hamilton method), with these optional rules:
-//   - "small" units keep the seats they have today. Article 81(1)(b)'s proviso exempts states of
-//     6 million people or fewer from the seats-to-population rule; UTs other than Delhi and
-//     Jammu & Kashmir/Ladakh get their seats from Parliament, not by formula. The tiny ones
-//     would get 1 seat by formula anyway.
-//   - every unit gets at least 1 seat;
-//   - optionally, no unit goes below the seats it has today.
+// Scenarios (opts.mode):
+//   "same"    543 seats shared among all units in proportion to population.
+//   "bill"    the 2026 bill's design: 815 seats shared among the STATES only; UTs keep the
+//             seats they have today. The bill capped UT seats at 35 but did not fix them, so
+//             holding them is an assumption, stated on the page.
+//   "expand"  an illustrative total (opts.total) shared among all units by population.
+//   "uniform" every unit's seats raised by opts.uplift and rounded half up. No population
+//             rule applies, so the small-state rule is ignored.
+// Shared rules:
+//   - largest-remainder (Hamilton) apportionment; every unit gets at least 1 seat;
+//   - opts.keepSmall: "small" units keep today's seats. Article 81(1)(b)'s proviso exempts
+//     states of 60 lakh people or fewer from the seats-to-population rule; UTs other than Delhi
+//     and Jammu & Kashmir/Ladakh get their seats from Parliament, not by formula;
+//   - opts.noLoss ("expand" only): no unit goes below today's seats.
 
 export const SMALL_STATE = 6_000_000;
+export const BILL_STATE_SEATS = 815;
+export const BILL_UT_CAP = 35;
 const FORMULA_UTS = new Set(["NCT of Delhi", "Jammu & Kashmir and Ladakh"]);
 
+/** A unit Article 81's proviso (states) or Parliament (most UTs) takes out of the formula. */
 export const isSmall = (u, base) => (u.ut ? !FORMULA_UTS.has(u.name) : u[base] <= SMALL_STATE);
 
-/**
- * @param units  [{name, seats, ut, pop1971, pop2011, pop2026}]
- * @param opts   {mode: "same"|"expand"|"uniform", total, uplift, base: "pop2011"|"pop2026",
- *                keepSmall: bool, noLoss: bool}
- * @returns Map name -> seats
- */
-export function allocate(units, opts) {
+/** Does this unit keep today's seats by rule under these options? */
+export function keptByRule(u, opts) {
+  if (opts.mode === "uniform") return false;
+  if (opts.mode === "bill" && u.ut) return true;
+  return Boolean(opts.keepSmall) && isSmall(u, opts.base);
+}
+
+/** Share `total` seats among `units` by `base` population, after pinning units kept by rule. */
+function share(units, total, opts, floor) {
   const out = new Map();
   const { base } = opts;
-  const fixed = units.filter((u) => opts.keepSmall && isSmall(u, base));
-  for (const u of fixed) out.set(u.name, u.seats);
+  for (const u of units) if (keptByRule(u, opts)) out.set(u.name, u.seats);
   let free = units.filter((u) => !out.has(u.name));
-
-  if (opts.mode === "uniform") {
-    for (const u of free) out.set(u.name, Math.max(1, Math.round(u.seats * (1 + opts.uplift))));
-    return out;
-  }
-
-  const total = opts.mode === "same" ? 543 : opts.total;
-  let remaining = total - fixed.reduce((s, u) => s + u.seats, 0);
-  // Lower bounds: 1 seat, or today's seats under "no state loses". Units whose share falls
-  // below their bound are pinned there and the rest re-shared, until nobody is below.
-  const floor = (u) => (opts.noLoss ? Math.max(1, u.seats) : 1);
+  let remaining = total - units.filter((u) => out.has(u.name)).reduce((s, u) => s + u.seats, 0);
+  // Units whose proportional share falls below their floor are pinned at it and the rest
+  // re-shared, until nobody is below.
   for (;;) {
     const pop = free.reduce((s, u) => s + u[base], 0);
     const pinned = free.filter((u) => (u[base] / pop) * remaining < floor(u));
@@ -58,5 +61,37 @@ export function allocate(units, opts) {
   return out;
 }
 
-/** Seats reserved for women in a unit: one-third "as nearly as may be" (Article 330A). */
+/**
+ * @param units  [{name, seats, ut, pop1971, pop2011, pop2026}]
+ * @param opts   {mode, total?, uplift?, base: "pop1971"|"pop2011"|"pop2026", keepSmall?, noLoss?}
+ * @returns Map name -> seats
+ */
+export function allocate(units, opts) {
+  if (opts.mode === "uniform") {
+    // Round half up, so a 1-seat unit becomes 2 at +50%.
+    return new Map(units.map((u) => [u.name, Math.max(1, Math.floor(u.seats * (1 + opts.uplift) + 0.5 + 1e-9))]));
+  }
+  if (opts.mode === "bill") {
+    const states = share(units.filter((u) => !u.ut), BILL_STATE_SEATS, opts, () => 1);
+    for (const u of units.filter((x) => x.ut)) states.set(u.name, u.seats);
+    return states;
+  }
+  const total = opts.mode === "same" ? 543 : opts.total;
+  const floor = (u) => (opts.mode === "expand" && opts.noLoss ? Math.max(1, u.seats) : 1);
+  return share(units, total, opts, floor);
+}
+
+/** Seats reserved for women nationally: one-third of the House (106th Amendment). */
+export const womenTotal = (total) => Math.round(total / 3);
+/** Per state: "as nearly as may be, one-third" (Article 330A), shown rounded. */
 export const womenSeats = (n) => Math.round(n / 3);
+
+/**
+ * The vote value gap: most people per MP divided by fewest, among states of over 60 lakh
+ * people (the states whose seats follow population). `seatsOf` maps a unit to its seats.
+ */
+export function voteGap(units, base, seatsOf) {
+  const big = units.filter((u) => !u.ut && u[base] > SMALL_STATE).map((u) => ({ u, ppm: u[base] / seatsOf(u) }));
+  big.sort((a, b) => b.ppm - a.ppm);
+  return { ratio: big[0].ppm / big.at(-1).ppm, hi: big[0], lo: big.at(-1) };
+}

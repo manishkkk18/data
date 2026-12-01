@@ -20,7 +20,7 @@
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Who would gain seats if India redrew its electoral map? People per MP in Rajasthan and Kerala, and seat changes for Uttar Pradesh and Tamil Nadu." />
+  <meta property="og:image:alt" content="Who would gain seats if India redrew its electoral map? A tile map of India's states coloured by seats gained or lost if today's 543 seats were shared on the 2011 census, with people per MP in Rajasthan and Kerala." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="India Votes: The Delimitation Calculator" />
   <meta name="twitter:image" content="https://manishkkk18.github.io/data/india/og/elections.jpg" />
@@ -50,9 +50,17 @@
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
-        <p class="kicker">India from data <span class="tag">· India Votes, part 1: delimitation</span></p>
-        <h1 id="hero-title">Who would gain seats if India redrew its electoral map?</h1>
-        <p class="hero-sub">Since 1976, each state's share of Lok Sabha seats has stayed fixed on its 1971 population. Populations have grown at very different rates since then, so an MP in one state now represents far more people than an MP in another. This page shows the arithmetic: today's gaps, and how seats would move under each way of redrawing.</p>
+        <div class="hero-grid">
+          <div class="hero-text">
+            <p class="kicker">India from data <span class="tag">· India Votes, part 1: delimitation</span></p>
+            <h1 id="hero-title">Who would gain seats if India redrew its electoral map?</h1>
+            <p class="hero-sub">Since 1976, each state's share of Lok Sabha seats has stayed fixed on its 1971 population. Populations have grown at very different rates since then, so an MP in one state now represents far more people than an MP in another. This page shows the arithmetic: today's gaps, and how seats would move under each way of redrawing.</p>
+          </div>
+          <figure class="hero-map" aria-labelledby="hero-map-cap">
+            <div class="tilemap" id="hero-tiles"></div>
+            <figcaption id="hero-map-cap">If today's 543 seats were shared on the 2011 census. <a href="#calculator">Try other scenarios →</a></figcaption>
+          </figure>
+        </div>
         <div class="stats">
           <div class="stat">
             <p class="label">People per MP, projected 2026</p>
@@ -63,7 +71,12 @@
             <p class="cap" id="stat-gap-cap"></p>
           </div>
           <div class="stat">
-            <p class="label">Seats if the 543 were shared on the 2011 census</p>
+            <p class="label">Vote value gap</p>
+            <p class="big num" id="stat-vgap">–</p>
+            <p class="cap" id="stat-vgap-cap"></p>
+          </div>
+          <div class="stat">
+            <p class="label">543 seats shared on the 2011 census</p>
             <div class="pair">
               <div><p class="big num" id="stat-gain">–</p><p class="unit" id="stat-gain-name"></p></div>
               <div><p class="big num" id="stat-loss">–</p><p class="unit" id="stat-loss-name"></p></div>
@@ -75,7 +88,7 @@
           <h2 id="status-title">Where things stand <span class="asof">· 1 December 2026</span></h2>
           <ul>
             <li><b>The freeze.</b> The 42nd Amendment (1976) froze each state's seats on the 1971 census; the 84th Amendment (2001) extended the freeze until the figures of the first census taken after 2026 are published.</li>
-            <li><b>The 2026 bills.</b> The Constitution (131st Amendment) Bill and the Delimitation Bill, introduced on 16 April 2026, would have raised the Lok Sabha's cap to 850 (up to 815 from states, 35 from UTs) and redrawn seats on the 2011 census. PRS lists the amendment bill as negatived on 17 April 2026 and the Delimitation Bill as withdrawn on 30 November 2026. (<a href="https://prsindia.org/billtrack/the-delimitation-bill-2026">PRS</a>)</li>
+            <li><b>The 2026 bills.</b> The Constitution (131st Amendment) Bill, the Delimitation Bill and the Union Territories Laws (Amendment) Bill, introduced on 16 April 2026, would have raised the Lok Sabha's cap to 850 (up to 815 members from states, up to 35 from UTs) and redrawn seats on the 2011 census. On 17 April 2026 the amendment bill failed in the Lok Sabha: 298 members voted for it, short of the two-thirds of the 528 present and voting that it needed. The government withdrew the other two bills the same day (<a href="https://www.livelaw.in/top-stories/lok-sabha-rejects-constitution-131st-bill-2026-on-delimitation-530736">LiveLaw</a>). PRS records them as infructuous on 17 April and formally withdrawn on 30 November 2026 (<a href="https://prsindia.org/billtrack/the-constitution-131st-amendment-bill-2026">PRS</a>).</li>
             <li><b>What comes next.</b> Census 2027 has a reference date of 1 March 2027. Once its figures are published, the freeze lapses, and the next delimitation, along with the one-third of seats reserved for women under the 106th Amendment (2023), will follow from it. PRS judges that this is unlikely to be finished before the 2029 Lok Sabha election.</li>
           </ul>
         </aside>
@@ -87,11 +100,20 @@
         <p class="kicker">1 · One MP, how many people?</p>
         <h2 id="weight-title">How many people does each state's MP represent?</h2>
         <p class="lede" id="weight-lede"></p>
-        <div class="legend" id="weight-legend"></div>
+        <div class="chart-head">
+          <div class="legend" id="weight-legend"></div>
+          <div class="ctl">
+            <span class="ctl-label" id="wsort-label">Sort by</span>
+            <div class="seg seg-2" role="group" aria-labelledby="wsort-label" id="wsort">
+              <button type="button" data-v="ppm" aria-pressed="true">People per MP, 2026</button>
+              <button type="button" data-v="growth" aria-pressed="false">Growth since 1971</button>
+            </div>
+          </div>
+        </div>
         <figure>
           <div class="chart" id="weight-chart"></div>
           <div class="tip" id="weight-tip" hidden></div>
-          <figcaption class="note">People per Lok Sabha seat with today's seats, using each year's population. States and UTs split after 1971 are shown together (Andhra Pradesh and Telangana; Jammu &amp; Kashmir and Ladakh; Dadra &amp; Nagar Haveli and Daman &amp; Diu) so all three years compare like with like. The dashed line is the all-India average for 2026.</figcaption>
+          <figcaption class="note">People per Lok Sabha seat with today's seats, using each year's population. The number at the end of each row is 2026. States and UTs split after 1971 are shown together (Andhra Pradesh and Telangana; Jammu &amp; Kashmir and Ladakh; Dadra &amp; Nagar Haveli and Daman &amp; Diu) so all three years compare like with like. The dashed line is the all-India average for 2026.</figcaption>
         </figure>
       </div>
     </section>
@@ -103,18 +125,20 @@
         <p class="lede">Choose how many seats there are, whose population they follow, and which protections apply. Every number below is arithmetic on official population figures; none of it predicts what a Delimitation Commission would decide.</p>
 
         <div class="controls" role="group" aria-label="Scenario">
-          <div class="ctl">
+          <div class="ctl ctl-wide">
             <span class="ctl-label" id="mode-label">Scenario</span>
-            <div class="seg" role="group" aria-labelledby="mode-label" id="mode">
+            <div class="seg seg-4" role="group" aria-labelledby="mode-label" id="mode">
               <button type="button" data-v="same" aria-pressed="true">Keep 543 seats</button>
-              <button type="button" data-v="expand" aria-pressed="false">Expand by population</button>
+              <button type="button" data-v="bill" aria-pressed="false">Bill's design: 815 + UTs</button>
+              <button type="button" data-v="expand" aria-pressed="false">Illustrative total</button>
               <button type="button" data-v="uniform" aria-pressed="false">Same rise everywhere</button>
             </div>
+            <p class="ctl-help" id="mode-help"></p>
           </div>
           <div class="ctl" id="total-ctl" hidden>
             <label class="ctl-label" for="total">Total seats <output id="total-out" class="num" for="total">815</output></label>
             <input type="range" id="total" min="543" max="1000" step="1" value="815" />
-            <div class="presets"><button type="button" data-t="815">815 (PRS, +50%)</button><button type="button" data-t="850">850 (proposed cap)</button></div>
+            <div class="presets"><button type="button" data-t="815">815 (PRS's +50%)</button><button type="button" data-t="543">543</button></div>
           </div>
           <div class="ctl" id="uplift-ctl" hidden>
             <label class="ctl-label" for="uplift">Rise for every state <output id="uplift-out" class="num" for="uplift">50%</output></label>
@@ -122,30 +146,43 @@
           </div>
           <div class="ctl" id="base-ctl">
             <span class="ctl-label" id="base-label">Population</span>
-            <div class="seg" role="group" aria-labelledby="base-label" id="base">
+            <div class="seg seg-2" role="group" aria-labelledby="base-label" id="base">
               <button type="button" data-v="pop2011" aria-pressed="true">Census 2011</button>
               <button type="button" data-v="pop2026" aria-pressed="false">Projected 2026</button>
             </div>
           </div>
           <div class="ctl checks">
-            <label><input type="checkbox" id="keep-small" checked /> Small states and UTs keep their seats</label>
-            <label id="noloss-wrap" hidden><input type="checkbox" id="no-loss" /> No state goes below today's seats</label>
+            <label id="keep-small-wrap"><input type="checkbox" id="keep-small" checked /> <span>Small states and UTs keep their seats</span></label>
+            <p class="ctl-help" id="keep-small-why" hidden>Not used here: a uniform rise applies no population rule, so every state and UT rises by the same share.</p>
+            <label id="noloss-wrap" hidden><input type="checkbox" id="no-loss" /> <span>No state goes below today's seats</span></label>
+          </div>
+          <div class="ctl share">
+            <button type="button" class="btn" id="copy-link">Copy link to this scenario</button>
+            <button type="button" class="btn btn-quiet" id="pin" aria-pressed="false">Pin to compare</button>
+            <span class="share-msg" id="share-msg" role="status"></span>
           </div>
         </div>
 
-        <div class="tiles" id="tiles" aria-live="polite"></div>
+        <p class="sr-only" id="announce" aria-live="polite"></p>
+
+        <div class="tiles" id="tiles"></div>
 
         <div class="legend">
           <span class="key"><span class="sw" style="background:var(--gain)"></span>Seats gained</span>
           <span class="key"><span class="sw" style="background:var(--loss)"></span>Seats lost</span>
           <span class="key"><span class="sw" style="background:var(--steel)"></span>Kept today's seats by rule</span>
         </div>
+        <figure class="tilemap-fig">
+          <div class="tilemap" id="calc-tiles"></div>
+          <div class="tip" id="tiles-tip" hidden></div>
+          <figcaption class="note">Each tile is a state or UT, roughly where it sits on the map, with its seats under this scenario. Tap or hover for details; the bars below give exact changes.</figcaption>
+        </figure>
         <figure>
           <div class="chart" id="change-chart"></div>
           <div class="tip" id="change-tip" hidden></div>
           <figcaption class="note" id="change-note"></figcaption>
         </figure>
-        <details class="table-view">
+        <details class="table-view" id="table-view">
           <summary>Every state and UT (table)</summary>
           <div class="tbl-scroll" id="calc-table"></div>
         </details>
@@ -182,7 +219,7 @@
         <div class="method-grid">
           <div>
             <h3>Population</h3>
-            <p>1971 and 2011: Census of India, <a href="https://censusindia.gov.in/nada/index.php/catalog/43333">Table A-02, Decadal variation in population 1901–2011</a>, which gives every census on 2011 boundaries, so "1971" means the population of today's states then. 2026: the <a href="https://nhm.gov.in/New_Updates_2018/Report_Population_Projection_2019.pdf">Report of the Technical Group on Population Projections 2011–2036</a> (National Commission on Population, MoHFW), Table 21, projected population on 1 March 2026. It is a projection, not a count: Census 2027 will replace it.</p>
+            <p>1971 and 2011: Census of India, <a href="https://censusindia.gov.in/nada/index.php/catalog/43333">Table A-02, Decadal variation in population 1901–2011</a>, which gives every census on 2011 boundaries, so "1971" means the population of today's states then. 2026: the <a href="https://nhm.gov.in/New_Updates_2018/Report_Population_Projection_2019.pdf">Report of the Technical Group on Population Projections 2011–2036</a> (National Commission on Population, MoHFW), Table 21, projected population on 1 March 2026. It is a projection, not a count: Census 2027 will replace it. Its figure for Dadra &amp; Nagar Haveli and Daman &amp; Diu (15.4 lakh, 2.6 times the 2011 count) is as published, far above any other unit's growth; it changes no result here, since these UTs keep their seats.</p>
           </div>
           <div>
             <h3>Seats</h3>
@@ -190,11 +227,11 @@
           </div>
           <div>
             <h3>The arithmetic</h3>
-            <p>Seats are shared in proportion to population by the largest-remainder method, and every unit gets at least one. <b>Small states and UTs keep their seats</b> applies Article 81's exception for states of 60 lakh people or fewer, and keeps the seats of UTs other than Delhi and Jammu &amp; Kashmir/Ladakh, which Parliament sets. <b>Same rise everywhere</b> multiplies each state's seats and rounds. Women's seats are one-third of each state's seats, rounded (Article 330A). The Rajya Sabha ratio uses its 245 members.</p>
+            <p>Seats are shared in proportion to population by the largest-remainder method, and every unit gets at least one. <b>Small states and UTs keep their seats</b> applies Article 81's exception for states of 60 lakh people or fewer, and keeps the seats of UTs other than Delhi and Jammu &amp; Kashmir/Ladakh, which Parliament sets. <b>Bill's design</b> shares 815 seats among the 28 states only; the bill allowed up to 35 UT seats without fixing them, so here the UTs keep today's 19 (an assumption), for 834 in all. <b>Illustrative total</b> shares any total among all states and UTs. <b>Same rise everywhere</b> raises every state's and UT's seats by the same share and rounds half up, so at +50% a 1-seat UT gets 2 and the total is 822, not 815: 15 units have an odd number of seats and each rounds up by half a seat. Women's seats are one-third of the House nationally; per state the table shows about one-third, rounded (Article 330A: "as nearly as may be"). The <b>vote value gap</b> is the most people per MP divided by the fewest, among states of over 60 lakh. The Rajya Sabha ratio uses its 245 members.</p>
           </div>
           <div>
             <h3>What this is not</h3>
-            <p>A Delimitation Commission also draws constituency boundaries, reserves seats for Scheduled Castes and Tribes, and may round differently; PRS's own table, for instance, adds up to 548 rather than 543. These figures show the scale and direction of change, not a forecast. Neutral by design: no party, no prediction.</p>
+            <p>A Delimitation Commission also draws constituency boundaries, reserves seats for Scheduled Castes and Tribes, and may round differently; PRS's own table, for instance, adds up to 548 rather than 543 (our figures stay within one seat of PRS's for every state, at 543 and at 815). These figures show the scale and direction of change, not a forecast. Neutral by design: no party, no prediction.</p>
           </div>
         </div>
       </div>
