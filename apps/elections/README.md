@@ -3,7 +3,9 @@
 **Who would gain seats if India redrew its electoral map?** Lok Sabha seats are still shared
 among states on the 1971 census. This page shows how many people each state's MP represents
 (1971, 2011, projected 2026) and how seats would move under each redrawing scenario: keep 543,
-expand by population (e.g. 815 or 850), or the same rise everywhere.
+the 2026 bill's design (815 state seats + UTs), an illustrative total shared by population, or
+the same rise everywhere. A tile map, the "vote value gap" and shareable scenario links sit on
+top of that.
 
 Live: https://manishkkk18.github.io/data/india/elections/
 
@@ -19,7 +21,9 @@ apps/elections/
   index.html  favicon.svg
   css/votes.css      all styling ("ballot paper"; colour tokens at the top)
   js/alloc.js        the seat arithmetic (pure functions)
-  js/main.js         hero figures, people-per-MP chart, calculator, regions
+  js/tiles.js        tile-map layout: one square per state/UT on a 10 x 7 grid
+  js/main.js         hero, people-per-MP chart, calculator (tile map, bars, table), regions
+  tests/             node tests for js/alloc.js
   vendor/d3.min.js   d3 7.9.0 (the same pinned copy as Monsoon)
   data/states.json   34 units: seats, population 1971 / 2011 / 2026 (written by scripts/build.py)
   scripts/           the data pipeline (Python)
@@ -51,10 +55,44 @@ the three years compare like with like.
 
 ## The arithmetic (js/alloc.js)
 
-Largest-remainder apportionment, at least one seat each. "Small states and UTs keep their
-seats" applies Article 81(1)(b)'s proviso (states of 60 lakh or fewer) and keeps UT seats
-other than Delhi and J&K/Ladakh. At 543 and 815 seats on the 2011 census the results match
-PRS's published projection within rounding (PRS's table adds up to 548 and 813).
+Largest-remainder apportionment, at least one seat each. The scenarios:
+
+| Scenario | Hash | What it does |
+|---|---|---|
+| Keep 543 seats | `#calc=same-2011-keep` | 543 shared among all units by population |
+| Bill's design | `#calc=bill-2011-keep` | 815 shared among the 28 states only; UTs hold today's 19 (the bill set only a cap of 35, so this is an assumption, stated on the page): 834 in all |
+| Illustrative total | `#calc=expand-815-2011-keep-noloss` | any total (543–1000) shared among all units; optional "no state below today" |
+| Same rise everywhere | `#calc=uniform-50-2011` | every unit × (1 + rise), rounded half up; no population rule, so the small-state toggle is disabled |
+
+The hash is `mode[-total or rise]-base[-keep or all][-noloss]`; opening such a link restores the
+scenario and scrolls to the calculator, and "Copy link to this scenario" writes it.
+
+- **Small states and UTs keep their seats**: Article 81(1)(b)'s proviso (states of 60 lakh or
+  fewer) and UT seats other than Delhi and J&K/Ladakh, which Parliament sets.
+- **Uniform +50% totals 822, not 815**: 543 × 1.5 = 814.5, and each of the 15 units with an odd
+  number of seats rounds up by half a seat (1-seat UTs become 2).
+- **Women's seats**: one-third of the House nationally (181 of 543, 272 of 815); per state the
+  table shows about one-third, rounded (Article 330A), which need not add up to the national figure.
+- **Vote value gap**: most ÷ fewest people per MP among states of over 60 lakh (1.8× on 2026
+  projections with today's seats: Rajasthan vs Kerala).
+
+## Tests
+
+```bash
+node apps/elections/tests/alloc.test.mjs
+```
+
+Checks that totals always equal the seats requested; that 543 seats on 1971 population give back
+today's seats within ±1 for every state (except Delhi and J&K/Ladakh, whose seats Parliament and
+J&K's special status set, not the formula); that uniform +50% totals 822; that the bill's design
+gives exactly 815 state seats; and that 543 and 815 on the 2011 census stay within ±1 seat of
+PRS's published table for every state (PRS's columns add up to 548 and 813 after rounding).
+
+## Data notes
+
+The projection report's 2026 figure for Dadra & Nagar Haveli and Daman & Diu (15.4 lakh, 2.6×
+its 2011 count) is as published in Table 21 (836k + 705k); the same table keeps rising to 2036.
+It changes no result, since these UTs keep their seats; the page notes it.
 
 ## Colours
 
