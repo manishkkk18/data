@@ -12,21 +12,24 @@ Live: https://manishkkk18.github.io/data/india/elections/
 Plan: the "India Votes — Electoral Data Project Plan" doc. Next parts: fortresses/swing seats/
 bellwethers, and votes vs seats (from TCPD Lok Dhaba).
 
-A static site (HTML + CSS + D3, no build step), like `apps/monsoon` and
+A static site (HTML + CSS + a small D3 bundle, no build step at deploy), like `apps/monsoon` and
 `apps/manufacturing-insights`. `scripts/build-site.sh` copies it (without `scripts/`) to
 `_site/india/elections/` and adds the shared support card.
 
 ```
 apps/elections/
   index.html  favicon.svg
-  css/votes.css      all styling ("ballot paper"; colour tokens at the top)
+  css/votes.css      all styling ("ballot paper"; light + dark colour tokens, 8px spacing scale)
   js/alloc.js        the seat arithmetic (pure functions)
   js/tiles.js        tile-map layout: one square per state/UT on a 10 x 7 grid
   js/main.js         hero, people-per-MP chart, calculator (tile map, bars, table), regions
+  js/ui/             reusable UI pieces (also for part 2): motion.js (tweens, count-up,
+                     reduced motion), seg.js (sliding segmented control), combobox.js,
+                     sheet.js (bottom sheet on <dialog>), progress.js (nav progress)
   tests/             node tests for js/alloc.js
-  vendor/d3.min.js   d3 7.9.0 (the same pinned copy as Monsoon)
+  vendor/d3-lite.min.js  only the d3 7.9.0 modules the page uses (19 KB gzipped vs 93 KB)
   data/states.json   34 units: seats, population 1971 / 2011 / 2026 (written by scripts/build.py)
-  scripts/           the data pipeline (Python)
+  scripts/           the data pipeline (Python); scripts/d3-lite/ rebuilds the d3 bundle
 ```
 
 The share image (`/india/og/elections.jpg`) and the home-page card images live with the home
@@ -94,8 +97,31 @@ The projection report's 2026 figure for Dadra & Nagar Haveli and Daman & Diu (15
 its 2011 count) is as published in Table 21 (836k + 705k); the same table keeps rising to 2036.
 It changes no result, since these UTs keep their seats; the page notes it.
 
+## Interface
+
+- **Motion**: charts update in place with keyed D3 joins; bars, tile fills and the stat numbers
+  tween over ~350 ms (ease-out) and interrupt cleanly on rapid changes; tiles that changed pulse.
+  The first render is instant. Under `prefers-reduced-motion` every transition, count-up, pulse
+  and fade is instant (checked with Chrome's media emulation).
+- **Layout**: from 1100 px the calculator is two columns, settings and stat cards sticky on the
+  left; on phones a bottom summary bar ("Bill's design · 834 seats · UP +58") opens the settings
+  as a bottom sheet (`<dialog>`: focus trap, Esc, swipe down or tap outside to close).
+- **Find your state**: an ARIA combobox; the choice highlights the state in the tile maps, bars,
+  dumbbell chart and table, shows a personal card, and goes in the link (`&state=KL`).
+- **Links**: `#calc=bill-2011-keep&state=TN` restores scenario and state.
+- **Pin to compare**: dashed outlines behind the bars and a Δ column in the table.
+- **d3 bundle**: `cd scripts/d3-lite && npm ci && npm run build` rebuilds `vendor/d3-lite.min.js`
+  from pinned module versions (esbuild). Add to `entry.js` if the page starts using another
+  d3 function.
+
+Lighthouse (mobile, local server with gzip as on GitHub Pages, 3 runs): performance 86–89,
+accessibility 100, best practices 100; total blocking time 0 ms. What remains is first paint
+over the simulated slow network (render-blocking CSS, including the shared support-card stylesheet).
+
 ## Colours
 
-Gain/loss `#0b8a78` / `#d2601a` pass the dataviz validator on `#f7f5ef` (CVD ΔE 11.1, both
-≥ 3:1). The years are a sequential violet ramp (1971 light → 2026 dark); the lightest is under
-3:1, so the chart has a legend, tooltips and a full table.
+Light: gain/loss `#0b8a78` / `#d2601a` pass the dataviz validator on `#f7f5ef` and the white
+cards (CVD ΔE 11.1, both ≥ 3:1). Dark (`#16151b`): `#16a08a` / `#de6c2c` (CVD ΔE 12.3, both
+≥ 3:1). Years: 1971 is a hollow ring (shape, not colour), 2011 vs 2026 filled dots differ by
+normal-vision ΔE 19 (light) and 27 (dark). Changed tiles also get a dashed outline and, where
+there is room, a ▲/▼ shape, so gain/loss never relies on colour alone.

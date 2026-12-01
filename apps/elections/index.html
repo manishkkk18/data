@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>India Votes: The Delimitation Calculator</title>
   <meta name="description" content="Lok Sabha seats have been shared among India's states on 1971 population for fifty years. See how many people each MP represents today, and how seats would move under each redrawing scenario." />
-  <meta name="theme-color" content="#f7f5ef" />
-  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#16151b" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://manishkkk18.github.io/data/india/elections/" />
 
@@ -28,9 +29,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <!-- Fonts load without blocking the first paint (display=swap; system fonts until they arrive). -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
   <link rel="stylesheet" href="css/votes.css" />
   <link rel="preload" href="data/states.json" as="fetch" crossorigin="anonymous" />
+  <script>document.documentElement.classList.add("js");</script>
   <!-- Visitor counts: GoatCounter, same account as the other India-from-data pages (no cookies). -->
   <script data-goatcounter="https://manishkukreja.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -40,11 +45,12 @@
   <header class="masthead">
     <div class="wrap masthead-row">
       <span class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" width="22" height="22"><use href="#ink" /></svg> India Votes</span>
-      <nav aria-label="Sections">
+      <nav aria-label="Sections" id="nav">
         <a class="home-link" href="/data/india/" title="India from data: all projects"><span aria-hidden="true">←</span> All projects</a>
         <a href="#weight">Per MP</a><a href="#calculator">Calculator</a><a href="#regions">Regions</a><a href="#method">Method</a>
       </nav>
     </div>
+    <span class="progress" id="progress" aria-hidden="true"></span>
   </header>
 
   <main>
@@ -54,11 +60,11 @@
           <div class="hero-text">
             <p class="kicker">India from data <span class="tag">· India Votes, part 1: delimitation</span></p>
             <h1 id="hero-title">Who would gain seats if India redrew its electoral map?</h1>
-            <p class="hero-sub">Since 1976, each state's share of Lok Sabha seats has stayed fixed on its 1971 population. Populations have grown at very different rates since then, so an MP in one state now represents far more people than an MP in another. This page shows the arithmetic: today's gaps, and how seats would move under each way of redrawing.</p>
+            <p class="hero-sub">Lok Sabha seats are still shared out on the 1971 census. See how many people each MP now represents, and where seats would move if India redrew the map.</p>
           </div>
           <figure class="hero-map" aria-labelledby="hero-map-cap">
             <div class="tilemap" id="hero-tiles"></div>
-            <figcaption id="hero-map-cap">If today's 543 seats were shared on the 2011 census. <a href="#calculator">Try other scenarios →</a></figcaption>
+            <figcaption id="hero-map-cap"><span class="mini-legend"><i class="sw" style="background:var(--gain)"></i>gains <i class="sw" style="background:var(--loss)"></i>losses <i class="sw" style="background:var(--steel)"></i>kept by rule</span> If today's 543 seats were shared on the 2011 census. <a href="#calculator">Try other scenarios →</a></figcaption>
           </figure>
         </div>
         <div class="stats">
@@ -124,71 +130,106 @@
         <h2 id="calc-title">Redraw the Lok Sabha yourself</h2>
         <p class="lede">Choose how many seats there are, whose population they follow, and which protections apply. Every number below is arithmetic on official population figures; none of it predicts what a Delimitation Commission would decide.</p>
 
-        <div class="controls" role="group" aria-label="Scenario">
-          <div class="ctl ctl-wide">
-            <span class="ctl-label" id="mode-label">Scenario</span>
-            <div class="seg seg-4" role="group" aria-labelledby="mode-label" id="mode">
-              <button type="button" data-v="same" aria-pressed="true">Keep 543 seats</button>
-              <button type="button" data-v="bill" aria-pressed="false">Bill's design: 815 + UTs</button>
-              <button type="button" data-v="expand" aria-pressed="false">Illustrative total</button>
-              <button type="button" data-v="uniform" aria-pressed="false">Same rise everywhere</button>
+        <div class="calc-grid">
+          <aside class="calc-side" aria-label="Scenario settings and results">
+            <div class="controls-home" id="controls-home">
+              <div class="controls" id="controls" role="group" aria-label="Scenario">
+                <div class="ctl">
+                  <span class="ctl-label" id="mode-label">Scenario</span>
+                  <div class="seg seg-4" role="group" aria-labelledby="mode-label" id="mode">
+                    <button type="button" data-v="same" aria-pressed="true">Keep 543 seats</button>
+                    <button type="button" data-v="bill" aria-pressed="false">Bill's design: 815 + UTs</button>
+                    <button type="button" data-v="expand" aria-pressed="false">Illustrative total</button>
+                    <button type="button" data-v="uniform" aria-pressed="false">Same rise everywhere</button>
+                  </div>
+                  <p class="ctl-help" id="mode-help"></p>
+                </div>
+                <div class="ctl" id="total-ctl" hidden>
+                  <label class="ctl-label" for="total">Total seats <output id="total-out" class="num" for="total">815</output> <span class="ctl-sub">illustrative: all units share by population</span></label>
+                  <div class="range-wrap">
+                    <input type="range" id="total" min="543" max="1000" step="1" value="815" list="total-ticks" />
+                    <datalist id="total-ticks"><option value="543"></option><option value="815"></option><option value="850"></option></datalist>
+                    <div class="ticks" id="ticks" aria-label="Snap to">
+                      <button type="button" data-t="543" style="--at:0">543 today</button>
+                      <button type="button" data-t="815" style="--at:.5952">815</button>
+                      <button type="button" data-t="850" style="--at:.6718">850</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="ctl" id="uplift-ctl" hidden>
+                  <label class="ctl-label" for="uplift">Rise for every state <output id="uplift-out" class="num" for="uplift">50%</output></label>
+                  <input type="range" id="uplift" min="0" max="100" step="5" value="50" />
+                </div>
+                <div class="ctl" id="base-ctl">
+                  <span class="ctl-label" id="base-label">Population</span>
+                  <div class="seg seg-2" role="group" aria-labelledby="base-label" id="base">
+                    <button type="button" data-v="pop2011" aria-pressed="true">Census 2011</button>
+                    <button type="button" data-v="pop2026" aria-pressed="false">Projected 2026</button>
+                  </div>
+                </div>
+                <div class="ctl checks">
+                  <label id="keep-small-wrap"><input type="checkbox" id="keep-small" checked /> <span>Small states and UTs keep their seats</span></label>
+                  <p class="ctl-help" id="keep-small-why" hidden>Not used here: a uniform rise applies no population rule, so every state and UT rises by the same share.</p>
+                  <label id="noloss-wrap" hidden><input type="checkbox" id="no-loss" /> <span>No state goes below today's seats</span></label>
+                </div>
+                <div class="ctl share">
+                  <button type="button" class="btn" id="copy-link">Copy link to this scenario</button>
+                  <button type="button" class="btn btn-quiet" id="pin" aria-pressed="false">Pin to compare</button>
+                  <span class="share-msg" id="share-msg" role="status"></span>
+                </div>
+              </div>
             </div>
-            <p class="ctl-help" id="mode-help"></p>
-          </div>
-          <div class="ctl" id="total-ctl" hidden>
-            <label class="ctl-label" for="total">Total seats <output id="total-out" class="num" for="total">815</output></label>
-            <input type="range" id="total" min="543" max="1000" step="1" value="815" />
-            <div class="presets"><button type="button" data-t="815">815 (PRS's +50%)</button><button type="button" data-t="543">543</button></div>
-          </div>
-          <div class="ctl" id="uplift-ctl" hidden>
-            <label class="ctl-label" for="uplift">Rise for every state <output id="uplift-out" class="num" for="uplift">50%</output></label>
-            <input type="range" id="uplift" min="0" max="100" step="5" value="50" />
-          </div>
-          <div class="ctl" id="base-ctl">
-            <span class="ctl-label" id="base-label">Population</span>
-            <div class="seg seg-2" role="group" aria-labelledby="base-label" id="base">
-              <button type="button" data-v="pop2011" aria-pressed="true">Census 2011</button>
-              <button type="button" data-v="pop2026" aria-pressed="false">Projected 2026</button>
+
+            <div class="find">
+              <label class="ctl-label" for="find">Find your state</label>
+              <div class="find-box">
+                <input id="find" type="text" placeholder="Type a state or UT" autocomplete="off" spellcheck="false" />
+                <ul id="find-list" class="find-list" hidden></ul>
+              </div>
+              <div class="mine" id="mine" hidden></div>
             </div>
-          </div>
-          <div class="ctl checks">
-            <label id="keep-small-wrap"><input type="checkbox" id="keep-small" checked /> <span>Small states and UTs keep their seats</span></label>
-            <p class="ctl-help" id="keep-small-why" hidden>Not used here: a uniform rise applies no population rule, so every state and UT rises by the same share.</p>
-            <label id="noloss-wrap" hidden><input type="checkbox" id="no-loss" /> <span>No state goes below today's seats</span></label>
-          </div>
-          <div class="ctl share">
-            <button type="button" class="btn" id="copy-link">Copy link to this scenario</button>
-            <button type="button" class="btn btn-quiet" id="pin" aria-pressed="false">Pin to compare</button>
-            <span class="share-msg" id="share-msg" role="status"></span>
+
+            <p class="sr-only" id="announce" aria-live="polite"></p>
+            <div class="tiles" id="tiles"></div>
+          </aside>
+
+          <div class="calc-main">
+            <div class="legend">
+              <span class="key"><span class="sw" style="background:var(--gain)"></span>Seats gained <span aria-hidden="true">▲</span></span>
+              <span class="key"><span class="sw" style="background:var(--loss)"></span>Seats lost <span aria-hidden="true">▼</span></span>
+              <span class="key"><span class="sw sw-none"></span>No change by formula</span>
+              <span class="key"><span class="sw" style="background:var(--steel)"></span>Kept today's seats by rule</span>
+              <span class="key ghost-key" id="ghost-key" hidden><span class="sw sw-ghost"></span>Pinned scenario</span>
+            </div>
+            <figure class="tilemap-fig">
+              <div class="tilemap" id="calc-tiles"></div>
+              <div class="tip" id="tiles-tip" hidden></div>
+              <figcaption class="note">Each tile is a state or UT, roughly where it sits on the map, with its seats under this scenario. Tap or hover for details; the bars below give exact changes.</figcaption>
+            </figure>
+            <figure>
+              <div class="chart" id="change-chart"></div>
+              <div class="tip" id="change-tip" hidden></div>
+              <figcaption class="note" id="change-note"></figcaption>
+            </figure>
+            <details class="table-view" id="table-view">
+              <summary>Every state and UT (table)</summary>
+              <div class="tbl-scroll" id="calc-table"></div>
+            </details>
           </div>
         </div>
-
-        <p class="sr-only" id="announce" aria-live="polite"></p>
-
-        <div class="tiles" id="tiles"></div>
-
-        <div class="legend">
-          <span class="key"><span class="sw" style="background:var(--gain)"></span>Seats gained</span>
-          <span class="key"><span class="sw" style="background:var(--loss)"></span>Seats lost</span>
-          <span class="key"><span class="sw sw-none"></span>No change by formula</span>
-          <span class="key"><span class="sw" style="background:var(--steel)"></span>Kept today's seats by rule</span>
-        </div>
-        <figure class="tilemap-fig">
-          <div class="tilemap" id="calc-tiles"></div>
-          <div class="tip" id="tiles-tip" hidden></div>
-          <figcaption class="note">Each tile is a state or UT, roughly where it sits on the map, with its seats under this scenario. Tap or hover for details; the bars below give exact changes.</figcaption>
-        </figure>
-        <figure>
-          <div class="chart" id="change-chart"></div>
-          <div class="tip" id="change-tip" hidden></div>
-          <figcaption class="note" id="change-note"></figcaption>
-        </figure>
-        <details class="table-view" id="table-view">
-          <summary>Every state and UT (table)</summary>
-          <div class="tbl-scroll" id="calc-table"></div>
-        </details>
       </div>
     </section>
+
+    <!-- Phones: a summary bar while the calculator is on screen; tapping it opens the settings. -->
+    <button type="button" class="sumbar" id="sumbar" aria-haspopup="dialog" aria-controls="sheet" hidden>
+      <span class="sumbar-text" id="sumbar-text"></span><span class="sumbar-cta">Change ▴</span>
+    </button>
+    <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+      <div class="sheet-panel">
+        <div class="sheet-grip"><span class="grip" aria-hidden="true"></span><h2 id="sheet-title">Scenario</h2><button type="button" class="sheet-close" data-close aria-label="Close settings">✕</button></div>
+        <div class="sheet-body" id="sheet-body"></div>
+      </div>
+    </dialog>
 
     <section id="regions" class="block" aria-labelledby="regions-title">
       <div class="wrap">
@@ -252,7 +293,7 @@
     <symbol id="ink" viewBox="0 0 32 32"><rect x="12" y="3" width="8" height="18" rx="4" fill="currentColor" /><path d="M7 21h18v8H7z" fill="currentColor" opacity=".35" /></symbol>
   </svg>
 
-  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/d3-lite.min.js" defer></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
