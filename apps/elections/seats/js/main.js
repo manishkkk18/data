@@ -366,7 +366,7 @@ function comparisons(instant) {
       svg = d3.select(el).append("svg").attr("role", "img");
       svg.append("g").attr("class", "axis");
       svg.append("g").attr("class", "rows");
-      svg.append("text").attr("class", "top5 hdr").attr("y", 10).attr("text-anchor", "end").text("Top fifth");
+      svg.append("text").attr("class", "top5 hdr").attr("y", 10).attr("text-anchor", "end").text("In fastest 20%");
     }
     svg.select(".hdr").attr("x", W - 4);
     svg.attr("width", W).attr("height", H).attr("aria-label", `${T[k].title}: average growth by group, ${cmpView === "raw" ? "as measured" : "within states"}, ${cmpTerm} term.`);
@@ -383,7 +383,7 @@ function comparisons(instant) {
     });
     g.attr("transform", (d, i) => `translate(0,${M.t + i * rh})`);
     g.select(".row-label").text((d) => `${d.label} (${d.n})`);
-    g.select(".top5").text((d) => `${d.top_fifth_pct.toFixed(0)}%`);
+    g.select(".top5").attr("x", W - 4).text((d) => `${d.top_fifth_pct.toFixed(0)}%`);
     g.select("title").text((d) => `${d.label}: ${d.n} seats. As measured ${fmtG(d.raw[0])} (${fmtG(d.raw[1])} to ${fmtG(d.raw[2])}); within states ${fmtG(d.within[0])} (${fmtG(d.within[1])} to ${fmtG(d.within[2])}). ${d.top_fifth_pct}% in the fastest-growing fifth.`);
     const v = (d) => d[cmpView];
     const line = g.select("line.ci").attr("stroke", C.seq[2]);
@@ -409,8 +409,12 @@ drawMap();
 lists();
 growth();
 comparisons(true);
+// The comparison cards change width on their own (one column below 900px, two above), so
+// they watch their own grid rather than the map.
+let cW = $("cmp-grid").clientWidth;
+new ResizeObserver(() => { const w = $("cmp-grid").clientWidth; if (w !== cW) { cW = w; comparisons(true); } }).observe($("cmp-grid"));
 let wW = mapEl.clientWidth;
-new ResizeObserver(() => { if (mapEl.clientWidth !== wW) { wW = mapEl.clientWidth; drawMap(); growth(); comparisons(true); } }).observe(mapEl);
+new ResizeObserver(() => { if (mapEl.clientWidth !== wW) { wW = mapEl.clientWidth; drawMap(); growth(); } }).observe(mapEl);
 dark.addEventListener("change", () => { readColours(); drawMap(); lists(); growth(); $("cmp-grid").innerHTML = ""; comparisons(true); if (selected) renderCard(selected); });
 const m = /seat=([\w-]+)/.exec(location.hash);
 if (m && byId.has(m[1])) pick(m[1]);

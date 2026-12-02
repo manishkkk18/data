@@ -112,7 +112,7 @@
 .cmp-takeaway { max-width: 80ch; margin: var(--s2) 0; padding: var(--s2); border-left: 4px solid var(--accent); background: var(--card); border-radius: 0 var(--radius) var(--radius) 0; color: var(--ink-2); font-size: 16px; }
 .cmp-grid { display: grid; gap: var(--s3); grid-template-columns: 1fr; }
 @media (min-width: 900px) { .cmp-grid { grid-template-columns: 1fr 1fr; } }
-.cmp { padding: var(--s2); background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); }
+.cmp { min-width: 0; overflow: hidden; padding: var(--s2); background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); }
 .cmp h4 { margin: 0 0 var(--s1); font: 600 16px var(--sans); }
 .cmp .top5 { font: 500 12px var(--mono); fill: var(--muted); }
 .cmp .row-label { font: 500 13px var(--sans); fill: var(--ink-2); }
