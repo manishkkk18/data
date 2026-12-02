@@ -116,7 +116,7 @@ def parsed(year: str) -> tuple[list[dict], list[dict]]:
         cands, pcs, notes = parse_excel(RAW / "eci" / EXCEL_YEARS[year], year)
     if notes:
         print(f"  {year}: {len(notes)} parser notes, e.g. {notes[:2]}")
-    f.write_text(json.dumps({"cands": cands, "pcs": pcs}, ensure_ascii=False), encoding="utf-8")
+    f.write_text(json.dumps({"cands": cands, "pcs": pcs}, ensure_ascii=False), encoding="utf-8", newline="\n")
     return cands, pcs
 
 
@@ -190,7 +190,7 @@ def main() -> None:
     if not s_path.exists():
         from parse_pdf import parse_summary
         s = parse_summary(RAW / "eci" / "GE2004_2004_(Vol_II).pdf")
-        s_path.write_text(json.dumps({f"{k[0]}|{k[1]}": v for k, v in s.items()}), encoding="utf-8")
+        s_path.write_text(json.dumps({f"{k[0]}|{k[1]}": v for k, v in s.items()}), encoding="utf-8", newline="\n")
     summary_2004 = {f"{canon_state(k.split('|')[0])}|{k.split('|')[1]}": v
                     for k, v in json.loads(s_path.read_text(encoding="utf-8")).items()}
     # 1999 numbering and names, for 2004's renumbered states
@@ -329,7 +329,7 @@ def main() -> None:
     print("relabelled (code used without the party's reserved symbol):")
     for (y, code, sym), n in sorted(relabelled.items()):
         print(f"   {y} {code} with symbol '{sym}': {n} candidates")
-    (RAW / "parsed" / "relabelled.json").write_text(json.dumps([[*k, n] for k, n in relabelled.items()]), encoding="utf-8")
+    (RAW / "parsed" / "relabelled.json").write_text(json.dumps([[*k, n] for k, n in relabelled.items()]), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

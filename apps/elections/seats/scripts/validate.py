@@ -87,7 +87,7 @@ def eci_national_table_new(year: str) -> dict[str, dict]:
 
 
 def main() -> None:
-    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     rows = list(csv.DictReader((OUT / "results.csv").open(encoding="utf-8")))
     by = defaultdict(lambda: defaultdict(list))
     for r in rows:

@@ -95,7 +95,7 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     out = pd.concat(rows).round({"mean_rad": 4, "sum_rad": 3, "lit_pct": 3, "valid_pct": 2})
     out.to_csv(OUT / "pc_nightlights.csv", index=False, lineterminator="\n")
-    (OUT / "pc_nightlights_check.json").write_text(json.dumps(check, indent=1) + "\n", encoding="utf-8")
+    (OUT / "pc_nightlights_check.json").write_text(json.dumps(check, indent=1) + "\n", encoding="utf-8", newline="\n")
     bad = [c for c in check if c["diff_pct"] is not None and abs(c["diff_pct"]) > 2]
     if bad:
         sys.exit(f"Constituency and district totals differ by more than 2%: {bad}")

@@ -1,9 +1,9 @@
 # Party families: coverage
 
 - Seat wins 1977-2024: **7019** (one per seat per Lok Sabha).
-- Won by a party with a family row: **5904** (84.1%).
+- Won by a party with a family row: **6073** (86.5%).
 - Won by independents: 93 (each independent is their own family).
-- The rest (1022) are parties with no row: each is its own family.
+- The rest (853) are parties with no row: each is its own family.
 
 ## Flagged rows (splits and unclear successions: not joined to another party's history)
 
@@ -48,7 +48,6 @@
 | SAD | 1977, 1980, 1984, 1996, 1998, 1999, 2004, 2009, 2014, 2019, 2024 | 54 |
 | JKN | 1977, 1980, 1984, 1989, 1998, 1999, 2004, 2009, 2019, 2024 | 28 |
 | DMK | 1977, 1980, 1984, 1996, 1998, 1999, 2004, 2009, 2019, 2024 | 135 |
-| SP | 1996, 1998, 1999, 2004, 2009, 2014, 2019, 2024 | 169 |
 | JMM | 1989, 1991, 1996, 2004, 2009, 2014, 2019, 2024 | 23 |
 | BSP | 1989, 1991, 1996, 1998, 1999, 2004, 2009, 2019 | 86 |
 | RJD | 1998, 1999, 2004, 2009, 2014, 2024 | 60 |

@@ -149,7 +149,7 @@ def main() -> None:
     names = {r["family"]: r["family_name"] for r in _csv.DictReader((MAP / "party_families.csv").open(encoding="utf-8"))}
     gov = list(_csv.DictReader((MAP / "governments.csv").open(encoding="utf-8")))
     (out_dir / "seat_history.json").write_text(json.dumps({"seats": hist, "family_names": names, "governments": gov},
-                                                          ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+                                                          ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
     print(f"{len(hist)} seat histories ->", out_dir / "seat_history.json")
 
 
