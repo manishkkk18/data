@@ -85,6 +85,7 @@ def frame() -> pd.DataFrame:
                 "aligned": int(h["family"] == pm), "nda": int(h["party"] in nda[ls]),
                 "margin": h["margin_pct"], "pm_margin": pm_margin, "streak": streak,
                 "switches": sum(1 for x, y in zip(seq, seq[1:]) if x != y),
+                "elections": len(seq),  # elections on 2008 boundaries so far: 2 in 2014, 3 in 2019
             })
     return pd.DataFrame(rows)
 
@@ -111,6 +112,46 @@ def binned(df: pd.DataFrame, x: str, bins: int = 15) -> list[dict]:
     # (binned per term; the pooled bins use the same state-only adjustment)
     g = d.groupby("bin").agg(x=(x + "_r", "mean"), y=("growth_r", "mean"), n=("growth_r", "size"))
     return [{k: round(float(v), 2) for k, v in r.items()} for r in g.to_dict("records")]
+
+
+GROUPINGS = {
+    # key: (label, [(group label, row filter)])
+    "aligned": ("MP from the ruling party", [
+        ("MP from the PM's party", lambda d: d.aligned == 1), ("MP from another party", lambda d: d.aligned == 0)]),
+    "consistent": ("Same party every time", [
+        ("Same party every election since 2009", lambda d: d.streak == d.elections),
+        ("Changed hands at least once", lambda d: d.streak < d.elections)]),
+    "streak": ("Streak at the election", [
+        ("1 (new party)", lambda d: d.streak == 1), ("2 in a row", lambda d: d.streak == 2), ("3 in a row", lambda d: d.streak == 3)]),
+    "margin": ("Winning margin", [
+        ("Close: under 5%", lambda d: d.margin < 5), ("5% to 15%", lambda d: (d.margin >= 5) & (d.margin < 15)),
+        ("Over 15%", lambda d: d.margin >= 15)]),
+}
+
+
+def groups(d: pd.DataFrame, fe: str) -> dict:
+    """Average growth per group, as measured and within states (state effects and starting
+    brightness removed), with simple 95% ranges (mean +/- 1.96 standard errors), and the share
+    of each group's seats that are in the term's fastest-growing fifth."""
+    d = d.copy()
+    r = smf.ols(f"growth ~ log_base + {fe}", data=d).fit()
+    d["adj"] = r.resid + d.growth.mean()
+    top = d.growth >= d.growth.quantile(.8)
+    out = {}
+    for key, (title, gs) in GROUPINGS.items():
+        rows = []
+        for label, f in gs:
+            m = f(d).fillna(False).astype(bool)
+            g = d[m]
+            if len(g) < 5:
+                continue
+            def ci(x):
+                se = x.std(ddof=1) / math.sqrt(len(x))
+                return [round(x.mean(), 1), round(x.mean() - 1.96 * se, 1), round(x.mean() + 1.96 * se, 1)]
+            rows.append({"label": label, "n": int(len(g)), "raw": ci(g.growth), "within": ci(g.adj),
+                         "top_fifth_pct": round(float(top[m].mean() * 100), 1)})
+        out[key] = {"title": title, "groups": rows}
+    return out
 
 
 def main() -> None:
@@ -149,6 +190,7 @@ def main() -> None:
         else:
             res["close"] = {"n": len(close), "note": "too few close contests for a comparison"}
         res["binned_margin"] = binned(d.dropna(subset=["margin"]), "margin")
+        res["groups"] = groups(d, fe)
         res["dist"] = {k: np.percentile(d[d.aligned == v].growth, [10, 25, 50, 75, 90]).round(1).tolist()
                        for k, v in (("aligned", 1), ("not_aligned", 0))}
         out["terms"][term] = res

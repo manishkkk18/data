@@ -166,6 +166,163 @@
      "n": 37.0
     }
    ],
+   "groups": {
+    "aligned": {
+     "title": "MP from the ruling party",
+     "groups": [
+      {
+       "label": "MP from the PM's party",
+       "n": 282,
+       "raw": [
+        30.6,
+        26.0,
+        35.3
+       ],
+       "within": [
+        27.3,
+        24.9,
+        29.6
+       ],
+       "top_fifth_pct": 24.8
+      },
+      {
+       "label": "MP from another party",
+       "n": 261,
+       "raw": [
+        22.1,
+        18.3,
+        26.0
+       ],
+       "within": [
+        25.7,
+        23.6,
+        27.9
+       ],
+       "top_fifth_pct": 14.9
+      }
+     ]
+    },
+    "consistent": {
+     "title": "Same party every time",
+     "groups": [
+      {
+       "label": "Same party every election since 2009",
+       "n": 223,
+       "raw": [
+        23.7,
+        19.4,
+        28.1
+       ],
+       "within": [
+        28.1,
+        25.7,
+        30.5
+       ],
+       "top_fifth_pct": 14.8
+      },
+      {
+       "label": "Changed hands at least once",
+       "n": 320,
+       "raw": [
+        28.5,
+        24.3,
+        32.7
+       ],
+       "within": [
+        25.4,
+        23.3,
+        27.6
+       ],
+       "top_fifth_pct": 23.8
+      }
+     ]
+    },
+    "streak": {
+     "title": "Streak at the election",
+     "groups": [
+      {
+       "label": "1 (new party)",
+       "n": 320,
+       "raw": [
+        28.5,
+        24.3,
+        32.7
+       ],
+       "within": [
+        25.4,
+        23.3,
+        27.6
+       ],
+       "top_fifth_pct": 23.8
+      },
+      {
+       "label": "2 in a row",
+       "n": 223,
+       "raw": [
+        23.7,
+        19.4,
+        28.1
+       ],
+       "within": [
+        28.1,
+        25.7,
+        30.5
+       ],
+       "top_fifth_pct": 14.8
+      }
+     ]
+    },
+    "margin": {
+     "title": "Winning margin",
+     "groups": [
+      {
+       "label": "Close: under 5%",
+       "n": 96,
+       "raw": [
+        27.5,
+        20.5,
+        34.5
+       ],
+       "within": [
+        24.1,
+        20.8,
+        27.4
+       ],
+       "top_fifth_pct": 19.8
+      },
+      {
+       "label": "5% to 15%",
+       "n": 206,
+       "raw": [
+        27.0,
+        21.8,
+        32.3
+       ],
+       "within": [
+        26.1,
+        23.4,
+        28.9
+       ],
+       "top_fifth_pct": 20.4
+      },
+      {
+       "label": "Over 15%",
+       "n": 241,
+       "raw": [
+        25.7,
+        21.3,
+        30.1
+       ],
+       "within": [
+        27.8,
+        25.5,
+        30.2
+       ],
+       "top_fifth_pct": 19.9
+      }
+     ]
+    }
+   },
    "dist": {
     "aligned": [
      -11.3,
@@ -349,6 +506,178 @@
      "n": 37.0
     }
    ],
+   "groups": {
+    "aligned": {
+     "title": "MP from the ruling party",
+     "groups": [
+      {
+       "label": "MP from the PM's party",
+       "n": 303,
+       "raw": [
+        56.0,
+        53.3,
+        58.7
+       ],
+       "within": [
+        57.9,
+        56.0,
+        59.8
+       ],
+       "top_fifth_pct": 16.5
+      },
+      {
+       "label": "MP from another party",
+       "n": 240,
+       "raw": [
+        59.0,
+        55.6,
+        62.4
+       ],
+       "within": [
+        56.7,
+        54.5,
+        58.9
+       ],
+       "top_fifth_pct": 24.6
+      }
+     ]
+    },
+    "consistent": {
+     "title": "Same party every time",
+     "groups": [
+      {
+       "label": "Same party every election since 2009",
+       "n": 157,
+       "raw": [
+        58.8,
+        54.2,
+        63.3
+       ],
+       "within": [
+        57.1,
+        54.2,
+        60.0
+       ],
+       "top_fifth_pct": 23.6
+      },
+      {
+       "label": "Changed hands at least once",
+       "n": 386,
+       "raw": [
+        56.8,
+        54.4,
+        59.1
+       ],
+       "within": [
+        57.5,
+        55.8,
+        59.1
+       ],
+       "top_fifth_pct": 18.7
+      }
+     ]
+    },
+    "streak": {
+     "title": "Streak at the election",
+     "groups": [
+      {
+       "label": "1 (new party)",
+       "n": 187,
+       "raw": [
+        59.3,
+        56.1,
+        62.5
+       ],
+       "within": [
+        57.9,
+        55.6,
+        60.2
+       ],
+       "top_fifth_pct": 20.9
+      },
+      {
+       "label": "2 in a row",
+       "n": 199,
+       "raw": [
+        54.4,
+        51.0,
+        57.9
+       ],
+       "within": [
+        57.0,
+        54.6,
+        59.5
+       ],
+       "top_fifth_pct": 16.6
+      },
+      {
+       "label": "3 in a row",
+       "n": 157,
+       "raw": [
+        58.8,
+        54.2,
+        63.3
+       ],
+       "within": [
+        57.1,
+        54.2,
+        60.0
+       ],
+       "top_fifth_pct": 23.6
+      }
+     ]
+    },
+    "margin": {
+     "title": "Winning margin",
+     "groups": [
+      {
+       "label": "Close: under 5%",
+       "n": 97,
+       "raw": [
+        61.3,
+        56.5,
+        66.0
+       ],
+       "within": [
+        59.3,
+        56.3,
+        62.3
+       ],
+       "top_fifth_pct": 26.8
+      },
+      {
+       "label": "5% to 15%",
+       "n": 172,
+       "raw": [
+        58.6,
+        54.9,
+        62.2
+       ],
+       "within": [
+        56.9,
+        54.3,
+        59.4
+       ],
+       "top_fifth_pct": 23.3
+      },
+      {
+       "label": "Over 15%",
+       "n": 274,
+       "raw": [
+        55.2,
+        52.1,
+        58.3
+       ],
+       "within": [
+        57.0,
+        54.8,
+        59.1
+       ],
+       "top_fifth_pct": 15.7
+      }
+     ]
+    }
+   },
    "dist": {
     "aligned": [
      25.6,
@@ -532,6 +861,178 @@
      "n": 73.0
     }
    ],
+   "groups": {
+    "aligned": {
+     "title": "MP from the ruling party",
+     "groups": [
+      {
+       "label": "MP from the PM's party",
+       "n": 585,
+       "raw": [
+        43.8,
+        41.0,
+        46.6
+       ],
+       "within": [
+        42.6,
+        41.1,
+        44.1
+       ],
+       "top_fifth_pct": 20.7
+      },
+      {
+       "label": "MP from another party",
+       "n": 501,
+       "raw": [
+        39.8,
+        36.7,
+        42.8
+       ],
+       "within": [
+        41.2,
+        39.6,
+        42.8
+       ],
+       "top_fifth_pct": 19.4
+      }
+     ]
+    },
+    "consistent": {
+     "title": "Same party every time",
+     "groups": [
+      {
+       "label": "Same party every election since 2009",
+       "n": 380,
+       "raw": [
+        38.2,
+        34.6,
+        41.8
+       ],
+       "within": [
+        42.7,
+        40.9,
+        44.6
+       ],
+       "top_fifth_pct": 17.6
+      },
+      {
+       "label": "Changed hands at least once",
+       "n": 706,
+       "raw": [
+        44.0,
+        41.4,
+        46.5
+       ],
+       "within": [
+        41.5,
+        40.2,
+        42.8
+       ],
+       "top_fifth_pct": 21.4
+      }
+     ]
+    },
+    "streak": {
+     "title": "Streak at the election",
+     "groups": [
+      {
+       "label": "1 (new party)",
+       "n": 507,
+       "raw": [
+        39.8,
+        36.7,
+        43.0
+       ],
+       "within": [
+        41.4,
+        39.9,
+        43.0
+       ],
+       "top_fifth_pct": 19.5
+      },
+      {
+       "label": "2 in a row",
+       "n": 422,
+       "raw": [
+        38.2,
+        35.1,
+        41.4
+       ],
+       "within": [
+        42.7,
+        41.0,
+        44.5
+       ],
+       "top_fifth_pct": 16.1
+      },
+      {
+       "label": "3 in a row",
+       "n": 157,
+       "raw": [
+        58.8,
+        54.2,
+        63.3
+       ],
+       "within": [
+        41.5,
+        38.5,
+        44.4
+       ],
+       "top_fifth_pct": 32.5
+      }
+     ]
+    },
+    "margin": {
+     "title": "Winning margin",
+     "groups": [
+      {
+       "label": "Close: under 5%",
+       "n": 193,
+       "raw": [
+        44.5,
+        39.6,
+        49.3
+       ],
+       "within": [
+        41.8,
+        39.6,
+        44.1
+       ],
+       "top_fifth_pct": 23.3
+      },
+      {
+       "label": "5% to 15%",
+       "n": 378,
+       "raw": [
+        41.4,
+        37.7,
+        45.1
+       ],
+       "within": [
+        41.5,
+        39.5,
+        43.4
+       ],
+       "top_fifth_pct": 21.2
+      },
+      {
+       "label": "Over 15%",
+       "n": 515,
+       "raw": [
+        41.4,
+        38.5,
+        44.3
+       ],
+       "within": [
+        42.3,
+        40.7,
+        43.9
+       ],
+       "top_fifth_pct": 18.1
+      }
+     ]
+    }
+   },
    "dist": {
     "aligned": [
      -1.1,

@@ -339,13 +339,79 @@ function growth() {
     `That range includes zero and is wide, because there are few close seats: it can neither show an effect nor rule out a moderate one, in either direction.`;
 }
 
+// ---------------------------------------------------------------- simple comparisons
+// Average growth by type of seat (dot) with a 95% range (line), as measured or within states.
+// One x scale per term, shared by both views, so switching the view moves the dots.
+let cmpTerm = "2019", cmpView = "raw";
+const ORDER = ["aligned", "consistent", "streak", "margin"];
+function comparisons(instant) {
+  const T = G.terms[cmpTerm].groups;
+  const all = ORDER.flatMap((k) => T[k].groups.flatMap((g) => [g.raw[1], g.raw[2], g.within[1], g.within[2]]));
+  const grid = $("cmp-grid");
+  if (!grid.children.length || grid.dataset.term !== cmpTerm || grid._w !== grid.clientWidth) {
+    grid.innerHTML = ORDER.map((k) => `<div class="cmp" data-k="${k}"><h4>${esc(T[k].title)}</h4><div class="chart"></div></div>`).join("");
+    grid.dataset.term = cmpTerm;
+    grid._w = grid.clientWidth;
+    instant = true;
+  }
+  ORDER.forEach((k) => {
+    const el = grid.querySelector(`.cmp[data-k="${k}"] .chart`);
+    const rows = T[k].groups;
+    // Each group's label sits on its own line above its range, so long labels never collide.
+    const W = el.clientWidth, rh = 48, ly = 13, cy = 33, M = { t: 16, r: 52, b: 24, l: 8 };
+    const H = M.t + rows.length * rh + M.b;
+    const x = d3.scaleLinear().domain(d3.extent(all)).nice().range([M.l, W - M.r]);
+    let svg = d3.select(el).select("svg");
+    if (svg.empty()) {
+      svg = d3.select(el).append("svg").attr("role", "img");
+      svg.append("g").attr("class", "axis");
+      svg.append("g").attr("class", "rows");
+      svg.append("text").attr("class", "top5 hdr").attr("y", 10).attr("text-anchor", "end").text("Top fifth");
+    }
+    svg.select(".hdr").attr("x", W - 4);
+    svg.attr("width", W).attr("height", H).attr("aria-label", `${T[k].title}: average growth by group, ${cmpView === "raw" ? "as measured" : "within states"}, ${cmpTerm} term.`);
+    svg.select(".axis").attr("transform", `translate(0,${H - M.b + 4})`)
+      .call(d3.axisBottom(x).ticks(W < 420 ? 3 : 5).tickFormat((v) => fmtG(v)).tickSize(0)).call((g) => g.select(".domain").remove());
+    const g = svg.select(".rows").selectAll("g.r").data(rows, (d) => d.label).join((enter) => {
+      const r = enter.append("g").attr("class", "r");
+      r.append("text").attr("class", "row-label").attr("x", M.l).attr("y", ly);
+      r.append("line").attr("class", "ci").attr("y1", cy).attr("y2", cy).attr("stroke-width", 2.5).attr("stroke-linecap", "round");
+      r.append("circle").attr("r", 6).attr("cy", cy).attr("stroke-width", 1.5);
+      r.append("text").attr("class", "top5").attr("x", W - 4).attr("y", cy).attr("dy", ".35em").attr("text-anchor", "end");
+      r.append("title");
+      return r;
+    });
+    g.attr("transform", (d, i) => `translate(0,${M.t + i * rh})`);
+    g.select(".row-label").text((d) => `${d.label} (${d.n})`);
+    g.select(".top5").text((d) => `${d.top_fifth_pct.toFixed(0)}%`);
+    g.select("title").text((d) => `${d.label}: ${d.n} seats. As measured ${fmtG(d.raw[0])} (${fmtG(d.raw[1])} to ${fmtG(d.raw[2])}); within states ${fmtG(d.within[0])} (${fmtG(d.within[1])} to ${fmtG(d.within[2])}). ${d.top_fifth_pct}% in the fastest-growing fifth.`);
+    const v = (d) => d[cmpView];
+    const line = g.select("line.ci").attr("stroke", C.seq[2]);
+    const dot = g.select("circle").attr("fill", C.seq[4]).attr("stroke", C.paper);
+    (instant ? line : tr(line, "c", 450)).attr("x1", (d) => x(v(d)[1])).attr("x2", (d) => x(v(d)[2]));
+    (instant ? dot : tr(dot, "c", 450)).attr("cx", (d) => x(v(d)[0]));
+  });
+  // One sentence that reads the first comparison in the current view.
+  const [a, b] = T.aligned.groups;
+  const overlap = (p, q) => p[cmpView][1] <= q[cmpView][2] && q[cmpView][1] <= p[cmpView][2];
+  const view = cmpView === "raw" ? "As measured" : "Within states";
+  const other = cmpView === "raw" ? a.within : a.raw, otherB = cmpView === "raw" ? b.within : b.raw;
+  $("cmp-takeaway").innerHTML = `<b>${view}, ${cmpTerm} term:</b> seats with an MP from the Prime Minister's party grew ${fmtG(a[cmpView][0])} on average, ` +
+    `other seats ${fmtG(b[cmpView][0])}. ${overlap(a, b) ? "The ranges overlap: no clear difference." : "The ranges don't overlap."} ` +
+    `${cmpView === "raw" ? `Within states the figures are ${fmtG(other[0])} and ${fmtG(otherB[0])}: switch the view to see how much of the gap comes from which states the seats are in.`
+      : `As measured they were ${fmtG(other[0])} and ${fmtG(otherB[0])}.`}`;
+}
+segmented($("cmp-term"), (v) => { cmpTerm = v; comparisons(); track(`cmp-${v}`); });
+segmented($("cmp-view"), (v) => { cmpView = v; comparisons(); track(`cmp-${v}`); });
+
 // ---------------------------------------------------------------- start
 drawMap();
 lists();
 growth();
+comparisons(true);
 let wW = mapEl.clientWidth;
-new ResizeObserver(() => { if (mapEl.clientWidth !== wW) { wW = mapEl.clientWidth; drawMap(); growth(); } }).observe(mapEl);
-dark.addEventListener("change", () => { readColours(); drawMap(); lists(); growth(); if (selected) renderCard(selected); });
+new ResizeObserver(() => { if (mapEl.clientWidth !== wW) { wW = mapEl.clientWidth; drawMap(); growth(); comparisons(true); } }).observe(mapEl);
+dark.addEventListener("change", () => { readColours(); drawMap(); lists(); growth(); $("cmp-grid").innerHTML = ""; comparisons(true); if (selected) renderCard(selected); });
 const m = /seat=([\w-]+)/.exec(location.hash);
 if (m && byId.has(m[1])) pick(m[1]);
 sectionProgress($("progress"), $("nav"), ["finder", "map", "lists", "growth", "method"]);

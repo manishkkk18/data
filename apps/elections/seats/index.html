@@ -140,6 +140,28 @@
         <p class="lede" id="growth-lede"></p>
         <div class="tiles growth-tiles" id="growth-tiles"></div>
 
+        <h3 class="sub-title">Simple comparisons: average growth by type of seat</h3>
+        <p class="note">Each dot is the average night-lights growth over the term for a group of seats; the line is its 95% range. Overlapping lines mean no clear difference. "As measured" is the plain average; "Within states" removes differences between states and in starting brightness, so seats are compared with others in the same state.</p>
+        <div class="cmp-controls">
+          <div class="ctl">
+            <span class="ctl-label" id="cmp-term-label">Term</span>
+            <div class="seg seg-2" role="group" aria-labelledby="cmp-term-label" id="cmp-term">
+              <button type="button" data-v="2019" aria-pressed="true">2019 term (2019→2024)</button>
+              <button type="button" data-v="2014" aria-pressed="false">2014 term (2015→2019)</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="cmp-view-label">View</span>
+            <div class="seg seg-2" role="group" aria-labelledby="cmp-view-label" id="cmp-view">
+              <button type="button" data-v="raw" aria-pressed="true">As measured</button>
+              <button type="button" data-v="within" aria-pressed="false">Within states</button>
+            </div>
+          </div>
+        </div>
+        <p class="cmp-takeaway" id="cmp-takeaway" aria-live="polite"></p>
+        <div class="cmp-grid" id="cmp-grid"></div>
+        <p class="note">Right-hand figure: the share of the group's seats that are among the term's fastest-growing fifth (20% would be expected if growth were unrelated to the grouping). Ranges are simple (mean ± 1.96 standard errors); the estimates below use ranges that also allow for seats in the same state moving together.</p>
+
         <h3 class="sub-title">The estimates, side by side</h3>
         <p class="note">Difference in night-lights growth over a term between seats whose MP was from the Prime Minister's party and other seats, in percentage points, with 95% confidence intervals. A line crossing zero means no clear difference.</p>
         <div class="legend" id="est-legend"></div>
