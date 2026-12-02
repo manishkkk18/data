@@ -47,6 +47,17 @@ def main() -> None:
         i = usual[f] if f in usual else free.pop(0)
         colours[f] = {"slot": i, "light": SLOTS_LIGHT[i], "dark": SLOTS_DARK[i]}
 
+    # Night-lights growth per 2008 constituency over each term, as in growth.py:
+    # log change in the sum of lights x100 (2014 term: 2015 -> 2019; 2019 term: 2019 -> 2024).
+    import math
+    lights = {}
+    for r in csv.DictReader((DATA / "pc_nightlights.csv").open(encoding="utf-8")):
+        if r["sum_rad"]:
+            lights[(r["pc_id"], int(r["year"]))] = float(r["sum_rad"])
+    def g(pc, y0, y1):
+        a, b = lights.get((pc, y0)), lights.get((pc, y1))
+        return round((math.log(b) - math.log(a)) * 100, 1) if a and b and a > 0 and b > 0 else None
+
     out = []
     for s in seats:
         hist = {}
@@ -55,7 +66,9 @@ def main() -> None:
                                            h["turnout_pct"], 1 if h["unopposed"] else 0, h["with_government"], h["candidates"]]
         out.append({"id": s["id"], "era": s["era"], "st": s["state"], "nm": s["name"], "res": s["reserved"],
                     "h": hist, "sk": s["streak"], "skf": s["streak_family"], "sw": s["switches"],
-                    "bh": s["bellwether_hits"], "bs": s["bellwether_scored"], "prev": s["same_name_earlier"]})
+                    "bh": s["bellwether_hits"], "bs": s["bellwether_scored"], "prev": s["same_name_earlier"],
+                    # night-lights growth [2014 term, 2019 term]; 2008 constituencies only
+                    "ng": [g(s["id"], 2015, 2019), g(s["id"], 2019, 2024)] if s["era"] == "2008" else None})
     WEB.mkdir(parents=True, exist_ok=True)
     (WEB / "seats.json").write_text(json.dumps({
         "fields": ["party", "family", "candidate", "runner_up", "margin_pct", "turnout_pct", "unopposed", "with_government", "candidates"],

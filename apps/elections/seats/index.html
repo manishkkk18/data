@@ -79,12 +79,20 @@
         <div class="map-controls">
           <div class="ctl">
             <span class="ctl-label" id="mode-label">Colour by</span>
-            <div class="seg seg-5" role="group" aria-labelledby="mode-label" id="mapmode">
+            <div class="seg seg-6" role="group" aria-labelledby="mode-label" id="mapmode">
               <button type="button" data-v="party" aria-pressed="true">Party, 2024</button>
               <button type="button" data-v="streak" aria-pressed="false">Streak</button>
               <button type="button" data-v="switches" aria-pressed="false">Switches since 2009</button>
               <button type="button" data-v="switches77" aria-pressed="false">Since 1977, by name</button>
               <button type="button" data-v="bell" aria-pressed="false">Bellwether</button>
+              <button type="button" data-v="growth" aria-pressed="false">Night-lights growth</button>
+            </div>
+          </div>
+          <div class="ctl" id="term-ctl" hidden>
+            <span class="ctl-label" id="term-label">Term</span>
+            <div class="seg seg-2" role="group" aria-labelledby="term-label" id="growth-term">
+              <button type="button" data-v="1" aria-pressed="true">2019 term (2019→2024)</button>
+              <button type="button" data-v="0" aria-pressed="false">2014 term (2015→2019)</button>
             </div>
           </div>
         </div>

@@ -73,6 +73,10 @@ year 2015–2025 (`pc_nightlights_check.json`).
   checked: 336 and 353 seats); close elections (margin under 5%) as a local regression
   discontinuity. Result: no clear difference (pooled within-state +2.9 points, 95% range
   −1.9 to 7.7).
+- **Growth map**: the map's "Night-lights growth" mode shows each 2008 constituency's raw
+  growth over the 2014 or 2019 term (same measure as `growth.py`, shown as % change) in five
+  equal-count groups for that term, one hue. It accounts for nothing (states, starting
+  brightness, parties); the alignment comparison is in section 3.
 - **Colours**: on a map any two parties can be neighbours, so the party palette must pass the
   dataviz validator for all pairs: only 4 colours do, in both modes. The 4 party families
   with the most seats in 2009–2024 get them (nearest their usual colour); all others are grey

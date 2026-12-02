@@ -61,9 +61,11 @@
 
 /* ---------- map ---------- */
 .map-controls { margin-bottom: var(--s2); }
-.seg-5 { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); }
-.seg-5 button:last-child { grid-column: 1 / -1; }   /* 5 options on 2 columns: the last spans the row, no orphan */
-@media (min-width: 900px) { .seg-5 { grid-auto-flow: column; grid-template-columns: none; } .seg-5 button:last-child { grid-column: auto; } }
+/* 6 map modes: 2 columns on phones, 3 on tablets, one row on desktop (no orphans) */
+.seg-6 { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 640px) { .seg-6 { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .seg-6 { grid-auto-flow: column; grid-template-columns: none; } }
+.map-controls { display: grid; gap: var(--s2); }
 .mapfig { max-width: 820px; }
 .pcmap { position: relative; width: 100%; aspect-ratio: 1 / 1.08; }
 .pcmap svg { display: block; width: 100%; height: auto; }

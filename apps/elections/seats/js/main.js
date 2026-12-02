@@ -77,6 +77,7 @@ function renderCard(id, target = $("seatcard")) {
     `<p class="c">${last ? `${esc(last[F.candidate])} (${esc(last[F.party])}) won${last[F.unopposed] ? "" : ` over ${esc(last[F.runner_up] || "–")}; turnout ${pct(last[F.turnout_pct])}`}` : ""}</p></div>` +
     `</div><div class="strip-scroll"><div class="strip">${strip}</div></div>` +
     `<div class="eras">${chain.map((x) => `<span style="flex:${ERAS[x.era].length}">${ERA_LABEL[x.era]}</span>`).join("")}</div>` +
+    (chain.find((x) => x.ng) ? (() => { const n = chain.find((x) => x.ng).ng; return `<p class="note">Night-time brightness (2008 constituency): ${n[0] == null ? "–" : fmtG(n[0])} over the 2014 term (2015→2019), ${n[1] == null ? "–" : fmtG(n[1])} over the 2019 term (2019→2024).</p>`; })() : "") +
     (chain.length > 1 ? `<p class="note">Dashed line: the boundaries were redrawn. The seats on either side share a name, not an area; streaks and switches are counted separately for each.</p>` : "") +
     `<details class="detail"><summary>Every result (table)</summary><div class="tbl-scroll"><table><thead><tr><th>Lok Sabha</th><th>Winner</th><th>Party</th><th>Runner-up</th><th>Margin</th><th>Turnout*</th></tr></thead><tbody>` +
     chain.flatMap((x) => ERAS[x.era].map((ls) => {
@@ -150,7 +151,23 @@ const MODES = {
     note: "Changes of winning party since 1977, linking each seat to the 1977–2004 seat of the same name. The boundaries were redrawn in 2008, so this joins two different areas that share a name; hatched seats have no same-name predecessor." },
   bell: { value: (s) => (s.bs ? s.bh : null), colour: (v) => C.seq[v], legend: () => [0, 1, 2, 3, 4].map((v) => [v, `${v} of 4`, C.seq[v]]),
     note: "How often, 2009–2024, the seat's winner was from the party that went on to lead the government (the Prime Minister's party)." },
+  // Night-lights growth over a term: five equal-count groups (quintiles) for that term, one hue.
+  growth: { value: (s) => s.ng?.[term] ?? null, colour: (v) => C.seq[growthBin(v)],
+    legend: () => growthCuts().map((_, i, cuts) => [`g${i}`, i === 0 ? `under ${fmtG(cuts[1])}` : i === 4 ? `${fmtG(cuts[4])} or more` : `${fmtG(cuts[i])} to ${fmtG(cuts[i + 1])}`, C.seq[i]]),
+    note: "Change in each constituency's night-time brightness (NASA Black Marble) over the term, in five equal-sized groups. This is raw growth: it doesn't account for state differences or starting brightness, and says nothing about parties. Section 3 compares seats by their MP's party, within states." },
 };
+let term = 1; // 0: 2014 term (2015->2019), 1: 2019 term (2019->2024)
+const pctChange = (logPts) => (Math.exp(logPts / 100) - 1) * 100; // stored as log change x100
+const fmtG = (v) => `${pctChange(v) >= 0 ? "+" : "−"}${Math.abs(pctChange(v)).toFixed(0)}%`;
+const growthCache = {};
+function growthCuts() { // [min, q20, q40, q60, q80] of the term's values
+  if (!growthCache[term]) {
+    const v = D.seats.filter((s) => s.era === "2008" && s.ng?.[term] != null).map((s) => s.ng[term]).sort((a, b) => a - b);
+    growthCache[term] = [0, .2, .4, .6, .8].map((q) => v[Math.floor(q * (v.length - 1))]);
+  }
+  return growthCache[term];
+}
+const growthBin = (v) => { const c = growthCuts(); let i = 0; while (i < 4 && v >= c[i + 1]) i++; return i; };
 let paths;
 function drawMap() {
   const W = mapEl.clientWidth;
@@ -175,7 +192,9 @@ function showTip(ev, s) {
     (redrawn(s) ? `<div class="dim">Redrawn before 2024: see the seat finder</div>` : "") +
     (l ? `<div class="row"><span>${h(s, "2024") ? "2024" : "2019"}</span><span>${esc(l[F.party])}</span></div>` : "") +
     `<div class="row"><span>Streak</span><span>${s.sk}</span></div><div class="row"><span>Switches 2009–24</span><span>${s.sw}</span></div>` +
-    `<div class="row"><span>With government</span><span>${s.bh} of ${s.bs}</span></div>`;
+    `<div class="row"><span>With government</span><span>${s.bh} of ${s.bs}</span></div>` +
+    (s.ng ? `<div class="row"><span>Night lights 2019→24</span><span>${s.ng[1] == null ? "–" : fmtG(s.ng[1])}</span></div>` +
+      `<div class="row"><span>Night lights 2015→19</span><span>${s.ng[0] == null ? "–" : fmtG(s.ng[0])}</span></div>` : "");
   tip.hidden = false;
   const x = ev.clientX - r.left, y = ev.clientY - r.top;
   tip.style.left = `${Math.min(x + 14, r.width - tip.offsetWidth)}px`;
@@ -184,7 +203,8 @@ function showTip(ev, s) {
 function paintMap(instant) {
   if (!paths) return;
   const m = MODES[mode];
-  const val = (f) => { const s = s08(f.properties.pc_id); return !s || redrawn(s) && mode !== "switches77" ? undefined : m.value(s); };
+  // Night lights don't depend on elections, so redrawn Assam/J&K seats are coloured in "growth".
+  const val = (f) => { const s = s08(f.properties.pc_id); return !s || redrawn(s) && !["switches77", "growth"].includes(mode) ? undefined : m.value(s); };
   const fill = (f) => {
     const s = s08(f.properties.pc_id);
     if (!s || redrawn(s) && ["party", "streak", "bell"].includes(mode)) return "url(#hatch)";
@@ -193,14 +213,18 @@ function paintMap(instant) {
   };
   const sel = (s) => [s?.id, s?.prev, next.get(s?.id)].includes(selected) || chainOf(selected || "").some((c) => c.id === s?.id);
   (instant ? paths : tr(paths, "fill", 300)).attr("fill", fill);
+  // legend isolation compares the legend key: in "growth" the key is the group (g0..g4)
+  const key = (f) => (mode === "growth" ? (val(f) == null ? null : `g${growthBin(val(f))}`) : val(f));
   paths.classed("sel", (f) => Boolean(selected) && sel(s08(f.properties.pc_id)))
-    .classed("dim", (f) => isolate != null && String(val(f)) !== String(isolate) && !(isolate === "__other" && !D.colours[val(f)] && !String(val(f)).startsWith("IND:")) && !(isolate === "__ind" && String(val(f)).startsWith("IND:")));
+    .classed("dim", (f) => isolate != null && String(key(f)) !== String(isolate) && !(isolate === "__other" && !D.colours[val(f)] && !String(val(f)).startsWith("IND:")) && !(isolate === "__ind" && String(val(f)).startsWith("IND:")));
+  $("term-ctl").hidden = mode !== "growth";
   $("map-legend").innerHTML = m.legend().map(([v, label, col]) =>
     `<button type="button" class="key" data-v="${esc(v)}" aria-pressed="${String(isolate) === String(v)}"><span class="sw" style="background:${col}"></span>${esc(label)}</button>`).join("") +
-    `<span class="key"><span class="sw" style="background:url(#hatch);background:repeating-linear-gradient(45deg,${C.other} 0 2px,transparent 2px 5px)"></span>${mode === "switches77" ? "No same-name seat before 2008" : "Redrawn before 2024 / no data"}</span>`;
+    (mode === "growth" ? "" : `<span class="key"><span class="sw" style="background:repeating-linear-gradient(45deg,${C.other} 0 2px,transparent 2px 5px)"></span>${mode === "switches77" ? "No same-name seat before 2008" : "Redrawn before 2024 / no data"}</span>`);
   $("map-note").textContent = m.note + " Tap a legend entry to show only those seats.";
 }
 segmented($("mapmode"), (v) => { mode = v; isolate = null; paintMap(); track(`map-${v}`); });
+segmented($("growth-term"), (v) => { term = +v; isolate = null; paintMap(); track(`map-growth-${v}`); });
 $("map-legend").addEventListener("click", (e) => {
   const b = e.target.closest("button.key"); if (!b) return;
   isolate = String(isolate) === b.dataset.v ? null : b.dataset.v;
