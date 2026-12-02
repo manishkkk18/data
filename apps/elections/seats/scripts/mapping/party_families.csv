@@ -1,0 +1,60 @@
+code,years,family,family_name,relation,flag,note
+INC,*,INC,Indian National Congress,itself,,
+INC(I),1980,INC,Indian National Congress,rename,,"Congress (I), Indira Gandhi's Congress after the 1978 split; ECI later recognised it as the INC. The other side of the split (INC(U)) is a separate family"
+INC(U),1980,INC(U),Indian National Congress (Urs),split,flag,"1978 split from the Congress; not joined to either side's later parties"
+ICS,1984,ICS,Indian Congress (Socialist),split,flag,"Successor of INC(U); kept separate"
+ICS(SCS),*,ICS(SCS),Indian Congress (Socialist-Sarat Chandra Sinha),split,flag,
+AIIC(T),1996,AIIC(T),All India Indira Congress (Tiwari),split,flag,
+AIIC(S),1998,AIIC(S),All India Indira Congress (Secular),split,flag,
+TMC(M),*,TMC(M),Tamil Maanila Congress (Moopanar),split,flag,"1996 split from the INC in Tamil Nadu"
+BJP,*,BJP,Bharatiya Janata Party,itself,,"Founded 1980; the Jana Sangh it grew from had merged into the Janata Party in 1977"
+BLD,1977,JNP,Janata Party,ticket,flag,"In 1977 the newly formed Janata Party's candidates stood on the Bharatiya Lok Dal (BLD) symbol; ECI records them as BLD"
+JNP,*,JNP,Janata Party,itself,,
+JNP(S),1980,JNP(S),Janata Party (Secular),split,flag,"1979 split (Charan Singh); became the Lok Dal (LKD). Not joined to the JNP"
+LKD,1984,JNP(S),Janata Party (Secular) / Lok Dal,rename,flag,"Lok Dal, the renamed Janata Party (Secular)"
+JD,*,JD,Janata Dal,itself,flag,"Formed 1988 by a merger (Janata Party, Lok Dal, Jan Morcha); a new family, not joined to its predecessors"
+JD(U),*,JD(U),Janata Dal (United),split,flag,"Formed 1999 after the Janata Dal split; kept separate from the JD"
+JD(S),*,JD(S),Janata Dal (Secular),split,flag,"Formed 1999 after the Janata Dal split; kept separate from the JD"
+JD(G),*,JD(G),Janata Dal (Gujarat),split,flag,
+SJP(R),*,SJP(R),Samajwadi Janata Party (Rashtriya),split,flag,"1990 split from the Janata Dal (Chandra Shekhar)"
+SAP,*,SAP,Samata Party,split,flag,"1994 split from the Janata Dal; later merged into the JD(U); not joined"
+CPM,*,CPM,Communist Party of India (Marxist),itself,,
+CPI(M),*,CPM,Communist Party of India (Marxist),code,,"Same party, coded CPI(M) in 2024"
+CPIM,*,CPM,Communist Party of India (Marxist),code,,"Same party, coded CPIM in 2019 (only candidates with its reserved symbol; others relabelled 'CPIM (<symbol>)')"
+CPI,*,CPI,Communist Party of India,itself,,
+ADK,*,ADMK,All India Anna Dravida Munnetra Kazhagam,code,,"Same party, coded ADK until 1991"
+ADMK,*,ADMK,All India Anna Dravida Munnetra Kazhagam,itself,,
+MADMK,*,MADMK,MGR Anna Dravida Munnetra Kazhagam,split,flag,
+WBTC,1998,AITC,All India Trinamool Congress,rename,,"Contested its first Lok Sabha election (1998) as the West Bengal Trinamool Congress"
+AITC,*,AITC,All India Trinamool Congress,itself,,
+TRS,*,TRS,Telangana Rashtra Samithi / Bharat Rashtra Samithi,itself,,"Renamed Bharat Rashtra Samithi (BRS) in 2022"
+BRS,*,TRS,Telangana Rashtra Samithi / Bharat Rashtra Samithi,rename,,
+MUL,*,IUML,Indian Union Muslim League,code,,"Same party, coded MUL until 2009"
+IUML,*,IUML,Indian Union Muslim League,itself,,
+MIM,*,AIMIM,All India Majlis-e-Ittehadul Muslimeen,code,,"Same party, coded MIM in 1989-91"
+AIMIM,*,AIMIM,All India Majlis-e-Ittehadul Muslimeen,itself,,
+FBL,*,AIFB,All India Forward Bloc,code,,"Same party, coded FBL until 1999"
+AIFB,*,AIFB,All India Forward Bloc,itself,,
+PWP,*,PWPI,Peasants and Workers Party of India,code,,
+PWPI,*,PWPI,Peasants and Workers Party of India,itself,,
+SHS,*,SHS,Shiv Sena,itself,,"Before the 2022 split"
+SHS,2024,SHS-2022,Shiv Sena (after 2022),split,flag,"After the 2022 split ECI gave the name and symbol to Eknath Shinde's side; to stay neutral, neither 2024 side is joined to the undivided Shiv Sena's history"
+SHSUBT,*,SHSUBT,Shiv Sena (Uddhav Balasaheb Thackeray),split,flag,"2022 split; not joined to the undivided Shiv Sena (see SHS 2024)"
+NCP,*,NCP,Nationalist Congress Party,itself,,"Before the 2023 split"
+NCP,2024,NCP-2023,Nationalist Congress Party (after 2023),split,flag,"After the 2023 split ECI gave the name and symbol to Ajit Pawar's side; neither 2024 side is joined to the undivided NCP's history"
+NCPSP,*,NCPSP,Nationalist Congress Party (Sharadchandra Pawar),split,flag,"2023 split; not joined to the undivided NCP (see NCP 2024)"
+LJP,*,LJP,Lok Janshakti Party,itself,,"Before the 2021 split"
+LJPRV,*,LJPRV,Lok Janshakti Party (Ram Vilas),split,flag,"2021 split; not joined to the undivided LJP"
+AD,*,AD,Apna Dal,itself,flag,"Split in 2016; the 2014 MPs' successor party is disputed between factions, so not joined to ADAL"
+ADAL,*,ADAL,Apna Dal (Soneylal),split,flag,
+KEC,*,KEC,Kerala Congress,itself,flag,"Kerala Congress factions split and merged repeatedly; each code is its own family"
+KEC(M),*,KEC(M),Kerala Congress (M),split,flag,
+KCM,*,KCM,Kerala Congress (Mani),split,flag,
+KCJ,*,KCJ,Kerala Congress (Joseph),split,flag,
+HVP,*,HVP,Haryana Vikas Party,itself,,
+HLD(R),*,HLD(R),Haryana Lok Dal (Rashtriya),itself,flag,"Became the Indian National Lok Dal (INLD) in 1998-99; kept separate"
+INLD,*,INLD,Indian National Lok Dal,itself,,
+JnP,*,JnP,Jana Sena Party,itself,,"Not the Janata Party (JNP)"
+AUDF,*,AIUDF,All India United Democratic Front,rename,,"Assam United Democratic Front (2009) renamed All India United Democratic Front"
+AIUDF,*,AIUDF,All India United Democratic Front,itself,,
+JP,*,JNP,Janata Party,code,flag,"The Janata Party that continued after the 1988 merger formed the Janata Dal, coded JP in 1991-98"

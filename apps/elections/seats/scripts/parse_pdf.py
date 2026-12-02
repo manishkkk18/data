@@ -127,6 +127,43 @@ def parse_candidate(r: Row, cols: dict) -> dict | None:
             "symbol": symbol}
 
 
+def parse_summary(path: Path) -> dict[tuple[str, int], dict]:
+    """Vol II "Constituency Data - Summary" (one seat per page): electors and voters.
+    Used for 2004, whose Vol I detailed results don't print electors.
+    -> {(STATE, seat number): {"electors": n, "voters": n}}"""
+    out = {}
+    with pdfplumber.open(path) as pdf:
+        for page in pdf.pages:
+            rows = page_rows(page)
+            texts = [r.text for r in rows]
+            if not any("CONSTITUENCY DATA" in t.upper() for t in texts[:6]):
+                continue
+            state = no = None
+            section = None
+            vals = {}
+            for t in texts:
+                u = t.upper()
+                m = re.search(r"STATE/UT\s*:\s*(.+?)\s+(?:CODE\s*:\s*)?[SU]\d+\s*$", u)
+                if m:
+                    state = re.sub(r"\s+", " ", re.sub(r"CODE\s*:", "", m.group(1))).strip()
+                m = re.search(r"\bNO\s*:\s*(\d+)", u)
+                if m and "CONSTITUENCY" in u:
+                    no = int(m.group(1))
+                if re.match(r"^II\.\s*ELECTORS", u):
+                    section = "electors"
+                elif re.match(r"^III\.\s*VOTERS", u):
+                    section = "voters"
+                elif re.match(r"^IV\.", u):
+                    section = None
+                if section and re.search(r"\bTOTAL\b", u) and section not in vals:
+                    nums = [int(x) for x in re.findall(r"(?<![\d.])\d{3,}(?![\d.])", t)]
+                    if nums:
+                        vals[section] = max(nums)
+            if state and no:
+                out[(state, no)] = vals
+    return out
+
+
 def parse_pdf(path: Path, year: str, pages: range | None = None, every_page: bool = False) -> tuple[list[dict], list[dict], list[str]]:
     """every_page: the whole file is detailed results (2009), so don't look for the section title."""
     cands, pcs, notes = [], [], []

@@ -59,8 +59,10 @@ STATE_CANON = {
     "NCT OF DELHI": "Delhi", "NATIONAL CAPITAL TERRITORY OF DELHI": "Delhi", "JAMMU AND KASHMIR": "Jammu & Kashmir",
     "ANDAMAN AND NICOBAR ISLANDS": "Andaman & Nicobar Islands", "ANDAMAN & NICOBAR ISLAND": "Andaman & Nicobar Islands",
     "ANDAMAN & NICOBAR": "Andaman & Nicobar Islands", "DADRA AND NAGAR HAVELI": "Dadra & Nagar Haveli",
-    "DAMAN AND DIU": "Daman & Diu", "LAKSHADWEEP ISLANDS": "Lakshadweep", "GOA DAMAN & DIU": "Goa, Daman & Diu",
-    "GOA, DAMAN & DIU": "Goa, Daman & Diu",
+    # Goa, Daman & Diu was one UT until 1987; its two seats (Panaji, Mormugao) are Goa's
+    # two seats afterwards (Daman & Diu got its own seat from 1989).
+    "DAMAN AND DIU": "Daman & Diu", "LAKSHADWEEP ISLANDS": "Lakshadweep", "GOA DAMAN & DIU": "Goa",
+    "GOA, DAMAN & DIU": "Goa", "NATIONAL CAPITAL TERRITOR": "Delhi",
 }
 
 
@@ -85,6 +87,11 @@ def norm_name(s: str) -> str:
     return re.sub(r"[^A-Z]", "", clean_name(s).upper())
 
 
+# States created in 2000: their seats belonged to these states in 1977-1999, and ECI
+# renumbered the parent states' seats for 2004. Pre-2008 seat IDs use the parent state and
+# the 1977-1999 number; 2004 seats in these states are matched to that number by name.
+PARENT_2000 = {"Jharkhand": "Bihar", "Chhattisgarh": "Madhya Pradesh", "Uttarakhand": "Uttar Pradesh"}
+RENUMBERED_2004 = {"Bihar", "Madhya Pradesh", "Uttar Pradesh"}
 # DataMeet attribute fixes (its file labels seat 2730 "Mumbai South" as well as 2731).
 DATAMEET_NAME_FIX = {"2730": "Mumbai South Central"}
 # Seats redrawn after 2008, before the 2024 election: Assam (delimitation 2023) and Jammu &
@@ -179,6 +186,27 @@ relabelled: Counter = Counter()
 def main() -> None:
     dm = {str(d["pc_id"]): d for d in datameet()}
     aliases = load_aliases()
+    s_path = CACHE / "summary_2004.json"
+    if not s_path.exists():
+        from parse_pdf import parse_summary
+        s = parse_summary(RAW / "eci" / "GE2004_2004_(Vol_II).pdf")
+        s_path.write_text(json.dumps({f"{k[0]}|{k[1]}": v for k, v in s.items()}), encoding="utf-8")
+    summary_2004 = {f"{canon_state(k.split('|')[0])}|{k.split('|')[1]}": v
+                    for k, v in json.loads(s_path.read_text(encoding="utf-8")).items()}
+    # 1999 numbering and names, for 2004's renumbered states
+    names_1999, by_name_1999 = {}, defaultdict(dict)
+    for pc in parsed("1999")[1]:
+        st = PARENT_2000.get(canon_state(pc["state"]), canon_state(pc["state"]))
+        names_1999[(st, pc["pc_no"])] = clean_name(pc["pc_name"]).title()
+        by_name_1999[st][norm_name(pc["pc_name"])] = pc["pc_no"]
+
+    def match_1999(parent: str, printed: str) -> int | None:
+        pool = by_name_1999[parent]
+        key = norm_name(printed)
+        if key in pool:
+            return pool[key]
+        close = difflib.get_close_matches(key, list(pool), n=1, cutoff=0.8)
+        return pool[close[0]] if close else None
     rows, seat_rows, report, problems = [], {}, [], []
     for year in list(PDF_YEARS) + list(EXCEL_YEARS):
         cands, pcs = parsed(year)
@@ -201,13 +229,29 @@ def main() -> None:
                 d = dm[sid]
                 st, no, name, res = d["state"], d["pc_no"], d["pc_name"], d["reserved"]
             else:
-                no, name, res = pc["pc_no"], clean_name(pc["pc_name"]).title(), pc["reserved"]
+                parent = PARENT_2000.get(st, st)
+                no, res = pc["pc_no"], pc["reserved"]
+                if year == "2004" and parent in RENUMBERED_2004:
+                    no = match_1999(parent, pc["pc_name"])
+                    if no is None:
+                        problems.append(f"2004 {st}: no 1977-1999 seat named '{pc['pc_name']}'")
+                        continue
+                st = parent
+                # The seat's name as of 1999 (later spellings: Bombay -> Mumbai etc. vary by year)
+                name = names_1999.get((parent, no)) or clean_name(pc["pc_name"]).title()
                 sid = f"{re.sub(r'[^a-z]+', '-', st.lower()).strip('-')}-{no}"
             pc_info[(pc["state"], pc["pc_no"], pc["pc_name"])] = (sid, seat_era)
             seat_rows[(seat_era, sid)] = {"era": seat_era, "seat_id": sid, "state": st, "pc_no": no, "pc_name": name, "reserved": res,
                                           "wikidata": dm[sid]["wikidata"] if seat_era == "2008" else ""}
-            report.append({"year": year, "seat_id": sid, "electors": pc.get("electors"), "voters": pc.get("voters"),
-                           "valid_votes": pc.get("valid_votes"), "nota": pc.get("nota")})
+            electors, voters = pc.get("electors"), pc.get("voters")
+            m = re.search(r"TOTAL\s*ELECTORS\s*(\d+)", pc["pc_name"], re.I)
+            if not electors and m:  # 2009/2014: the number ended up inside the garbled name
+                electors = int(m.group(1))
+            if year == "2004":  # Vol I has no electors: from Vol II's per-seat summaries
+                s = summary_2004.get(f"{st}|{pc['pc_no']}") or {}
+                electors, voters = s.get("electors"), s.get("voters")
+            report.append({"year": year, "seat_id": sid, "pc_key": (pc["state"], pc["pc_no"], pc["pc_name"]),
+                           "electors": electors, "voters": voters, "valid_votes": pc.get("valid_votes"), "nota": pc.get("nota")})
         for c in cands:
             hit = pc_info.get((c["state"], c["pc_no"], c["pc_name"]))
             if not hit:
@@ -254,7 +298,21 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=list(next(iter(seat_rows.values()))), lineterminator="\n")
         w.writeheader()
         w.writerows(sorted(seat_rows.values(), key=lambda s: (s["era"], s["state"], s["pc_no"])))
-    (RAW / "parsed" / "turnout.json").write_text(json.dumps(report), encoding="utf-8")
+    # Valid votes where the report row didn't print them (1998, 1999): the candidates' votes
+    # (they add up to ECI's printed totals in every year that has them) plus NOTA.
+    cand_sum = defaultdict(int)
+    for r in rows:
+        cand_sum[(r["year"], r["seat_id"])] += int(r["votes"] or 0)
+    for t in report:
+        t.pop("pc_key", None)
+        if not t.get("valid_votes") and not t.get("unopposed"):
+            t["valid_votes"] = cand_sum[(t["year"], t["seat_id"])] + (t.get("nota") or 0)
+    with (OUT / "turnout.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["year", "seat_id", "electors", "voters", "valid_votes", "nota", "unopposed"],
+                           lineterminator="\n", extrasaction="ignore")
+        w.writeheader()
+        for t in report:
+            w.writerow({**t, "unopposed": "1" if t.get("unopposed") else ""})
 
     # ---- validation summary (printed; validate.py writes the full report)
     by_year = defaultdict(lambda: defaultdict(list))

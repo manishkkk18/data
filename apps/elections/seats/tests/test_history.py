@@ -46,6 +46,8 @@ def _families():
     assert family_of(fam, "1977", "BLD") == "JNP"
     assert family_of(fam, "1980", "BLD") == "BLD"  # year-specific rows don't leak
     assert family_of(fam, "2024", "XYZ") == "XYZ"  # unmapped: its own family
+    assert family_of(fam, "1984", "IND", "A") != family_of(fam, "1989", "IND", "B")  # independents aren't a family
+    assert family_of(fam, "1984", "IND", "A") == family_of(fam, "1989", "IND", "A")  # but the same person is
 
 
 test("party families: renames joined, year-specific rows, unmapped stays itself", _families)
