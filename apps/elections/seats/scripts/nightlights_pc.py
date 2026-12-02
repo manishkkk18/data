@@ -33,6 +33,7 @@ from nightlights.config import LIT_THRESHOLD, STATS  # noqa: E402
 from nightlights.zonal import apply_coverage_rule, zonal_stats  # noqa: E402
 
 PC_SHP = HERE / "raw" / "datameet" / "india_pc_2019.shp"
+SIMPLE = HERE / "raw" / "datameet" / "india_pc_2019_simplified.geojson"
 OUT = HERE.parent / "data"
 
 
@@ -42,8 +43,38 @@ def main() -> None:
     p.add_argument("--end", type=int, default=2025)
     a = p.parse_args()
 
-    pcs = gpd.read_file(PC_SHP)[["pc_id", "st_name", "pc_name", "geometry"]]
-    pcs["pc_id"] = pcs["pc_id"].astype(str)
+    # The full-detail file's fields are ST_NAME, PC_NAME, ST_CODE, PC_CODE and no pc_id, and its
+    # codes differ from the simplified file's for Andhra Pradesh and Telangana (pre-2014 numbering).
+    # So each shape gets its pc_id (the ID used everywhere else) by state + seat name.
+    import difflib
+    import re
+    full = gpd.read_file(PC_SHP)
+    simple = json.loads(SIMPLE.read_text(encoding="utf-8"))["features"]
+    key = lambda s: re.sub(r"[^A-Z]", "", re.sub(r"\((SC|ST)\)", "", str(s).upper()))
+    st_key = lambda s: key(s).replace("AND", "")
+    by_state: dict = {}
+    for f in simple:
+        p = f["properties"]
+        by_state.setdefault(st_key(p["st_name"]), {})[key(p["pc_name"])] = str(p["pc_id"])
+    import csv
+    aliases = {(st_key(r["state"]), key(r["printed_name"])): r["pc_id"]
+               for r in csv.DictReader((HERE / "mapping" / "seat_aliases.csv").open(encoding="utf-8")) if r["year"] == "*"}
+    ids, problems = [], []
+    for st, nm in zip(full["ST_NAME"], full["PC_NAME"]):
+        if (st_key(st), key(nm)) in aliases:  # the same renames/spellings the results needed
+            ids.append(aliases[(st_key(st), key(nm))])
+            continue
+        pool = by_state.get(st_key(st)) or next((v for k, v in by_state.items() if k[:6] == st_key(st)[:6]), {})
+        hit = pool.get(key(nm)) or next(iter(difflib.get_close_matches(key(nm), list(pool), n=1, cutoff=0.75)), None)
+        hit = pool.get(hit, hit) if hit in pool else hit
+        ids.append(hit)
+        if not hit:
+            problems.append(f"{st} / {nm}")
+    full["pc_id"] = ids
+    if problems or full["pc_id"].nunique() != 543:
+        dup = full["pc_id"][full["pc_id"].duplicated()].tolist()
+        sys.exit(f"could not give every shape one pc_id: unmatched {problems[:10]}, duplicated {dup[:10]}")
+    pcs = full.rename(columns={"ST_NAME": "st_name", "PC_NAME": "pc_name"})[["pc_id", "st_name", "pc_name", "geometry"]]
     rows, check = [], []
     for year in range(a.start, a.end + 1):
         if not annual.cache_path(year).exists():
