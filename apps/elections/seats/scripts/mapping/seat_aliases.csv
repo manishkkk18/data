@@ -1,0 +1,10 @@
+year,state,printed_name,pc_id,note
+*,Andhra Pradesh,BHONGIR,2814,"Bhongir is Bhuvanagiri (in Telangana since 2014)"
+*,Telangana,BHONGIR,2814,"Bhongir is Bhuvanagiri"
+*,Karnataka,BELGAUM,2902,"Belgaum was renamed Belagavi"
+*,Chhattisgarh,JANJGIR-CHAMPA,2203,"DataMeet: Janjgir"
+*,Maharashtra,MUMBAI SOUTH CENTRAL,2730,"DataMeet labels both 2730 and 2731 'Mumbai South'; ECI's seat 30 is Mumbai South Central"
+2024,Dadra & Nagar Haveli & Daman & Diu,DAMAN & DIU,2501,"The two UTs merged in 2020; the two seats are unchanged"
+2024,Dadra & Nagar Haveli & Daman & Diu,DADAR & NAGAR HAVELI,2601,"The two UTs merged in 2020; the two seats are unchanged"
+2024,Ladakh,LADAKH,104,"Ladakh became a UT in 2019; the seat is unchanged (J&K's 2022 delimitation did not cover it)"
+*,Andaman & Nicobar,ANDAMAN & NICOBAR,3501,"DataMeet full-detail file name for Andaman and Nicobar Islands"

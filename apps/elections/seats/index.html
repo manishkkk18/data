@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>India Votes: Fortresses, Swing Seats and Growth</title>
+  <meta name="description" content="Every Lok Sabha seat's winners since 1977: which seats one party never loses, which swing every time, which vote with the government, and whether seats that elect the ruling party's MP grow faster." />
+  <meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#16151b" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://manishkkk18.github.io/data/india/elections/seats/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="India from data" />
+  <meta property="og:title" content="India Votes: Fortresses, Swing Seats and Growth" />
+  <meta property="og:description" content="Every Lok Sabha seat's winners since 1977, from the Election Commission's own reports: fortresses, swing seats, bellwethers, and whether aligned seats grow faster." />
+  <meta property="og:url" content="https://manishkkk18.github.io/data/india/elections/seats/" />
+  <!-- Image: apps/home/public/og/elections-seats.jpg. -->
+  <meta property="og:image" content="https://manishkkk18.github.io/data/india/og/elections-seats.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="India Votes: a map of every Lok Sabha seat (2008 boundaries) coloured by the party that won it in 2024; four parties are coloured by a stated rule and the rest are grey." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://manishkkk18.github.io/data/india/og/elections-seats.jpg" />
+  <meta name="author" content="Manish" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+  <link rel="stylesheet" href="../css/votes.css" />
+  <link rel="stylesheet" href="css/seats.css" />
+  <link rel="preload" href="data/web/seats.json" as="fetch" crossorigin="anonymous" />
+  <script>document.documentElement.classList.add("js");</script>
+  <!-- Visitor counts: GoatCounter, same account as the other India-from-data pages (no cookies). -->
+  <script data-goatcounter="https://manishkukreja.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip" href="#finder">Skip to the seat finder</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <span class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" width="22" height="22"><use href="#ink" /></svg> India Votes</span>
+      <nav aria-label="Sections" id="nav">
+        <a class="home-link" href="/data/india/" title="India from data: all projects"><span aria-hidden="true">←</span> All projects</a>
+        <a href="../">Part 1</a><a href="#finder">Seat finder</a><a href="#map">Map</a><a href="#lists">Fortresses</a><a href="#growth">Growth</a><a href="#method">Method</a>
+      </nav>
+    </div>
+    <span class="progress" id="progress" aria-hidden="true"></span>
+  </header>
+
+  <main>
+    <section class="hero" id="finder" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="kicker">India from data <span class="tag">· India Votes, part 2</span></p>
+        <h1 id="hero-title">Fortresses, swing seats and growth</h1>
+        <p class="hero-sub">Every Lok Sabha seat's winners since 1977, from the Election Commission's own reports. Find a seat to see who has held it, then explore the map.</p>
+
+        <div class="finder">
+          <label class="ctl-label" for="find">Find a seat</label>
+          <div class="find-box">
+            <input id="find" type="text" placeholder="Type a constituency, e.g. a city or district name" autocomplete="off" spellcheck="false" />
+            <ul id="find-list" class="find-list" hidden></ul>
+          </div>
+          <p class="examples" id="examples"></p>
+        </div>
+
+        <article class="seatcard" id="seatcard" aria-live="polite" hidden></article>
+      </div>
+    </section>
+
+    <section id="map" class="block band" aria-labelledby="map-title">
+      <div class="wrap">
+        <p class="kicker">1 · The map</p>
+        <h2 id="map-title">Every seat, 2009–2024</h2>
+        <p class="lede" id="map-lede">Constituencies as drawn in 2008. Choose what to colour them by; tap or hover a seat for its history.</p>
+        <div class="map-controls">
+          <div class="ctl">
+            <span class="ctl-label" id="mode-label">Colour by</span>
+            <div class="seg seg-6" role="group" aria-labelledby="mode-label" id="mapmode">
+              <button type="button" data-v="party" aria-pressed="true">Party, 2024</button>
+              <button type="button" data-v="streak" aria-pressed="false">Streak</button>
+              <button type="button" data-v="switches" aria-pressed="false">Switches since 2009</button>
+              <button type="button" data-v="switches77" aria-pressed="false">Since 1977, by name</button>
+              <button type="button" data-v="bell" aria-pressed="false">Bellwether</button>
+              <button type="button" data-v="growth" aria-pressed="false">Night-lights growth</button>
+            </div>
+          </div>
+          <div class="ctl" id="term-ctl" hidden>
+            <span class="ctl-label" id="term-label">Term</span>
+            <div class="seg seg-2" role="group" aria-labelledby="term-label" id="growth-term">
+              <button type="button" data-v="1" aria-pressed="true">2019 term (2019→2024)</button>
+              <button type="button" data-v="0" aria-pressed="false">2014 term (2015→2019)</button>
+            </div>
+          </div>
+        </div>
+        <div class="legend" id="map-legend"></div>
+        <figure class="mapfig">
+          <div class="pcmap" id="pcmap"></div>
+          <div class="tip" id="map-tip" hidden></div>
+          <figcaption class="note" id="map-note"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="lists" class="block" aria-labelledby="lists-title">
+      <div class="wrap">
+        <p class="kicker">2 · Fortresses, swing seats and bellwethers</p>
+        <h2 id="lists-title">Which seats never change hands, and which always do?</h2>
+        <p class="lede">The same measures for every party. A streak counts the elections in a row, ending with the latest, that one party has won a seat; a switch is a change of winning party. Each era is counted separately, since seats were redrawn in 2008.</p>
+        <div class="lists">
+          <div class="list">
+            <h3>Longest current streaks, by party</h3>
+            <p class="note" id="fort-note"></p>
+            <div id="fortresses"></div>
+          </div>
+          <div class="list">
+            <h3>Most volatile seats</h3>
+            <div class="seg seg-2 mini" role="group" aria-label="Era" id="vol-era">
+              <button type="button" data-v="2008" aria-pressed="true">2009–2024</button>
+              <button type="button" data-v="1976" aria-pressed="false">1977–2004</button>
+            </div>
+            <ol class="rows" id="volatile"></ol>
+          </div>
+          <div class="list">
+            <h3>Bellwethers</h3>
+            <p class="note">Seats whose winner came from the party that went on to lead the government.</p>
+            <ol class="rows" id="bellwethers"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="growth" class="block band" aria-labelledby="growth-title">
+      <div class="wrap">
+        <p class="kicker">3 · Does political alignment track growth?</p>
+        <h2 id="growth-title">Do seats that elect the ruling party's MP grow faster?</h2>
+        <p class="lede" id="growth-lede"></p>
+        <div class="tiles growth-tiles" id="growth-tiles"></div>
+
+        <h3 class="sub-title">Simple comparisons: average growth by type of seat</h3>
+        <p class="note">Each dot is the average night-lights growth over the term for a group of seats; the line is its 95% range. Overlapping lines mean no clear difference. "As measured" is the plain average; "Within states" removes differences between states and in starting brightness, so seats are compared with others in the same state.</p>
+        <div class="cmp-controls">
+          <div class="ctl">
+            <span class="ctl-label" id="cmp-term-label">Term</span>
+            <div class="seg seg-2" role="group" aria-labelledby="cmp-term-label" id="cmp-term">
+              <button type="button" data-v="2019" aria-pressed="true">2019 term (2019→2024)</button>
+              <button type="button" data-v="2014" aria-pressed="false">2014 term (2015→2019)</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="cmp-view-label">View</span>
+            <div class="seg seg-2" role="group" aria-labelledby="cmp-view-label" id="cmp-view">
+              <button type="button" data-v="raw" aria-pressed="true">As measured</button>
+              <button type="button" data-v="within" aria-pressed="false">Within states</button>
+            </div>
+          </div>
+        </div>
+        <p class="cmp-takeaway" id="cmp-takeaway" aria-live="polite"></p>
+        <div class="cmp-grid" id="cmp-grid"></div>
+        <p class="note">Right-hand figure: the share of the group's seats that are among the term's fastest-growing fifth (20% would be expected if growth were unrelated to the grouping). Ranges are simple (mean ± 1.96 standard errors); the estimates below use ranges that also allow for seats in the same state moving together.</p>
+
+        <h3 class="sub-title">The estimates, side by side</h3>
+        <p class="note">Difference in night-lights growth over a term between seats whose MP was from the Prime Minister's party and other seats, in percentage points, with 95% confidence intervals. A line crossing zero means no clear difference.</p>
+        <div class="legend" id="est-legend"></div>
+        <figure><div class="chart" id="estimates"></div><div class="tip" id="est-tip" hidden></div></figure>
+
+        <div class="two">
+          <div>
+            <h3 class="sub-title">Growth by alignment</h3>
+            <p class="note">The spread of growth over each term (middle half of seats as a bar, 10th to 90th percentile as a line, median as a dot).</p>
+            <div class="chart" id="dists"></div>
+          </div>
+          <div>
+            <h3 class="sub-title">Growth against winning margin</h3>
+            <p class="note">Seats grouped into equal-sized bins by margin, comparing within states and adjusting for starting brightness.</p>
+            <div class="chart" id="binned"></div>
+          </div>
+        </div>
+
+        <aside class="explainer" aria-labelledby="close-title">
+          <h3 id="close-title">Close elections: the closest thing to an experiment</h3>
+          <p id="close-text"></p>
+        </aside>
+
+        <div class="two">
+          <aside class="lit" aria-labelledby="lit-title">
+            <h3 id="lit-title">What others have found</h3>
+            <ul>
+              <li><a href="https://doi.org/10.1257/app.20150512">Asher &amp; Novosad, "Politics and Local Economic Growth: Evidence from India" (American Economic Journal: Applied Economics, 2017)</a> found faster growth in private employment, 1990–2005, in assembly constituencies whose MLA belonged to the party ruling the state, using close elections.</li>
+              <li><a href="https://sujoyu1.github.io/files/JMP_Paper_Sujoy_Upadhyay.pdf">Upadhyay (2025, working paper, University of Illinois Chicago)</a> finds that MP–MLA alignment has effects on night-lights growth that are small and statistically indistinguishable from zero, using close state-assembly races, 1999–2013.</li>
+            </ul>
+          </aside>
+          <aside class="lit" aria-labelledby="cav-title">
+            <h3 id="cav-title">Caveats</h3>
+            <ul>
+              <li>Night lights are a proxy for economic activity, not a measure of income or welfare.</li>
+              <li>Lok Sabha seats are large (about 2 million people each), so local effects can be diluted.</li>
+              <li>Much development spending is decided by state governments, so assembly constituencies and state ruling parties would be the sharper test.</li>
+              <li>The 2014 term is measured 2015–2019 (NASA's annual images start in 2015); the 2024 term is too recent to measure.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="block" aria-labelledby="method-title">
+      <div class="wrap method">
+        <p class="kicker">Methodology &amp; sources</p>
+        <h2 id="method-title">How this was made</h2>
+        <div class="method-grid" id="method-body">
+          <div>
+            <h3>Results</h3>
+            <p>Every candidate's votes in every Lok Sabha election from 1977 to 2024 (and the delayed 1985 and 1992 polls), parsed from the <a href="https://www.eci.gov.in/statistical-reports">Election Commission of India's statistical reports</a>. Every election's seat count and every national party's seats and votes match the Commission's own summary tables exactly. Five seats unopposed (Surat 2024; Arunachal Pradesh and Sikkim 1977; Srinagar 1980 and 1989) have no vote counts.</p>
+          </div>
+          <div>
+            <h3>Party families</h3>
+            <p>Renames of one organisation are one family (Congress (I) is the INC; the AIADMK's ADK and ADMK codes are one party). Splits are separate families and are never joined to the parent's history (in 2024, neither Shiv Sena nor either NCP inherits the undivided party's streak). In 1977 the Janata Party's candidates stood on the Bharatiya Lok Dal symbol and count as the Janata Party. Independents are not a family. The full list, with notes, is in the repository.</p>
+          </div>
+          <div>
+            <h3>Boundaries</h3>
+            <p>Seats were redrawn in 2008 (and again in Assam, 2023, and Jammu &amp; Kashmir, 2022). Each set of boundaries is its own era; a seat is linked to an earlier one only when the name matches, shown with a break as "same name, redrawn boundaries". Map: <a href="https://github.com/datameet/maps">DataMeet</a> (2008 constituencies; CC0 1.0 web version, CC BY-SA 2.5 India full version).</p>
+          </div>
+          <div>
+            <h3>Growth</h3>
+            <p>Yearly night lights per constituency from NASA's Black Marble annual composites (VNP46A4), measured with the same code as <a href="/data/india/night-lights/">India Night Lights</a>; constituency totals match the district totals within 0.5% every year. Within-state comparisons use state fixed effects and the term's starting brightness, with standard errors clustered by state. Robustness: the NDA in place of the Prime Minister's party.</p>
+          </div>
+        </div>
+        <p class="download"><a class="btn" href="data/web/india-votes-seat-results.csv" download>Download every seat's results (CSV)</a> <span class="note">Winner, party, runner-up, margin and turnout for every seat and Lok Sabha, 1977–2024.</span></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- The support card (packages/support), added when the site is built. -->
+  <div class="wrap"><!--support:card--></div>
+
+  <footer class="wrap foot">
+    <p class="connect">Liked the data and visuals? <a href="/data/india/#contact">Connect with me →</a><span class="sep"> · </span><a href="/data/india/">All projects</a><span class="sep"> · </span><a href="#support">Support ☕</a></p>
+    <p>Part 1: <a href="../">The Delimitation Calculator</a>. Also by me: <a href="/data/india/night-lights/">India Night Lights</a>, <a href="/data/india/smoke-watch/">India Smoke Watch</a>, <a href="/data/india/monsoon/">The Monsoon</a> and <a href="/data/india/manufacturing-insights/">Is India Actually Becoming a Factory?</a></p>
+    <p>Made from public data by the Election Commission of India, NASA Black Marble and DataMeet. Code and data pipeline are on <a href="https://github.com/manishkkk18/data/tree/main/apps/elections/seats">GitHub</a>.</p>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ink" viewBox="0 0 32 32"><rect x="12" y="3" width="8" height="18" rx="4" fill="currentColor" /><path d="M7 21h18v8H7z" fill="currentColor" opacity=".35" /></symbol>
+  </svg>
+
+  <script src="vendor/d3-seats.min.js" defer></script>
+  <script src="vendor/topojson-client.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

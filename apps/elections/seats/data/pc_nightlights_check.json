@@ -1,0 +1,79 @@
+[
+ {
+  "year": 2015,
+  "pc_sum_rad": 8093973.0,
+  "district_sum_rad": 8130943.0,
+  "diff_pct": -0.45,
+  "pcs_blank": 0
+ },
+ {
+  "year": 2016,
+  "pc_sum_rad": 8358180.0,
+  "district_sum_rad": 8392168.6,
+  "diff_pct": -0.41,
+  "pcs_blank": 0
+ },
+ {
+  "year": 2017,
+  "pc_sum_rad": 8587269.6,
+  "district_sum_rad": 8622211.8,
+  "diff_pct": -0.41,
+  "pcs_blank": 0
+ },
+ {
+  "year": 2018,
+  "pc_sum_rad": 9318965.0,
+  "district_sum_rad": 9355017.4,
+  "diff_pct": -0.39,
+  "pcs_blank": 0
+ },
+ {
+  "year": 2019,
+  "pc_sum_rad": 9700360.0,
+  "district_sum_rad": 9739278.8,
+  "diff_pct": -0.4,
+  "pcs_blank": 0
+ },
+ {
+  "year": 2020,
+  "pc_sum_rad": 9317376.3,
+  "district_sum_rad": 9357977.2,
+  "diff_pct": -0.43,
+  "pcs_blank": 0
+ },
+ {
+  "year": 2021,
+  "pc_sum_rad": 10863063.3,
+  "district_sum_rad": 10906814.1,
+  "diff_pct": -0.4,
+  "pcs_blank": 0
+ },
+ {
+  "year": 2022,
+  "pc_sum_rad": 13644593.1,
+  "district_sum_rad": 13693957.3,
+  "diff_pct": -0.36,
+  "pcs_blank": 0
+ },
+ {
+  "year": 2023,
+  "pc_sum_rad": 15561532.3,
+  "district_sum_rad": 15614122.7,
+  "diff_pct": -0.34,
+  "pcs_blank": 0
+ },
+ {
+  "year": 2024,
+  "pc_sum_rad": 16453786.3,
+  "district_sum_rad": 16508753.6,
+  "diff_pct": -0.33,
+  "pcs_blank": 0
+ },
+ {
+  "year": 2025,
+  "pc_sum_rad": 17897486.9,
+  "district_sum_rad": 17957555.1,
+  "diff_pct": -0.33,
+  "pcs_blank": 0
+ }
+]

@@ -10,3 +10,6 @@ _site/
 
 # India Votes: source files fetch.py downloads (11 MB PDF), not committed
 apps/elections/scripts/raw/
+
+# India Votes part 2: ECI reports fetch.py downloads (~46 MB), not committed
+apps/elections/seats/scripts/raw/

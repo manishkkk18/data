@@ -3,7 +3,8 @@
   "private": true,
   "description": "Builds vendor/d3-lite.min.js: only the d3 7.9.0 modules India Votes uses. Run: npm ci && npm run build",
   "scripts": {
-    "build": "esbuild entry.js --bundle --minify --format=iife --global-name=d3 \"--banner:js=/*! d3 7.9.0 subset for India Votes (d3-selection, d3-transition, d3-array, d3-scale, d3-axis, d3-color, d3-interpolate, d3-ease). ISC License, Copyright 2010-2023 Mike Bostock. https://d3js.org */\" --outfile=../../vendor/d3-lite.min.js"
+    "build": "esbuild entry.js --bundle --minify --format=iife --global-name=d3 \"--banner:js=/*! d3 7.9.0 subset for India Votes (d3-selection, d3-transition, d3-array, d3-scale, d3-axis, d3-color, d3-interpolate, d3-ease). ISC License, Copyright 2010-2023 Mike Bostock. https://d3js.org */\" --outfile=../../vendor/d3-lite.min.js",
+    "build:seats": "esbuild entry-seats.js --bundle --minify --format=iife --global-name=d3 \"--banner:js=/*! d3 7.9.0 subset for India Votes part 2 (d3-selection, d3-transition, d3-array, d3-scale, d3-axis, d3-color, d3-interpolate, d3-ease, d3-geo). ISC License, Copyright 2010-2023 Mike Bostock. https://d3js.org */\" --outfile=../../seats/vendor/d3-seats.min.js"
   },
   "devDependencies": {
     "d3-array": "3.2.4",
@@ -14,6 +15,7 @@
     "d3-scale": "4.0.2",
     "d3-selection": "3.0.0",
     "d3-transition": "3.0.1",
-    "esbuild": "0.24.2"
+    "esbuild": "0.24.2",
+    "d3-geo": "3.1.1"
   }
 }

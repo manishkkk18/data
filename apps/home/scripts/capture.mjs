@@ -20,6 +20,8 @@ const APPS = [
   { id: "manufacturing-insights", path: "manufacturing-insights/", settle: 3000 },
   // India Votes opens on its headline figures too.
   { id: "elections", path: "elections/", settle: 2500 },
+  // India Votes part 2 opens on its seat finder: the card shows the map section.
+  { id: "elections-seats", path: "elections/seats/", anchor: "#map", settle: 3000 },
 ];
 // Only some apps: ONLY=monsoon npm run capture (add "home" to ONLY to also redo home.jpg)
 const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null;
