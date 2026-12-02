@@ -44,6 +44,14 @@ FILE_PAGES = {
 }
 NEW_2024 = "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/"
 FILES_2024 = ["33-Constituency-Wise-Detailed-Result.xls", "33-Constituency-Wise-Detailed-Result.pdf"]
+# ECI's "Performance of National Parties" tables, used by validate.py to check 2009-2024
+# (1977-2004 have the same table inside Vol I).
+NATPARTY_PAGES = {
+    "2009": "2881-performance-of-national-parties/",
+    "2014": "2820-performance-of-national-parties/",
+    "2019": "13565-20-performance-of-national-parties/",
+}
+NATPARTY_2024 = "20-PERFORMANCE-OF-NATIONAL-PARTY.xls"
 
 opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
 
@@ -65,24 +73,24 @@ def filename(headers: dict) -> str | None:
     return m.group(1) if m else None
 
 
-def save(year: str, body: bytes, name: str) -> None:
-    out = OUT / f"GE{year}_{name.replace(' ', '_')}"
+def save(year: str, body: bytes, name: str, prefix: str = "GE") -> None:
+    out = OUT / f"{prefix}{year}_{name.replace(' ', '_')}"
     out.write_bytes(body)
     print(f"  {out.name} ({len(body):,} bytes)")
 
 
-def fetch_old(year: str, page: str) -> None:
+def fetch_old(year: str, page: str, prefix: str = "GE") -> None:
     terms, _ = get(f"{OLD}{page}?do=download")
     agree = links(terms, r"do=download&(?:amp;)?confirm=1&(?:amp;)?csrfKey=[0-9a-f]+")
     if not agree:
         raise RuntimeError(f"{year}: no 'Agree & Download' link")
     body, headers = get(agree[0])
     if filename(headers):  # a single file comes straight back
-        save(year, body, filename(headers))
+        save(year, body, filename(headers), prefix)
         return
     for url in links(body, r"do=download&(?:amp;)?r=\d+"):  # several volumes: one link each
         part, h = get(url)
-        save(year, part, filename(h) or url.rsplit("r=", 1)[-1].split("&")[0])
+        save(year, part, filename(h) or url.rsplit("r=", 1)[-1].split("&")[0], prefix)
 
 
 def main() -> None:
@@ -99,6 +107,20 @@ def main() -> None:
             continue
         body, _ = get(NEW_2024 + name)
         save("2024", body, name)
+    for year, page in NATPARTY_PAGES.items():
+        if not list(OUT.glob(f"NP{year}_*")):
+            print(f"get  {year} national parties")
+            fetch_old(year, page, prefix="NP")
+    if not list(OUT.glob("NP2024_*")):
+        body, _ = get(NEW_2024 + NATPARTY_2024)
+        save("2024", body, NATPARTY_2024, prefix="NP")
+    # DataMeet's 2008-delimitation constituency boundaries (simplified for web; CC0 1.0).
+    dm = OUT.parent / "datameet" / "india_pc_2019_simplified.geojson"
+    if not dm.exists():
+        dm.parent.mkdir(parents=True, exist_ok=True)
+        body, _ = get("https://raw.githubusercontent.com/datameet/maps/master/parliamentary-constituencies/india_pc_2019_simplified.geojson")
+        dm.write_bytes(body)
+        print(f"  {dm.name} ({len(body):,} bytes)")
 
 
 if __name__ == "__main__":

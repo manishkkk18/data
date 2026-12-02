@@ -1,0 +1,1138 @@
+era,seat_id,state,pc_no,pc_name,reserved,wikidata
+1976,andaman-nicobar-islands-1,Andaman & Nicobar Islands,1,Andaman & Nicobar Islands,GEN,
+1976,andhra-pradesh-1,Andhra Pradesh,1,Srikakulam,GEN,
+1976,andhra-pradesh-2,Andhra Pradesh,2,Parvathipuram,ST,
+1976,andhra-pradesh-3,Andhra Pradesh,3,Bobbili,GEN,
+1976,andhra-pradesh-4,Andhra Pradesh,4,Visakhapatnam,GEN,
+1976,andhra-pradesh-5,Andhra Pradesh,5,Bhadrachalam,ST,
+1976,andhra-pradesh-6,Andhra Pradesh,6,Anakapalli,GEN,
+1976,andhra-pradesh-7,Andhra Pradesh,7,Kakinada,GEN,
+1976,andhra-pradesh-8,Andhra Pradesh,8,Rajahmundry,GEN,
+1976,andhra-pradesh-9,Andhra Pradesh,9,Amalapuram,SC,
+1976,andhra-pradesh-10,Andhra Pradesh,10,Narasapur,GEN,
+1976,andhra-pradesh-11,Andhra Pradesh,11,Eluru,GEN,
+1976,andhra-pradesh-12,Andhra Pradesh,12,Machilipatnam,GEN,
+1976,andhra-pradesh-13,Andhra Pradesh,13,Vijayawada,GEN,
+1976,andhra-pradesh-14,Andhra Pradesh,14,Tenali,GEN,
+1976,andhra-pradesh-15,Andhra Pradesh,15,Guntur,GEN,
+1976,andhra-pradesh-16,Andhra Pradesh,16,Bapatla,GEN,
+1976,andhra-pradesh-17,Andhra Pradesh,17,Narasaraopet,GEN,
+1976,andhra-pradesh-18,Andhra Pradesh,18,Ongole,GEN,
+1976,andhra-pradesh-19,Andhra Pradesh,19,Nellore,SC,
+1976,andhra-pradesh-20,Andhra Pradesh,20,Tirupathi,SC,
+1976,andhra-pradesh-21,Andhra Pradesh,21,Chittoor,GEN,
+1976,andhra-pradesh-22,Andhra Pradesh,22,Rajampet,GEN,
+1976,andhra-pradesh-23,Andhra Pradesh,23,Cuddapah,GEN,
+1976,andhra-pradesh-24,Andhra Pradesh,24,Hindupur,GEN,
+1976,andhra-pradesh-25,Andhra Pradesh,25,Anantapur,GEN,
+1976,andhra-pradesh-26,Andhra Pradesh,26,Kurnool,GEN,
+1976,andhra-pradesh-27,Andhra Pradesh,27,Nandyal,GEN,
+1976,andhra-pradesh-28,Andhra Pradesh,28,Nagarkurnool,SC,
+1976,andhra-pradesh-29,Andhra Pradesh,29,Mahabubnagar,GEN,
+1976,andhra-pradesh-30,Andhra Pradesh,30,Hyderabad,GEN,
+1976,andhra-pradesh-31,Andhra Pradesh,31,Secunderabad,GEN,
+1976,andhra-pradesh-32,Andhra Pradesh,32,Siddipet,SC,
+1976,andhra-pradesh-33,Andhra Pradesh,33,Medak,GEN,
+1976,andhra-pradesh-34,Andhra Pradesh,34,Nizamabad,GEN,
+1976,andhra-pradesh-35,Andhra Pradesh,35,Adilabad,GEN,
+1976,andhra-pradesh-36,Andhra Pradesh,36,Peddapalli,SC,
+1976,andhra-pradesh-37,Andhra Pradesh,37,Karimnagar,GEN,
+1976,andhra-pradesh-38,Andhra Pradesh,38,Hanamkonda,GEN,
+1976,andhra-pradesh-39,Andhra Pradesh,39,Warangal,GEN,
+1976,andhra-pradesh-40,Andhra Pradesh,40,Khammam,GEN,
+1976,andhra-pradesh-41,Andhra Pradesh,41,Nalgonda,GEN,
+1976,andhra-pradesh-42,Andhra Pradesh,42,Miryalguda,GEN,
+1976,arunachal-pradesh-1,Arunachal Pradesh,1,Arunachal West,GEN,
+1976,arunachal-pradesh-2,Arunachal Pradesh,2,Arunachal East,GEN,
+1976,assam-1,Assam,1,Karimganj,SC,
+1976,assam-2,Assam,2,Silchar,GEN,
+1976,assam-3,Assam,3,Autonomous District,ST,
+1976,assam-4,Assam,4,Dhubri,GEN,
+1976,assam-5,Assam,5,Kokrajhar,ST,
+1976,assam-6,Assam,6,Barpeta,GEN,
+1976,assam-7,Assam,7,Gauhati,GEN,
+1976,assam-8,Assam,8,Mangaldoi,GEN,
+1976,assam-9,Assam,9,Tezpur,GEN,
+1976,assam-10,Assam,10,Nowgong,GEN,
+1976,assam-11,Assam,11,Kaliabor,GEN,
+1976,assam-12,Assam,12,Jorhat,GEN,
+1976,assam-13,Assam,13,Dibrugarh,GEN,
+1976,assam-14,Assam,14,Lakhimpur,GEN,
+1976,bihar-1,Bihar,1,Bagaha,SC,
+1976,bihar-2,Bihar,2,Bettiah,GEN,
+1976,bihar-3,Bihar,3,Motihari,GEN,
+1976,bihar-4,Bihar,4,Gopalganj,GEN,
+1976,bihar-5,Bihar,5,Siwan,GEN,
+1976,bihar-6,Bihar,6,Maharajganj,GEN,
+1976,bihar-7,Bihar,7,Chapra,GEN,
+1976,bihar-8,Bihar,8,Hajipur,SC,
+1976,bihar-9,Bihar,9,Vaishali,GEN,
+1976,bihar-10,Bihar,10,Muzaffarpur,GEN,
+1976,bihar-11,Bihar,11,Sitamarhi,GEN,
+1976,bihar-12,Bihar,12,Sheohar,GEN,
+1976,bihar-13,Bihar,13,Madhubani,GEN,
+1976,bihar-14,Bihar,14,Jhanjharpur,GEN,
+1976,bihar-15,Bihar,15,Darbhanga,GEN,
+1976,bihar-16,Bihar,16,Rosera,SC,
+1976,bihar-17,Bihar,17,Samastipur,GEN,
+1976,bihar-18,Bihar,18,Barh,GEN,
+1976,bihar-19,Bihar,19,Balia,GEN,
+1976,bihar-20,Bihar,20,Saharsa,GEN,
+1976,bihar-21,Bihar,21,Madhepura,GEN,
+1976,bihar-22,Bihar,22,Araria,SC,
+1976,bihar-23,Bihar,23,Kishanganj,GEN,
+1976,bihar-24,Bihar,24,Purnea,GEN,
+1976,bihar-25,Bihar,25,Katihar,GEN,
+1976,bihar-26,Bihar,26,Banka,GEN,
+1976,bihar-27,Bihar,27,Bhagalpur,GEN,
+1976,bihar-28,Bihar,28,Khagaria,GEN,
+1976,bihar-29,Bihar,29,Monghyr,GEN,
+1976,bihar-30,Bihar,30,Begusarai,GEN,
+1976,bihar-31,Bihar,31,Nalanda,GEN,
+1976,bihar-32,Bihar,32,Patna,GEN,
+1976,bihar-33,Bihar,33,Arrah,GEN,
+1976,bihar-34,Bihar,34,Buxar,GEN,
+1976,bihar-35,Bihar,35,Sasaram,SC,
+1976,bihar-36,Bihar,36,Bikramganj,GEN,
+1976,bihar-37,Bihar,37,Aurangabad,GEN,
+1976,bihar-38,Bihar,38,Jahanabad,GEN,
+1976,bihar-39,Bihar,39,Nawada,SC,
+1976,bihar-40,Bihar,40,Gaya,SC,
+1976,bihar-41,Bihar,41,Jahanabad,GEN,
+1976,bihar-42,Bihar,42,Nawada,SC,
+1976,bihar-43,Bihar,43,Gaya,SC,
+1976,bihar-44,Bihar,44,Chatra,GEN,
+1976,bihar-45,Bihar,45,Kodarma,GEN,
+1976,bihar-46,Bihar,46,Giridih,GEN,
+1976,bihar-47,Bihar,47,Dhanbad,GEN,
+1976,bihar-48,Bihar,48,Hazaribagh,GEN,
+1976,bihar-49,Bihar,49,Ranchi,GEN,
+1976,bihar-50,Bihar,50,Jamshedpur,GEN,
+1976,bihar-51,Bihar,51,Singhbhum,ST,
+1976,bihar-52,Bihar,52,Khunti,ST,
+1976,bihar-53,Bihar,53,Lohardaga,ST,
+1976,bihar-54,Bihar,54,Palamu,SC,
+1976,chandigarh-1,Chandigarh,1,Chandigarh,GEN,
+1976,chhattisgarh-1,Chhattisgarh,1,Surguja,ST,
+1976,chhattisgarh-2,Chhattisgarh,2,Raigarh,ST,
+1976,chhattisgarh-3,Chhattisgarh,3,Janjgir,GEN,
+1976,chhattisgarh-4,Chhattisgarh,4,Bilaspur,SC,
+1976,chhattisgarh-5,Chhattisgarh,5,Sarangarh,SC,
+1976,chhattisgarh-6,Chhattisgarh,6,Raipur,GEN,
+1976,chhattisgarh-7,Chhattisgarh,7,Mahasamund,GEN,
+1976,chhattisgarh-8,Chhattisgarh,8,Kanker,ST,
+1976,chhattisgarh-9,Chhattisgarh,9,Bastar,ST,
+1976,chhattisgarh-10,Chhattisgarh,10,Durg,GEN,
+1976,chhattisgarh-11,Chhattisgarh,11,Rajnandgaon,GEN,
+1976,dadra-nagar-haveli-1,Dadra & Nagar Haveli,1,Dadra & Nagar Haveli,ST,
+1976,daman-diu-1,Daman & Diu,1,Daman And Diu,GEN,
+1976,delhi-1,Delhi,1,New Delhi,GEN,
+1976,delhi-2,Delhi,2,South Delhi,GEN,
+1976,delhi-3,Delhi,3,Outer Delhi,GEN,
+1976,delhi-4,Delhi,4,East Delhi,GEN,
+1976,delhi-5,Delhi,5,Chandni Chowk,GEN,
+1976,delhi-6,Delhi,6,Delhi Sadar,GEN,
+1976,delhi-7,Delhi,7,Karol Bagh,SC,
+1976,goa-1,Goa,1,Panaji,GEN,
+1976,goa-2,Goa,2,Mormugao,GEN,
+1976,goa-daman-diu-1,"Goa, Daman & Diu",1,Panaji,GEN,
+1976,goa-daman-diu-2,"Goa, Daman & Diu",2,Mormugao,GEN,
+1976,gujarat-1,Gujarat,1,Kutch,GEN,
+1976,gujarat-2,Gujarat,2,Surendranagar,GEN,
+1976,gujarat-3,Gujarat,3,Jamnagar,GEN,
+1976,gujarat-4,Gujarat,4,Rajkot,GEN,
+1976,gujarat-5,Gujarat,5,Porbandar,GEN,
+1976,gujarat-6,Gujarat,6,Junagadh,GEN,
+1976,gujarat-7,Gujarat,7,Amreli,GEN,
+1976,gujarat-8,Gujarat,8,Bhavnagar,GEN,
+1976,gujarat-9,Gujarat,9,Dhandhuka,SC,
+1976,gujarat-10,Gujarat,10,Ahmedabad,GEN,
+1976,gujarat-11,Gujarat,11,Gandhinagar,GEN,
+1976,gujarat-12,Gujarat,12,Mehsana,GEN,
+1976,gujarat-13,Gujarat,13,Patan,SC,
+1976,gujarat-14,Gujarat,14,Banaskantha,GEN,
+1976,gujarat-15,Gujarat,15,Sabarkantha,GEN,
+1976,gujarat-16,Gujarat,16,Kapadvanj,GEN,
+1976,gujarat-17,Gujarat,17,Dohad,ST,
+1976,gujarat-18,Gujarat,18,Godhra,GEN,
+1976,gujarat-19,Gujarat,19,Kaira,GEN,
+1976,gujarat-20,Gujarat,20,Anand,GEN,
+1976,gujarat-21,Gujarat,21,Chhota Udaipur,ST,
+1976,gujarat-22,Gujarat,22,Baroda,GEN,
+1976,gujarat-23,Gujarat,23,Broach,GEN,
+1976,gujarat-24,Gujarat,24,Surat,GEN,
+1976,gujarat-25,Gujarat,25,Mandvi,ST,
+1976,gujarat-26,Gujarat,26,Bulsar,ST,
+1976,haryana-1,Haryana,1,Ambala,SC,
+1976,haryana-2,Haryana,2,Kurukshetra,GEN,
+1976,haryana-3,Haryana,3,Karnal,GEN,
+1976,haryana-4,Haryana,4,Sonepat,GEN,
+1976,haryana-5,Haryana,5,Rohtak,GEN,
+1976,haryana-6,Haryana,6,Faridabad,GEN,
+1976,haryana-7,Haryana,7,Mahendragarh,GEN,
+1976,haryana-8,Haryana,8,Bhiwani,GEN,
+1976,haryana-9,Haryana,9,Hissar,GEN,
+1976,haryana-10,Haryana,10,Sirsa,SC,
+1976,himachal-pradesh-1,Himachal Pradesh,1,Simla,SC,
+1976,himachal-pradesh-2,Himachal Pradesh,2,Mandi,GEN,
+1976,himachal-pradesh-3,Himachal Pradesh,3,Kangra,GEN,
+1976,himachal-pradesh-4,Himachal Pradesh,4,Hamirpur,GEN,
+1976,jammu-kashmir-1,Jammu & Kashmir,1,Baramulla,GEN,
+1976,jammu-kashmir-2,Jammu & Kashmir,2,Srinagar,GEN,
+1976,jammu-kashmir-3,Jammu & Kashmir,3,Anantnag,GEN,
+1976,jammu-kashmir-4,Jammu & Kashmir,4,Ladakh,GEN,
+1976,jammu-kashmir-5,Jammu & Kashmir,5,Udhampur,GEN,
+1976,jammu-kashmir-6,Jammu & Kashmir,6,Jammu,GEN,
+1976,jharkhand-1,Jharkhand,1,Rajmahal,ST,
+1976,jharkhand-2,Jharkhand,2,Dumka,ST,
+1976,jharkhand-3,Jharkhand,3,Godda,GEN,
+1976,jharkhand-4,Jharkhand,4,Chatra,GEN,
+1976,jharkhand-5,Jharkhand,5,Kodarma,GEN,
+1976,jharkhand-6,Jharkhand,6,Giridih,GEN,
+1976,jharkhand-7,Jharkhand,7,Dhanbad,GEN,
+1976,jharkhand-8,Jharkhand,8,Ranchi,GEN,
+1976,jharkhand-9,Jharkhand,9,Jamshedpur,GEN,
+1976,jharkhand-10,Jharkhand,10,Singhbhum,ST,
+1976,jharkhand-11,Jharkhand,11,Khunti,ST,
+1976,jharkhand-12,Jharkhand,12,Lohardaga,ST,
+1976,jharkhand-13,Jharkhand,13,Palamau,SC,
+1976,jharkhand-14,Jharkhand,14,Hazaribagh,GEN,
+1976,karnataka-1,Karnataka,1,Bidar,SC,
+1976,karnataka-2,Karnataka,2,Gulbarga,GEN,
+1976,karnataka-3,Karnataka,3,Raichur,GEN,
+1976,karnataka-4,Karnataka,4,Koppal,GEN,
+1976,karnataka-5,Karnataka,5,Bellary,GEN,
+1976,karnataka-6,Karnataka,6,Davangere,GEN,
+1976,karnataka-7,Karnataka,7,Chitradurga,GEN,
+1976,karnataka-8,Karnataka,8,Tumkur,GEN,
+1976,karnataka-9,Karnataka,9,Chikballapur,GEN,
+1976,karnataka-10,Karnataka,10,Kolar,SC,
+1976,karnataka-11,Karnataka,11,Kanakapura,GEN,
+1976,karnataka-12,Karnataka,12,Bangalore North,GEN,
+1976,karnataka-13,Karnataka,13,Bangalore South,GEN,
+1976,karnataka-14,Karnataka,14,Mandya,GEN,
+1976,karnataka-15,Karnataka,15,Chamarajanagar,SC,
+1976,karnataka-16,Karnataka,16,Mysore,GEN,
+1976,karnataka-17,Karnataka,17,Mangalore,GEN,
+1976,karnataka-18,Karnataka,18,Udupi,GEN,
+1976,karnataka-19,Karnataka,19,Hassan,GEN,
+1976,karnataka-20,Karnataka,20,Chikmagalur,GEN,
+1976,karnataka-21,Karnataka,21,Shimoga,GEN,
+1976,karnataka-22,Karnataka,22,Kanara,GEN,
+1976,karnataka-23,Karnataka,23,Dharwad South,GEN,
+1976,karnataka-24,Karnataka,24,Dharwad North,GEN,
+1976,karnataka-25,Karnataka,25,Belgaum,GEN,
+1976,karnataka-26,Karnataka,26,Chikkodi,SC,
+1976,karnataka-27,Karnataka,27,Bagalkot,GEN,
+1976,karnataka-28,Karnataka,28,Bijapur,GEN,
+1976,kerala-1,Kerala,1,Kasaragod,GEN,
+1976,kerala-2,Kerala,2,Cannanore,GEN,
+1976,kerala-3,Kerala,3,Badagara,GEN,
+1976,kerala-4,Kerala,4,Calicut,GEN,
+1976,kerala-5,Kerala,5,Manjeri,GEN,
+1976,kerala-6,Kerala,6,Ponnani,GEN,
+1976,kerala-7,Kerala,7,Palghat,GEN,
+1976,kerala-8,Kerala,8,Ottapalam,SC,
+1976,kerala-9,Kerala,9,Trichur,GEN,
+1976,kerala-10,Kerala,10,Mukundapuram,GEN,
+1976,kerala-11,Kerala,11,Ernakulam,GEN,
+1976,kerala-12,Kerala,12,Muvattupuzha,GEN,
+1976,kerala-13,Kerala,13,Kottayam,GEN,
+1976,kerala-14,Kerala,14,Idukki,GEN,
+1976,kerala-15,Kerala,15,Alleppey,GEN,
+1976,kerala-16,Kerala,16,Mavelikara,GEN,
+1976,kerala-17,Kerala,17,Adoor,SC,
+1976,kerala-18,Kerala,18,Quilon,GEN,
+1976,kerala-19,Kerala,19,Chirayinkil,GEN,
+1976,kerala-20,Kerala,20,Trivandrum,GEN,
+1976,lakshadweep-1,Lakshadweep,1,Lakshadweep,ST,
+1976,madhya-pradesh-1,Madhya Pradesh,1,Morena,SC,
+1976,madhya-pradesh-2,Madhya Pradesh,2,Bhind,GEN,
+1976,madhya-pradesh-3,Madhya Pradesh,3,Gwalior,GEN,
+1976,madhya-pradesh-4,Madhya Pradesh,4,Guna,GEN,
+1976,madhya-pradesh-5,Madhya Pradesh,5,Sagar,SC,
+1976,madhya-pradesh-6,Madhya Pradesh,6,Khajuraho,GEN,
+1976,madhya-pradesh-7,Madhya Pradesh,7,Damoh,GEN,
+1976,madhya-pradesh-8,Madhya Pradesh,8,Satna,GEN,
+1976,madhya-pradesh-9,Madhya Pradesh,9,Rewa,GEN,
+1976,madhya-pradesh-10,Madhya Pradesh,10,Sidhi,ST,
+1976,madhya-pradesh-11,Madhya Pradesh,11,Shahdol,ST,
+1976,madhya-pradesh-12,Madhya Pradesh,12,Balaghat,GEN,
+1976,madhya-pradesh-13,Madhya Pradesh,13,Mandla,ST,
+1976,madhya-pradesh-14,Madhya Pradesh,14,Jabalpur,GEN,
+1976,madhya-pradesh-15,Madhya Pradesh,15,Seoni,GEN,
+1976,madhya-pradesh-16,Madhya Pradesh,16,Chhindwara,GEN,
+1976,madhya-pradesh-17,Madhya Pradesh,17,Betul,GEN,
+1976,madhya-pradesh-18,Madhya Pradesh,18,Hoshangabad,GEN,
+1976,madhya-pradesh-19,Madhya Pradesh,19,Bhopal,GEN,
+1976,madhya-pradesh-20,Madhya Pradesh,20,Vidisha,GEN,
+1976,madhya-pradesh-21,Madhya Pradesh,21,Rajgarh,GEN,
+1976,madhya-pradesh-22,Madhya Pradesh,22,Shajapur,SC,
+1976,madhya-pradesh-23,Madhya Pradesh,23,Khandwa,GEN,
+1976,madhya-pradesh-24,Madhya Pradesh,24,Khargone,GEN,
+1976,madhya-pradesh-25,Madhya Pradesh,25,Dhar,ST,
+1976,madhya-pradesh-26,Madhya Pradesh,26,Indore,GEN,
+1976,madhya-pradesh-27,Madhya Pradesh,27,Ujjain,SC,
+1976,madhya-pradesh-28,Madhya Pradesh,28,Jhabua,ST,
+1976,madhya-pradesh-29,Madhya Pradesh,29,Mandsaur,GEN,
+1976,madhya-pradesh-30,Madhya Pradesh,30,Bhopal,GEN,
+1976,madhya-pradesh-31,Madhya Pradesh,31,Vidisha,GEN,
+1976,madhya-pradesh-32,Madhya Pradesh,32,Rajgarh,GEN,
+1976,madhya-pradesh-33,Madhya Pradesh,33,Shajapur,SC,
+1976,madhya-pradesh-34,Madhya Pradesh,34,Khandwa,GEN,
+1976,madhya-pradesh-35,Madhya Pradesh,35,Khargone,GEN,
+1976,madhya-pradesh-36,Madhya Pradesh,36,Dhar,ST,
+1976,madhya-pradesh-37,Madhya Pradesh,37,Indore,GEN,
+1976,madhya-pradesh-38,Madhya Pradesh,38,Ujjain,SC,
+1976,madhya-pradesh-39,Madhya Pradesh,39,Jhabua,ST,
+1976,madhya-pradesh-40,Madhya Pradesh,40,Mandsaur,GEN,
+1976,maharashtra-1,Maharashtra,1,Rajapur,GEN,
+1976,maharashtra-2,Maharashtra,2,Ratnagiri,GEN,
+1976,maharashtra-3,Maharashtra,3,Kolaba,GEN,
+1976,maharashtra-4,Maharashtra,4,Mumbai South,GEN,
+1976,maharashtra-5,Maharashtra,5,Mumbai South Central,GEN,
+1976,maharashtra-6,Maharashtra,6,Mumbai North Central,GEN,
+1976,maharashtra-7,Maharashtra,7,Mumbai North East,GEN,
+1976,maharashtra-8,Maharashtra,8,Mumbai North West,GEN,
+1976,maharashtra-9,Maharashtra,9,Mumbai North,GEN,
+1976,maharashtra-10,Maharashtra,10,Thane,GEN,
+1976,maharashtra-11,Maharashtra,11,Dahanu,ST,
+1976,maharashtra-12,Maharashtra,12,Nashik,GEN,
+1976,maharashtra-13,Maharashtra,13,Malegaon,ST,
+1976,maharashtra-14,Maharashtra,14,Dhule,ST,
+1976,maharashtra-15,Maharashtra,15,Nandurbar,ST,
+1976,maharashtra-16,Maharashtra,16,Erandol,GEN,
+1976,maharashtra-17,Maharashtra,17,Jalgaon,GEN,
+1976,maharashtra-18,Maharashtra,18,Buldhana,SC,
+1976,maharashtra-19,Maharashtra,19,Akola,GEN,
+1976,maharashtra-20,Maharashtra,20,Washim,GEN,
+1976,maharashtra-21,Maharashtra,21,Amravati,GEN,
+1976,maharashtra-22,Maharashtra,22,Ramtek,GEN,
+1976,maharashtra-23,Maharashtra,23,Nagpur,GEN,
+1976,maharashtra-24,Maharashtra,24,Bhandara,GEN,
+1976,maharashtra-25,Maharashtra,25,Chimur,GEN,
+1976,maharashtra-26,Maharashtra,26,Chandrapur,GEN,
+1976,maharashtra-27,Maharashtra,27,Wardha,GEN,
+1976,maharashtra-28,Maharashtra,28,Yavatmal,GEN,
+1976,maharashtra-29,Maharashtra,29,Hingoli,GEN,
+1976,maharashtra-30,Maharashtra,30,Nanded,GEN,
+1976,maharashtra-31,Maharashtra,31,Parbhani,GEN,
+1976,maharashtra-32,Maharashtra,32,Jalna,GEN,
+1976,maharashtra-33,Maharashtra,33,Aurangabad,GEN,
+1976,maharashtra-34,Maharashtra,34,Beed,GEN,
+1976,maharashtra-35,Maharashtra,35,Latur,GEN,
+1976,maharashtra-36,Maharashtra,36,Osmanabad,SC,
+1976,maharashtra-37,Maharashtra,37,Sholapur,GEN,
+1976,maharashtra-38,Maharashtra,38,Pandharpur,SC,
+1976,maharashtra-39,Maharashtra,39,Ahmednagar,GEN,
+1976,maharashtra-40,Maharashtra,40,Kopargaon,GEN,
+1976,maharashtra-41,Maharashtra,41,Khed,GEN,
+1976,maharashtra-42,Maharashtra,42,Pune,GEN,
+1976,maharashtra-43,Maharashtra,43,Baramati,GEN,
+1976,maharashtra-44,Maharashtra,44,Satara,GEN,
+1976,maharashtra-45,Maharashtra,45,Karad,GEN,
+1976,maharashtra-46,Maharashtra,46,Sangli,GEN,
+1976,maharashtra-47,Maharashtra,47,Ichalkaranji,GEN,
+1976,maharashtra-48,Maharashtra,48,Kolhapur,GEN,
+1976,manipur-1,Manipur,1,Inner Manipur,GEN,
+1976,manipur-2,Manipur,2,Outer Manipur,ST,
+1976,meghalaya-1,Meghalaya,1,Shillong,GEN,
+1976,meghalaya-2,Meghalaya,2,Tura,GEN,
+1976,mizoram-1,Mizoram,1,Mizoram,ST,
+1976,nagaland-1,Nagaland,1,Nagaland,GEN,
+1976,odisha-1,Odisha,1,Mayurbhanj,ST,
+1976,odisha-2,Odisha,2,Balasore,GEN,
+1976,odisha-3,Odisha,3,Bhadrak,SC,
+1976,odisha-4,Odisha,4,Jajpur,SC,
+1976,odisha-5,Odisha,5,Kendrapara,GEN,
+1976,odisha-6,Odisha,6,Cuttack,GEN,
+1976,odisha-7,Odisha,7,Jagatsinghpur,GEN,
+1976,odisha-8,Odisha,8,Puri,GEN,
+1976,odisha-9,Odisha,9,Bhubaneswar,GEN,
+1976,odisha-10,Odisha,10,Aska,GEN,
+1976,odisha-11,Odisha,11,Berhampur,GEN,
+1976,odisha-12,Odisha,12,Koraput,ST,
+1976,odisha-13,Odisha,13,Nowrangpur,ST,
+1976,odisha-14,Odisha,14,Kalahandi,GEN,
+1976,odisha-15,Odisha,15,Phulbani,SC,
+1976,odisha-16,Odisha,16,Bolangir,GEN,
+1976,odisha-17,Odisha,17,Sambalpur,GEN,
+1976,odisha-18,Odisha,18,Deogarh,GEN,
+1976,odisha-19,Odisha,19,Dhenkanal,GEN,
+1976,odisha-20,Odisha,20,Sundargarh,ST,
+1976,odisha-21,Odisha,21,Keonjhar,ST,
+1976,puducherry-1,Puducherry,1,Pondicherry,GEN,
+1976,punjab-1,Punjab,1,Gurdaspur,GEN,
+1976,punjab-2,Punjab,2,Amritsar,GEN,
+1976,punjab-3,Punjab,3,Tarn Taran,GEN,
+1976,punjab-4,Punjab,4,Jullundur,GEN,
+1976,punjab-5,Punjab,5,Phillaur,SC,
+1976,punjab-6,Punjab,6,Hoshiarpur,GEN,
+1976,punjab-7,Punjab,7,Ropar,SC,
+1976,punjab-8,Punjab,8,Patiala,GEN,
+1976,punjab-9,Punjab,9,Ludhiana,GEN,
+1976,punjab-10,Punjab,10,Sangrur,GEN,
+1976,punjab-11,Punjab,11,Bhatinda,SC,
+1976,punjab-12,Punjab,12,Faridkot,GEN,
+1976,punjab-13,Punjab,13,Ferozepur,GEN,
+1976,rajasthan-1,Rajasthan,1,Ganganagar,SC,
+1976,rajasthan-2,Rajasthan,2,Bikaner,GEN,
+1976,rajasthan-3,Rajasthan,3,Churu,GEN,
+1976,rajasthan-4,Rajasthan,4,Jhunjhunu,GEN,
+1976,rajasthan-5,Rajasthan,5,Sikar,GEN,
+1976,rajasthan-6,Rajasthan,6,Jaipur,GEN,
+1976,rajasthan-7,Rajasthan,7,Dausa,GEN,
+1976,rajasthan-8,Rajasthan,8,Alwar,GEN,
+1976,rajasthan-9,Rajasthan,9,Bharatpur,GEN,
+1976,rajasthan-10,Rajasthan,10,Bayana,SC,
+1976,rajasthan-11,Rajasthan,11,Sawai Madhopur,ST,
+1976,rajasthan-12,Rajasthan,12,Ajmer,GEN,
+1976,rajasthan-13,Rajasthan,13,Tonk,SC,
+1976,rajasthan-14,Rajasthan,14,Kota,GEN,
+1976,rajasthan-15,Rajasthan,15,Jhalawar,GEN,
+1976,rajasthan-16,Rajasthan,16,Banswara,ST,
+1976,rajasthan-17,Rajasthan,17,Salumber,ST,
+1976,rajasthan-18,Rajasthan,18,Udaipur,GEN,
+1976,rajasthan-19,Rajasthan,19,Chittorgarh,GEN,
+1976,rajasthan-20,Rajasthan,20,Bhilwara,GEN,
+1976,rajasthan-21,Rajasthan,21,Pali,GEN,
+1976,rajasthan-22,Rajasthan,22,Jalore,SC,
+1976,rajasthan-23,Rajasthan,23,Barmer,GEN,
+1976,rajasthan-24,Rajasthan,24,Jodhpur,GEN,
+1976,rajasthan-25,Rajasthan,25,Nagaur,GEN,
+1976,sikkim-1,Sikkim,1,Sikkim,GEN,
+1976,tamil-nadu-1,Tamil Nadu,1,Madras North,GEN,
+1976,tamil-nadu-2,Tamil Nadu,2,Madras Central,GEN,
+1976,tamil-nadu-3,Tamil Nadu,3,Madras South,GEN,
+1976,tamil-nadu-4,Tamil Nadu,4,Sriperumbudur,SC,
+1976,tamil-nadu-5,Tamil Nadu,5,Chengalpattu,GEN,
+1976,tamil-nadu-6,Tamil Nadu,6,Arakkonam,GEN,
+1976,tamil-nadu-7,Tamil Nadu,7,Vellore,GEN,
+1976,tamil-nadu-8,Tamil Nadu,8,Tiruppattur,GEN,
+1976,tamil-nadu-9,Tamil Nadu,9,Vandavasi,GEN,
+1976,tamil-nadu-10,Tamil Nadu,10,Tindivanam,GEN,
+1976,tamil-nadu-11,Tamil Nadu,11,Cuddalore,GEN,
+1976,tamil-nadu-12,Tamil Nadu,12,Chidambaram,SC,
+1976,tamil-nadu-13,Tamil Nadu,13,Dharmapuri,GEN,
+1976,tamil-nadu-14,Tamil Nadu,14,Krishnagiri,GEN,
+1976,tamil-nadu-15,Tamil Nadu,15,Rasipuram,SC,
+1976,tamil-nadu-16,Tamil Nadu,16,Salem,GEN,
+1976,tamil-nadu-17,Tamil Nadu,17,Tiruchengode,GEN,
+1976,tamil-nadu-18,Tamil Nadu,18,Nilgiris,GEN,
+1976,tamil-nadu-19,Tamil Nadu,19,Gobichettipalayam,GEN,
+1976,tamil-nadu-20,Tamil Nadu,20,Coimbatore,GEN,
+1976,tamil-nadu-21,Tamil Nadu,21,Pollachi,SC,
+1976,tamil-nadu-22,Tamil Nadu,22,Palani,GEN,
+1976,tamil-nadu-23,Tamil Nadu,23,Dindigul,GEN,
+1976,tamil-nadu-24,Tamil Nadu,24,Madurai,GEN,
+1976,tamil-nadu-25,Tamil Nadu,25,Periyakulam,GEN,
+1976,tamil-nadu-26,Tamil Nadu,26,Karur,GEN,
+1976,tamil-nadu-27,Tamil Nadu,27,Tiruchirappalli,GEN,
+1976,tamil-nadu-28,Tamil Nadu,28,Perambalur,SC,
+1976,tamil-nadu-29,Tamil Nadu,29,Mayiladuturai,GEN,
+1976,tamil-nadu-30,Tamil Nadu,30,Nagapattinam,SC,
+1976,tamil-nadu-31,Tamil Nadu,31,Thanjavur,GEN,
+1976,tamil-nadu-32,Tamil Nadu,32,Pudukkottai,GEN,
+1976,tamil-nadu-33,Tamil Nadu,33,Sivaganga,GEN,
+1976,tamil-nadu-34,Tamil Nadu,34,Ramanathapuram,GEN,
+1976,tamil-nadu-35,Tamil Nadu,35,Sivakasi,GEN,
+1976,tamil-nadu-36,Tamil Nadu,36,Tirunelveli,GEN,
+1976,tamil-nadu-37,Tamil Nadu,37,Tenkasi,SC,
+1976,tamil-nadu-38,Tamil Nadu,38,Tiruchendur,GEN,
+1976,tamil-nadu-39,Tamil Nadu,39,Nagercoil,GEN,
+1976,tripura-1,Tripura,1,Tripura West,GEN,
+1976,tripura-2,Tripura,2,Tripura East,ST,
+1976,uttar-pradesh-1,Uttar Pradesh,1,Bijnor,SC,
+1976,uttar-pradesh-2,Uttar Pradesh,2,Amroha,GEN,
+1976,uttar-pradesh-3,Uttar Pradesh,3,Moradabad,GEN,
+1976,uttar-pradesh-4,Uttar Pradesh,4,Rampur,GEN,
+1976,uttar-pradesh-5,Uttar Pradesh,5,Sambhal,GEN,
+1976,uttar-pradesh-6,Uttar Pradesh,6,Budaun,GEN,
+1976,uttar-pradesh-7,Uttar Pradesh,7,Aonla,GEN,
+1976,uttar-pradesh-8,Uttar Pradesh,8,Bareilly,GEN,
+1976,uttar-pradesh-9,Uttar Pradesh,9,Pilibhit,GEN,
+1976,uttar-pradesh-10,Uttar Pradesh,10,Shahjahanpur,GEN,
+1976,uttar-pradesh-11,Uttar Pradesh,11,Kheri,GEN,
+1976,uttar-pradesh-12,Uttar Pradesh,12,Shahabad,GEN,
+1976,uttar-pradesh-13,Uttar Pradesh,13,Sitapur,GEN,
+1976,uttar-pradesh-14,Uttar Pradesh,14,Misrikh,SC,
+1976,uttar-pradesh-15,Uttar Pradesh,15,Hardoi,SC,
+1976,uttar-pradesh-16,Uttar Pradesh,16,Lucknow,GEN,
+1976,uttar-pradesh-17,Uttar Pradesh,17,Mohanlalganj,SC,
+1976,uttar-pradesh-18,Uttar Pradesh,18,Unnao,GEN,
+1976,uttar-pradesh-19,Uttar Pradesh,19,Rae Bareli,GEN,
+1976,uttar-pradesh-20,Uttar Pradesh,20,Pratapgarh,GEN,
+1976,uttar-pradesh-21,Uttar Pradesh,21,Amethi,GEN,
+1976,uttar-pradesh-22,Uttar Pradesh,22,Sultanpur,GEN,
+1976,uttar-pradesh-23,Uttar Pradesh,23,Akbarpur,SC,
+1976,uttar-pradesh-24,Uttar Pradesh,24,Faizabad,GEN,
+1976,uttar-pradesh-25,Uttar Pradesh,25,Bara Banki,SC,
+1976,uttar-pradesh-26,Uttar Pradesh,26,Kaiserganj,GEN,
+1976,uttar-pradesh-27,Uttar Pradesh,27,Bahraich,GEN,
+1976,uttar-pradesh-28,Uttar Pradesh,28,Balrampur,GEN,
+1976,uttar-pradesh-29,Uttar Pradesh,29,Gonda,GEN,
+1976,uttar-pradesh-30,Uttar Pradesh,30,Basti,SC,
+1976,uttar-pradesh-31,Uttar Pradesh,31,Domariaganj,GEN,
+1976,uttar-pradesh-32,Uttar Pradesh,32,Khalilabad,GEN,
+1976,uttar-pradesh-33,Uttar Pradesh,33,Bansgaon,SC,
+1976,uttar-pradesh-34,Uttar Pradesh,34,Gorakhpur,GEN,
+1976,uttar-pradesh-35,Uttar Pradesh,35,Maharajganj,GEN,
+1976,uttar-pradesh-36,Uttar Pradesh,36,Padrauna,GEN,
+1976,uttar-pradesh-37,Uttar Pradesh,37,Deoria,GEN,
+1976,uttar-pradesh-38,Uttar Pradesh,38,Salempur,GEN,
+1976,uttar-pradesh-39,Uttar Pradesh,39,Ballia,GEN,
+1976,uttar-pradesh-40,Uttar Pradesh,40,Ghosi,GEN,
+1976,uttar-pradesh-41,Uttar Pradesh,41,Azamgarh,GEN,
+1976,uttar-pradesh-42,Uttar Pradesh,42,Lalganj,SC,
+1976,uttar-pradesh-43,Uttar Pradesh,43,Machhlishahr,GEN,
+1976,uttar-pradesh-44,Uttar Pradesh,44,Jaunpur,GEN,
+1976,uttar-pradesh-45,Uttar Pradesh,45,Saidpur,SC,
+1976,uttar-pradesh-46,Uttar Pradesh,46,Ghazipur,GEN,
+1976,uttar-pradesh-47,Uttar Pradesh,47,Chandauli,GEN,
+1976,uttar-pradesh-48,Uttar Pradesh,48,Varanasi,GEN,
+1976,uttar-pradesh-49,Uttar Pradesh,49,Robertsganj,SC,
+1976,uttar-pradesh-50,Uttar Pradesh,50,Mirzapur,GEN,
+1976,uttar-pradesh-51,Uttar Pradesh,51,Phulpur,GEN,
+1976,uttar-pradesh-52,Uttar Pradesh,52,Allahabad,GEN,
+1976,uttar-pradesh-53,Uttar Pradesh,53,Chail,SC,
+1976,uttar-pradesh-54,Uttar Pradesh,54,Fatehpur,GEN,
+1976,uttar-pradesh-55,Uttar Pradesh,55,Banda,GEN,
+1976,uttar-pradesh-56,Uttar Pradesh,56,Hamirpur,GEN,
+1976,uttar-pradesh-57,Uttar Pradesh,57,Jhansi,GEN,
+1976,uttar-pradesh-58,Uttar Pradesh,58,Jalaun,SC,
+1976,uttar-pradesh-59,Uttar Pradesh,59,Ghatampur,SC,
+1976,uttar-pradesh-60,Uttar Pradesh,60,Bilhaur,GEN,
+1976,uttar-pradesh-61,Uttar Pradesh,61,Kanpur,GEN,
+1976,uttar-pradesh-62,Uttar Pradesh,62,Etawah,GEN,
+1976,uttar-pradesh-63,Uttar Pradesh,63,Kannauj,GEN,
+1976,uttar-pradesh-64,Uttar Pradesh,64,Farrukhabad,GEN,
+1976,uttar-pradesh-65,Uttar Pradesh,65,Mainpuri,GEN,
+1976,uttar-pradesh-66,Uttar Pradesh,66,Jalesar,GEN,
+1976,uttar-pradesh-67,Uttar Pradesh,67,Etah,GEN,
+1976,uttar-pradesh-68,Uttar Pradesh,68,Firozabad,SC,
+1976,uttar-pradesh-69,Uttar Pradesh,69,Agra,GEN,
+1976,uttar-pradesh-70,Uttar Pradesh,70,Mathura,GEN,
+1976,uttar-pradesh-71,Uttar Pradesh,71,Hathras,SC,
+1976,uttar-pradesh-72,Uttar Pradesh,72,Aligarh,GEN,
+1976,uttar-pradesh-73,Uttar Pradesh,73,Khurja,SC,
+1976,uttar-pradesh-74,Uttar Pradesh,74,Bulandshahr,GEN,
+1976,uttar-pradesh-75,Uttar Pradesh,75,Hapur,GEN,
+1976,uttar-pradesh-76,Uttar Pradesh,76,Meerut,GEN,
+1976,uttar-pradesh-77,Uttar Pradesh,77,Baghpat,GEN,
+1976,uttar-pradesh-78,Uttar Pradesh,78,Muzaffarnagar,GEN,
+1976,uttar-pradesh-79,Uttar Pradesh,79,Kairana,GEN,
+1976,uttar-pradesh-80,Uttar Pradesh,80,Saharanpur,GEN,
+1976,uttar-pradesh-81,Uttar Pradesh,81,Baghpat,GEN,
+1976,uttar-pradesh-82,Uttar Pradesh,82,Muzaffarnagar,GEN,
+1976,uttar-pradesh-83,Uttar Pradesh,83,Kairana,GEN,
+1976,uttar-pradesh-84,Uttar Pradesh,84,Saharanpur,GEN,
+1976,uttar-pradesh-85,Uttar Pradesh,85,Hardwar,SC,
+1976,uttarakhand-1,Uttarakhand,1,Tehri Garhwal,GEN,
+1976,uttarakhand-2,Uttarakhand,2,Garhwal,GEN,
+1976,uttarakhand-3,Uttarakhand,3,Almora,GEN,
+1976,uttarakhand-4,Uttarakhand,4,Nainital,GEN,
+1976,uttarakhand-5,Uttarakhand,5,Hardwar,SC,
+1976,west-bengal-1,West Bengal,1,Cooch Behar,SC,
+1976,west-bengal-2,West Bengal,2,Alipurduars,ST,
+1976,west-bengal-3,West Bengal,3,Jalpaiguri,GEN,
+1976,west-bengal-4,West Bengal,4,Darjeeling,GEN,
+1976,west-bengal-5,West Bengal,5,Raiganj,GEN,
+1976,west-bengal-6,West Bengal,6,Balurghat,SC,
+1976,west-bengal-7,West Bengal,7,Malda,GEN,
+1976,west-bengal-8,West Bengal,8,Jangipur,GEN,
+1976,west-bengal-9,West Bengal,9,Murshidabad,GEN,
+1976,west-bengal-10,West Bengal,10,Berhampore,GEN,
+1976,west-bengal-11,West Bengal,11,Krishnagar,GEN,
+1976,west-bengal-12,West Bengal,12,Nabadwip,SC,
+1976,west-bengal-13,West Bengal,13,Barasat,GEN,
+1976,west-bengal-14,West Bengal,14,Basirhat,GEN,
+1976,west-bengal-15,West Bengal,15,Joynagar,SC,
+1976,west-bengal-16,West Bengal,16,Mathurapur,SC,
+1976,west-bengal-17,West Bengal,17,Diamond Harbour,GEN,
+1976,west-bengal-18,West Bengal,18,Jadavpur,GEN,
+1976,west-bengal-19,West Bengal,19,Barrackpore,GEN,
+1976,west-bengal-20,West Bengal,20,Dum Dum,GEN,
+1976,west-bengal-21,West Bengal,21,Calcutta North West,GEN,
+1976,west-bengal-22,West Bengal,22,Calcutta North East,GEN,
+1976,west-bengal-23,West Bengal,23,Calcutta South,GEN,
+1976,west-bengal-24,West Bengal,24,Howrah,GEN,
+1976,west-bengal-25,West Bengal,25,Uluberia,GEN,
+1976,west-bengal-26,West Bengal,26,Serampore,GEN,
+1976,west-bengal-27,West Bengal,27,Hooghly,GEN,
+1976,west-bengal-28,West Bengal,28,Arambagh,GEN,
+1976,west-bengal-29,West Bengal,29,Panskura,GEN,
+1976,west-bengal-30,West Bengal,30,Tamluk,GEN,
+1976,west-bengal-31,West Bengal,31,Contai,GEN,
+1976,west-bengal-32,West Bengal,32,Midnapore,GEN,
+1976,west-bengal-33,West Bengal,33,Jhargram,ST,
+1976,west-bengal-34,West Bengal,34,Purulia,GEN,
+1976,west-bengal-35,West Bengal,35,Bankura,GEN,
+1976,west-bengal-36,West Bengal,36,Vishnupur,SC,
+1976,west-bengal-37,West Bengal,37,Durgapur,SC,
+1976,west-bengal-38,West Bengal,38,Asansol,GEN,
+1976,west-bengal-39,West Bengal,39,Burdwan,GEN,
+1976,west-bengal-40,West Bengal,40,Katwa,GEN,
+1976,west-bengal-41,West Bengal,41,Bolpur,GEN,
+1976,west-bengal-42,West Bengal,42,Birbhum,SC,
+2008,3501,Andaman & Nicobar Islands,1,Andaman and Nicobar Islands,GEN,Q3530684
+2008,2818,Andhra Pradesh,1,Araku,ST,Q3633068
+2008,2819,Andhra Pradesh,2,Srikakulam,GEN,Q3764487
+2008,2820,Andhra Pradesh,3,Vizianagaram,GEN,Q7938017
+2008,2821,Andhra Pradesh,4,Visakhapatnam,GEN,Q3763974
+2008,2822,Andhra Pradesh,5,Anakapalli,GEN,Q3630236
+2008,2823,Andhra Pradesh,6,Kakinada,GEN,Q3764050
+2008,2824,Andhra Pradesh,7,Amalapuram,SC,Q3630204
+2008,2825,Andhra Pradesh,8,Rajahmundry,GEN,Q3764342
+2008,2826,Andhra Pradesh,9,Narsapuram,GEN,Q3763879
+2008,2827,Andhra Pradesh,10,Eluru,GEN,Q3764062
+2008,2828,Andhra Pradesh,11,Machilipatnam,GEN,Q3765244
+2008,2829,Andhra Pradesh,12,Vijayawada,GEN,Q3765236
+2008,2830,Andhra Pradesh,13,Guntur,GEN,Q3764410
+2008,2831,Andhra Pradesh,14,Narasaraopet,GEN,Q3764443
+2008,2832,Andhra Pradesh,15,Bapatla,SC,Q3630032
+2008,2833,Andhra Pradesh,16,Ongole,GEN,Q3764026
+2008,2834,Andhra Pradesh,17,Nandyal,GEN,Q3764367
+2008,2835,Andhra Pradesh,18,Kurnool,GEN,Q3763840
+2008,2836,Andhra Pradesh,19,Anantapuramu,GEN,Q3630239
+2008,2837,Andhra Pradesh,20,Hindupur,GEN,Q3764429
+2008,2838,Andhra Pradesh,21,Kadapa,GEN,Q3764405
+2008,2839,Andhra Pradesh,22,Nellore,GEN,Q3764509
+2008,2840,Andhra Pradesh,23,Tirupati,SC,Q3764514
+2008,2841,Andhra Pradesh,24,Rajampet,GEN,Q3764476
+2008,2842,Andhra Pradesh,25,Chittoor,SC,Q3763885
+2008,1201,Arunachal Pradesh,1,Arunachal West,GEN,Q1659305
+2008,1202,Arunachal Pradesh,2,Arunachal East,GEN,Q1659329
+2008,1801,Assam,1,Karimganj,SC,Q1606665
+2008,1802,Assam,2,Silchar,GEN,Q1606626
+2008,1803,Assam,3,Autonomous District,ST,Q1606679
+2008,1804,Assam,4,Dhubri,GEN,Q1606616
+2008,1805,Assam,5,Kokrajhar,ST,Q1606670
+2008,1806,Assam,6,Barpeta,GEN,Q1606606
+2008,1807,Assam,7,Gauhati,GEN,Q1606633
+2008,1808,Assam,8,Mangaldoi,GEN,Q1606654
+2008,1809,Assam,9,Tezpur,GEN,Q1606703
+2008,1810,Assam,10,Nowgong,GEN,Q1606595
+2008,1811,Assam,11,Kaliabor,GEN,Q1606642
+2008,1812,Assam,12,Jorhat,GEN,Q6278852
+2008,1813,Assam,13,Dibrugarh,GEN,Q1606690
+2008,1814,Assam,14,Lakhimpur,GEN,Q1609659
+2008,1001,Bihar,1,Valmiki Nagar,GEN,Q7912496
+2008,1002,Bihar,2,Paschim Champaran,GEN,Q7141801
+2008,1003,Bihar,3,Purvi Champaran,GEN,Q7261669
+2008,1004,Bihar,4,Sheohar,GEN,Q7494394
+2008,1005,Bihar,5,Sitamarhi,GEN,Q7531640
+2008,1006,Bihar,6,Madhubani,GEN,Q3632704
+2008,1007,Bihar,7,Jhanjharpur,GEN,Q6190886
+2008,1008,Bihar,8,Supaul,GEN,Q12457988
+2008,1009,Bihar,9,Araria,GEN,Q3632717
+2008,1010,Bihar,10,Kishanganj,GEN,Q12419668
+2008,1011,Bihar,11,Katihar,GEN,Q3633289
+2008,1012,Bihar,12,Purnia,GEN,Q3633423
+2008,1013,Bihar,13,Madhepura,GEN,Q6727343
+2008,1014,Bihar,14,Darbhanga,GEN,Q5222212
+2008,1015,Bihar,15,Muzaffarpur,GEN,Q3633305
+2008,1016,Bihar,16,Vaishali,GEN,Q7908854
+2008,1017,Bihar,17,Gopalganj,SC,Q3633217
+2008,1018,Bihar,18,Siwan,GEN,Q7532526
+2008,1019,Bihar,19,Maharajganj,GEN,Q6733273
+2008,1020,Bihar,20,Saran,GEN,Q7423046
+2008,1021,Bihar,21,Hajipur,SC,Q3633148
+2008,1022,Bihar,22,Ujiarpur,GEN,Q7878191
+2008,1023,Bihar,23,Samastipur,SC,Q7408890
+2008,1024,Bihar,24,Begusarai,GEN,Q4880639
+2008,1025,Bihar,25,Khagaria,GEN,Q6398963
+2008,1026,Bihar,26,Bhagalpur,GEN,Q3633257
+2008,1027,Bihar,27,Banka,GEN,Q4856235
+2008,1028,Bihar,28,Munger,GEN,Q3633242
+2008,1029,Bihar,29,Nalanda,GEN,Q6960794
+2008,1030,Bihar,30,Patna Sahib,GEN,Q7145114
+2008,1031,Bihar,31,Pataliputra,GEN,Q7144222
+2008,1032,Bihar,32,Arrah,GEN,Q3632604
+2008,1033,Bihar,33,Buxar,GEN,Q5003234
+2008,1034,Bihar,34,Sasaram,SC,Q3633377
+2008,1035,Bihar,35,Karakat,GEN,Q6368090
+2008,1036,Bihar,36,Jahanabad,GEN,Q12428505
+2008,1037,Bihar,37,Aurangabad,GEN,Q4822111
+2008,1038,Bihar,38,Gaya,SC,Q3633170
+2008,1039,Bihar,39,Nawada,GEN,Q3633321
+2008,1040,Bihar,40,Jamui,SC,Q12428079
+2008,401,Chandigarh,1,Chandigarh,GEN,Q5071061
+2008,2201,Chhattisgarh,1,Surguja,ST,Q255234
+2008,2202,Chhattisgarh,2,Raigarh,ST,Q7283824
+2008,2203,Chhattisgarh,3,Janjgir,SC,Q6154769
+2008,2204,Chhattisgarh,4,Korba,GEN,Q6431463
+2008,2205,Chhattisgarh,5,Bilaspur,GEN,Q4907564
+2008,2206,Chhattisgarh,6,Rajnandgaon,GEN,Q7286332
+2008,2207,Chhattisgarh,7,Durg,GEN,Q3632662
+2008,2208,Chhattisgarh,8,Raipur,GEN,Q12449885
+2008,2209,Chhattisgarh,9,Mahasamund,GEN,Q12446106
+2008,2210,Chhattisgarh,10,Bastar,ST,Q4868222
+2008,2211,Chhattisgarh,11,Kanker,ST,Q12418918
+2008,2601,Dadra & Nagar Haveli,1,Dadra and Nagar Haveli,GEN,Q5208111
+2008,2501,Daman & Diu,1,Daman and Diu,GEN,Q5211945
+2008,701,Delhi,1,Chandni Chowk,GEN,Q5071226
+2008,702,Delhi,2,North East Delhi,GEN,Q7055185
+2008,703,Delhi,3,East Delhi,GEN,Q5328213
+2008,704,Delhi,4,New Delhi,GEN,Q13118215
+2008,705,Delhi,5,North West Delhi,SC,Q7057245
+2008,706,Delhi,6,West Delhi,GEN,Q7984938
+2008,707,Delhi,7,South Delhi,GEN,Q7567023
+2008,3001,Goa,1,North Goa,GEN,Q12416142
+2008,3002,Goa,2,South Goa,GEN,Q7567370
+2008,2401,Gujarat,1,Kachchh,SC,Q6344634
+2008,2402,Gujarat,2,Banaskantha,GEN,Q3764387
+2008,2403,Gujarat,3,Patan,GEN,Q7144231
+2008,2404,Gujarat,4,Mahesana,GEN,Q6733840
+2008,2405,Gujarat,5,Sabarkantha,GEN,Q7395911
+2008,2406,Gujarat,6,Gandhinagar,GEN,Q5520735
+2008,2407,Gujarat,7,Ahmedabad East,GEN,Q4696121
+2008,2408,Gujarat,8,Ahmedabad West,SC,Q3764468
+2008,2409,Gujarat,9,Surendranagar,GEN,Q7645700
+2008,2410,Gujarat,10,Rajkot,GEN,Q11222818
+2008,2411,Gujarat,11,Porbandar,GEN,Q7229961
+2008,2412,Gujarat,12,Jamnagar,GEN,Q6148068
+2008,2413,Gujarat,13,Junagadh,GEN,Q6311592
+2008,2414,Gujarat,14,Amreli,GEN,Q3765227
+2008,2415,Gujarat,15,Bhavnagar,GEN,Q4901564
+2008,2416,Gujarat,16,Anand,GEN,Q4751232
+2008,2417,Gujarat,17,Kheda,GEN,Q6401180
+2008,2418,Gujarat,18,Panchmahal,GEN,Q7130343
+2008,2419,Gujarat,19,Dahod,ST,Q5208930
+2008,2420,Gujarat,20,Vadodara,GEN,Q7908337
+2008,2421,Gujarat,21,Chhota Udaipur,ST,Q5094957
+2008,2422,Gujarat,22,Bharuch,GEN,Q4901329
+2008,2423,Gujarat,23,Bardoli,ST,Q4860193
+2008,2424,Gujarat,24,Surat,GEN,Q7645435
+2008,2425,Gujarat,25,Navsari,GEN,Q6982569
+2008,2426,Gujarat,26,Valsad,ST,Q7912607
+2008,601,Haryana,1,Ambala,SC,Q4740955
+2008,602,Haryana,2,Kurukshetra,GEN,Q6447358
+2008,603,Haryana,3,Sirsa,SC,Q7530618
+2008,604,Haryana,4,Hisar,GEN,Q12460611
+2008,605,Haryana,5,Karnal,GEN,Q6372812
+2008,606,Haryana,6,Sonipat,GEN,Q7561886
+2008,607,Haryana,7,Rohtak,GEN,Q7359839
+2008,608,Haryana,8,Bhiwani-Mahendragarh,GEN,Q4901856
+2008,609,Haryana,9,Gurgaon,GEN,Q5620004
+2008,610,Haryana,10,Faridabad,GEN,Q5435282
+2008,201,Himachal Pradesh,1,Kangra,GEN,Q6362861
+2008,202,Himachal Pradesh,2,Mandi,GEN,Q6748042
+2008,203,Himachal Pradesh,3,Hamirpur,GEN,Q5645333
+2008,204,Himachal Pradesh,4,Shimla,SC,Q7496887
+2008,101,Jammu & Kashmir,1,Baramulla,GEN,Q4858316
+2008,102,Jammu & Kashmir,2,Srinagar,GEN,Q7586418
+2008,103,Jammu & Kashmir,3,Anantnag,GEN,Q4751497
+2008,104,Jammu & Kashmir,4,Ladakh,GEN,Q4252512
+2008,105,Jammu & Kashmir,5,Udhampur,GEN,Q7877193
+2008,106,Jammu & Kashmir,6,Jammu,GEN,Q6147990
+2008,2001,Jharkhand,1,Rajmahal,ST,Q7286307
+2008,2002,Jharkhand,2,Dumka,ST,Q5313895
+2008,2003,Jharkhand,3,Godda,GEN,Q5576233
+2008,2004,Jharkhand,4,Chatra,GEN,Q5087772
+2008,2005,Jharkhand,5,Kodarma,GEN,Q6425227
+2008,2006,Jharkhand,6,Giridih,GEN,Q5564263
+2008,2007,Jharkhand,7,Dhanbad,GEN,Q5268930
+2008,2008,Jharkhand,8,Ranchi,GEN,Q7290802
+2008,2009,Jharkhand,9,Jamshedpur,GEN,Q6148213
+2008,2010,Jharkhand,10,Singhbhum,ST,Q3632303
+2008,2011,Jharkhand,11,Khunti,ST,Q6403035
+2008,2012,Jharkhand,12,Lohardaga,ST,Q6667970
+2008,2013,Jharkhand,13,Palamu,SC,Q3632686
+2008,2014,Jharkhand,14,Hazaribagh,GEN,Q3632585
+2008,2901,Karnataka,1,Chikodi,GEN,Q3939251
+2008,2902,Karnataka,2,Belagavi,GEN,Q3995921
+2008,2903,Karnataka,3,Bagalkot,GEN,Q4841427
+2008,2904,Karnataka,4,Bijapur,SC,Q4907176
+2008,2905,Karnataka,5,Gulbarga,SC,Q4172532
+2008,2906,Karnataka,6,Raichur,ST,Q4172533
+2008,2907,Karnataka,7,Bidar,GEN,Q3883318
+2008,2908,Karnataka,8,Koppal,GEN,Q4348317
+2008,2909,Karnataka,9,Bellary,ST,Q3521014
+2008,2910,Karnataka,10,Haveri,GEN,Q4628043
+2008,2911,Karnataka,11,Dharwad,GEN,Q5269410
+2008,2912,Karnataka,12,Uttara Kannada,GEN,Q4756549
+2008,2913,Karnataka,13,Davangere,GEN,Q4877000
+2008,2914,Karnataka,14,Shimoga,GEN,Q4876992
+2008,2915,Karnataka,15,Udupi Chikmagalur,GEN,Q7877355
+2008,2916,Karnataka,16,Haasan,GEN,Q5679532
+2008,2917,Karnataka,17,Dakshina Kannada,GEN,Q5121423
+2008,2918,Karnataka,18,Chitradurga,SC,Q5102316
+2008,2919,Karnataka,19,Tumkur,GEN,Q5245318
+2008,2920,Karnataka,20,Mandya,GEN,Q5187868
+2008,2921,Karnataka,21,Mysore,GEN,Q5332086
+2008,2922,Karnataka,22,Chamarajanagar,SC,Q5069470
+2008,2923,Karnataka,23,Bangalore Rural,GEN,Q4855074
+2008,2924,Karnataka,24,Bangalore North,GEN,Q4855069
+2008,2925,Karnataka,25,Bangalore Central,GEN,Q4855038
+2008,2926,Karnataka,26,Bangalore South,GEN,Q6509948
+2008,2927,Karnataka,27,Chikballapur,GEN,Q5097405
+2008,2928,Karnataka,28,Kolar,SC,Q6427060
+2008,3201,Kerala,1,Kasaragod,GEN,Q3595257
+2008,3202,Kerala,2,Kannur,GEN,Q3595261
+2008,3203,Kerala,3,Vadakara,GEN,Q3595264
+2008,3204,Kerala,4,Wayanad,GEN,Q7975848
+2008,3205,Kerala,5,Kozhikode,GEN,Q3595239
+2008,3206,Kerala,6,Malappuram,GEN,Q6741311
+2008,3207,Kerala,7,Ponnani,GEN,Q3595235
+2008,3208,Kerala,8,Palakkad,GEN,Q3595511
+2008,3209,Kerala,9,Alathur,SC,Q4708818
+2008,3210,Kerala,10,Thrissur,GEN,Q3595199
+2008,3211,Kerala,11,Chalakudy,GEN,Q3595248
+2008,3212,Kerala,12,Ernakulam,GEN,Q3595497
+2008,3213,Kerala,13,Idukki,GEN,Q3595503
+2008,3214,Kerala,14,Kottayam,GEN,Q3595519
+2008,3215,Kerala,15,Alappuzha,GEN,Q3595510
+2008,3216,Kerala,16,Mavelikara,SC,Q3595483
+2008,3217,Kerala,17,Pathanamthitta,GEN,Q7144692
+2008,3218,Kerala,18,Kollam,GEN,Q3595286
+2008,3219,Kerala,19,Attingal,GEN,Q12413298
+2008,3220,Kerala,20,Thiruvananthapuram,GEN,Q7785502
+2008,3101,Lakshadweep,1,Lakshadweep,GEN,Q6479803
+2008,2301,Madhya Pradesh,1,Morena,GEN,Q3663904
+2008,2302,Madhya Pradesh,2,Bhind,SC,Q3634246
+2008,2303,Madhya Pradesh,3,Gwalior,GEN,Q3634165
+2008,2304,Madhya Pradesh,4,Guna,GEN,Q3634168
+2008,2305,Madhya Pradesh,5,Sagar,GEN,Q7399007
+2008,2306,Madhya Pradesh,6,Tikamgarh,SC,Q7801879
+2008,2307,Madhya Pradesh,7,Damoh,GEN,Q12433303
+2008,2308,Madhya Pradesh,8,Khajuraho,GEN,Q3634359
+2008,2309,Madhya Pradesh,9,Satna,GEN,Q12455246
+2008,2310,Madhya Pradesh,10,Rewa,GEN,Q7319005
+2008,2311,Madhya Pradesh,11,Sidhi,GEN,Q7508585
+2008,2312,Madhya Pradesh,12,Shahdol,ST,Q12453868
+2008,2313,Madhya Pradesh,13,Jabalpur,GEN,Q6109952
+2008,2314,Madhya Pradesh,14,Mandla,ST,Q3630763
+2008,2315,Madhya Pradesh,15,Balaghat,GEN,Q3633465
+2008,2316,Madhya Pradesh,16,Chhindwara,GEN,Q5094902
+2008,2317,Madhya Pradesh,17,Hoshangabad,GEN,Q3634240
+2008,2318,Madhya Pradesh,18,Vidisha,GEN,Q7928100
+2008,2319,Madhya Pradesh,19,Bhopal,GEN,Q4901994
+2008,2320,Madhya Pradesh,20,Rajgarh,GEN,Q3632253
+2008,2321,Madhya Pradesh,21,Dewas,SC,Q15649259
+2008,2322,Madhya Pradesh,22,Ujjain,SC,Q3630725
+2008,2323,Madhya Pradesh,23,Mandsaur,GEN,Q6748216
+2008,2324,Madhya Pradesh,24,Ratlam,ST,Q7295816
+2008,2325,Madhya Pradesh,25,Dhar,ST,Q3634185
+2008,2326,Madhya Pradesh,26,Indore,GEN,Q3634194
+2008,2327,Madhya Pradesh,27,Khargone,ST,Q279102
+2008,2328,Madhya Pradesh,28,Khandwa,GEN,Q3634216
+2008,2329,Madhya Pradesh,29,Betul,ST,Q4899044
+2008,2701,Maharashtra,1,Nandurbar,ST,Q6963393
+2008,2702,Maharashtra,2,Dhule,GEN,Q5269854
+2008,2703,Maharashtra,3,Jalgaon,GEN,Q6126754
+2008,2704,Maharashtra,4,Raver,GEN,Q7296597
+2008,2705,Maharashtra,5,Buldhana,GEN,Q4996106
+2008,2706,Maharashtra,6,Akola,GEN,Q3764391
+2008,2707,Maharashtra,7,Amravati,SC,Q3764491
+2008,2708,Maharashtra,8,Wardha,GEN,Q3764479
+2008,2709,Maharashtra,9,Ramtek,SC,Q3764361
+2008,2710,Maharashtra,10,Nagpur,GEN,Q3764455
+2008,2711,Maharashtra,11,Bhandara-Gondiya,GEN,Q3764433
+2008,2712,Maharashtra,12,Gadchiroli-Chimur,ST,Q12423118
+2008,2713,Maharashtra,13,Chandrapur,GEN,Q2912408
+2008,2714,Maharashtra,14,Yavatmal-Washim,GEN,Q8050386
+2008,2715,Maharashtra,15,Hingoli,GEN,Q2912894
+2008,2716,Maharashtra,16,Nanded,GEN,Q3764021
+2008,2717,Maharashtra,17,Parbhani,GEN,Q3763828
+2008,2718,Maharashtra,18,Jalna,GEN,Q6126930
+2008,2719,Maharashtra,19,Aurangabad,GEN,Q3763786
+2008,2720,Maharashtra,20,Dindori,ST,Q5278011
+2008,2721,Maharashtra,21,Nashik,GEN,Q6966848
+2008,2722,Maharashtra,22,Palghar,ST,Q7127479
+2008,2723,Maharashtra,23,Bhiwandi,GEN,Q4901857
+2008,2724,Maharashtra,24,Kalyan,GEN,Q3763943
+2008,2725,Maharashtra,25,Thane,GEN,Q7710231
+2008,2726,Maharashtra,26,Mumbai North,GEN,Q6935304
+2008,2727,Maharashtra,27,Mumbai North West,GEN,Q6935311
+2008,2728,Maharashtra,28,Mumbai North East,GEN,Q6935309
+2008,2729,Maharashtra,29,Mumbai North Central,GEN,Q6935308
+2008,2730,Maharashtra,30,Mumbai South Central,GEN,Q12446954
+2008,2731,Maharashtra,31,Mumbai South,GEN,Q12446954
+2008,2732,Maharashtra,32,Raigad,GEN,Q7283812
+2008,2733,Maharashtra,33,Maval,GEN,Q6794117
+2008,2734,Maharashtra,34,Pune,GEN,Q7260097
+2008,2735,Maharashtra,35,Baramati,GEN,Q3764398
+2008,2736,Maharashtra,36,Shirur,GEN,Q7499000
+2008,2737,Maharashtra,37,Ahmednagar,GEN,Q2738103
+2008,2738,Maharashtra,38,Shirdi,SC,Q3763762
+2008,2739,Maharashtra,39,Beed,GEN,Q4879723
+2008,2740,Maharashtra,40,Osmanabad,GEN,Q2738086
+2008,2741,Maharashtra,41,Latur,SC,Q3764461
+2008,2742,Maharashtra,42,Solapur,SC,Q3764439
+2008,2743,Maharashtra,43,Madha,GEN,Q6727220
+2008,2744,Maharashtra,44,Sangli,GEN,Q7418045
+2008,2745,Maharashtra,45,Satara,GEN,Q3763891
+2008,2746,Maharashtra,46,Ratnagiri-Sindhudurg,GEN,Q12448769
+2008,2747,Maharashtra,47,Kolhapur,GEN,Q13512172
+2008,2748,Maharashtra,48,Hatkanangle,GEN,Q12460207
+2008,1401,Manipur,1,Inner Manipur,GEN,Q6035471
+2008,1402,Manipur,2,Outer Manipur,ST,Q7111989
+2008,1701,Meghalaya,1,Shillong,ST,Q7496680
+2008,1702,Meghalaya,2,Tura,ST,Q7853631
+2008,1501,Mizoram,1,Mizoram,ST,Q1659299
+2008,1301,Nagaland,1,Nagaland,GEN,Q1659313
+2008,2101,Odisha,1,Bargarh,GEN,Q4860546
+2008,2102,Odisha,2,Sundargarh,ST,Q7639274
+2008,2103,Odisha,3,Sambalpur,GEN,Q7255845
+2008,2104,Odisha,4,Keonjhar,ST,Q11059079
+2008,2105,Odisha,5,Mayurbhanj,ST,Q6798125
+2008,2106,Odisha,6,Balasore,GEN,Q4850118
+2008,2107,Odisha,7,Bhadrak,SC,Q4900550
+2008,2108,Odisha,8,Jajpur,SC,Q6124378
+2008,2109,Odisha,9,Dhenkanal,GEN,Q5269512
+2008,2110,Odisha,10,Bolangir,GEN,Q4938935
+2008,2111,Odisha,11,Kalahandi,GEN,Q6350138
+2008,2112,Odisha,12,Nabarangpur,ST,Q6956755
+2008,2113,Odisha,13,Kandhamal,GEN,Q11679513
+2008,2114,Odisha,14,Cuttack,GEN,Q5196922
+2008,2115,Odisha,15,Kendrapara,GEN,Q6389017
+2008,2116,Odisha,16,Jagatsinghpur,SC,Q6122268
+2008,2117,Odisha,17,Puri,GEN,Q6528588
+2008,2118,Odisha,18,Bhubaneswar,GEN,Q4902092
+2008,2119,Odisha,19,Aska,GEN,Q4807113
+2008,2120,Odisha,20,Berhampur,GEN,Q7255284
+2008,2121,Odisha,21,Koraput,ST,Q6431426
+2008,3401,Puducherry,1,Puducherry,GEN,Q3532557
+2008,301,Punjab,1,Gurdaspur,GEN,Q5619909
+2008,302,Punjab,2,Amritsar,GEN,Q4748702
+2008,303,Punjab,3,Khadoor Sahib,GEN,Q6398926
+2008,304,Punjab,4,Jalandhar,SC,Q6126633
+2008,305,Punjab,5,Hoshiarpur,SC,Q5908015
+2008,306,Punjab,6,Anandpur Sahib,GEN,Q4751375
+2008,307,Punjab,7,Ludhiana,GEN,Q6698772
+2008,308,Punjab,8,Fatehgarh Sahib,SC,Q5437417
+2008,309,Punjab,9,Faridkot,SC,Q5435297
+2008,310,Punjab,10,Firozepur,GEN,Q5452175
+2008,311,Punjab,11,Bathinda,GEN,Q4869032
+2008,312,Punjab,12,Sangrur,GEN,Q7418135
+2008,313,Punjab,13,Patiala,GEN,Q7144911
+2008,801,Rajasthan,1,Ganganagar,SC,Q5521052
+2008,802,Rajasthan,2,Bikaner,SC,Q4907311
+2008,803,Rajasthan,3,Churu,GEN,Q5118333
+2008,804,Rajasthan,4,Jhunjhunu,GEN,Q6191216
+2008,805,Rajasthan,5,Sikar,GEN,Q7513596
+2008,806,Rajasthan,6,Jaipur Rural,GEN,Q6124137
+2008,807,Rajasthan,7,Jaipur,GEN,Q6124117
+2008,808,Rajasthan,8,Alwar,GEN,Q4738368
+2008,809,Rajasthan,9,Bharatpur,SC,Q4901252
+2008,810,Rajasthan,10,Karauli-Dholpur,SC,Q6368815
+2008,811,Rajasthan,11,Dausa,ST,Q5228102
+2008,812,Rajasthan,12,Tonk-Sawai Madhopur,GEN,Q7821522
+2008,813,Rajasthan,13,Ajmer,GEN,Q4699904
+2008,814,Rajasthan,14,Nagaur,GEN,Q6958697
+2008,815,Rajasthan,15,Pali,GEN,Q7127504
+2008,816,Rajasthan,16,Jodhpur,GEN,Q6207835
+2008,817,Rajasthan,17,Barmer,GEN,Q4861268
+2008,818,Rajasthan,18,Jalore,GEN,Q6126953
+2008,819,Rajasthan,19,Udaipur,ST,Q7876885
+2008,820,Rajasthan,20,Banswara,ST,Q4857164
+2008,821,Rajasthan,21,Chittorgarh,GEN,Q5102518
+2008,822,Rajasthan,22,Rajsamand,GEN,Q7286417
+2008,823,Rajasthan,23,Bhilwara,GEN,Q4901736
+2008,824,Rajasthan,24,Kota,GEN,Q6433781
+2008,825,Rajasthan,25,Jhalawar-Baran,GEN,Q6190793
+2008,1101,Sikkim,1,Sikkim,GEN,Q1659321
+2008,3301,Tamil Nadu,1,Thiruvallur,SC,Q7785493
+2008,3302,Tamil Nadu,2,Chennai North,GEN,Q3532545
+2008,3303,Tamil Nadu,3,Chennai South,GEN,Q3532431
+2008,3304,Tamil Nadu,4,Chennai Central,GEN,Q3532474
+2008,3305,Tamil Nadu,5,Sriperumbudur,GEN,Q3534197
+2008,3306,Tamil Nadu,6,Kancheepuram,SC,Q12418931
+2008,3307,Tamil Nadu,7,Arakkonam,GEN,Q3534088
+2008,3308,Tamil Nadu,8,Vellore,GEN,Q3534098
+2008,3309,Tamil Nadu,9,Krishnagiri,GEN,Q3534043
+2008,3310,Tamil Nadu,10,Dharmapuri,GEN,Q3532436
+2008,3311,Tamil Nadu,11,Tiruvannamalai,GEN,Q7809457
+2008,3312,Tamil Nadu,12,Arani,GEN,Q3533589
+2008,3313,Tamil Nadu,13,Viluppuram,SC,Q3532551
+2008,3314,Tamil Nadu,14,Kallakurichi,GEN,Q6353510
+2008,3315,Tamil Nadu,15,Salem,GEN,Q3532569
+2008,3316,Tamil Nadu,16,Namakkal,GEN,Q6961238
+2008,3317,Tamil Nadu,17,Erode,GEN,Q5395251
+2008,3318,Tamil Nadu,18,Tiruppur,GEN,Q7809406
+2008,3319,Tamil Nadu,19,Nilgiris,SC,Q3534177
+2008,3320,Tamil Nadu,20,Coimbatore,GEN,Q3534118
+2008,3321,Tamil Nadu,21,Pollachi,GEN,Q3534217
+2008,3322,Tamil Nadu,22,Dindigul,GEN,Q3532565
+2008,3323,Tamil Nadu,23,Karur,GEN,Q3532480
+2008,3324,Tamil Nadu,24,Tiruchirappalli,GEN,Q3532420
+2008,3325,Tamil Nadu,25,Perambalur,GEN,Q3534214
+2008,3326,Tamil Nadu,26,Cuddalore,GEN,Q3534221
+2008,3327,Tamil Nadu,27,Chidambaram,SC,Q3533974
+2008,3328,Tamil Nadu,28,Mayiladuturai,GEN,Q3534106
+2008,3329,Tamil Nadu,29,Nagapattinam,SC,Q3533967
+2008,3330,Tamil Nadu,30,Thanjavur,GEN,Q3534230
+2008,3331,Tamil Nadu,31,Sivaganga,GEN,Q3534136
+2008,3332,Tamil Nadu,32,Madurai,GEN,Q3534013
+2008,3333,Tamil Nadu,33,Theni,GEN,Q7781368
+2008,3334,Tamil Nadu,34,Virudhunagar,GEN,Q3534127
+2008,3335,Tamil Nadu,35,Ramanathapuram,GEN,Q3532492
+2008,3336,Tamil Nadu,36,Thoothukudi,GEN,Q3534206
+2008,3337,Tamil Nadu,37,Tenkasi,SC,Q3532578
+2008,3338,Tamil Nadu,38,Tirunelveli,GEN,Q3533981
+2008,3339,Tamil Nadu,39,Kanyakumari,GEN,Q12418045
+2008,2801,Telangana,1,Adilabad,ST,Q3630014
+2008,2802,Telangana,2,Peddapalli,SC,Q3764496
+2008,2803,Telangana,3,Karimnagar,GEN,Q3764353
+2008,2804,Telangana,4,Nizamabad,GEN,Q3764335
+2008,2805,Telangana,5,Zahirabad,GEN,Q8064692
+2008,2806,Telangana,6,Medak,GEN,Q3764036
+2008,2807,Telangana,7,Malkajgiri,GEN,Q6743862
+2008,2808,Telangana,8,Secunderabad,GEN,Q3764327
+2008,2809,Telangana,9,Hyderabad,GEN,Q3764307
+2008,2810,Telangana,10,Chevella,GEN,Q5094314
+2008,2811,Telangana,11,Mahabubnagar,GEN,Q3630208
+2008,2812,Telangana,12,Nagarkurnool,SC,Q3630009
+2008,2813,Telangana,13,Nalgonda,GEN,Q3763969
+2008,2814,Telangana,14,Bhuvanagiri,GEN,Q4901952
+2008,2815,Telangana,15,Warangal,SC,Q3763938
+2008,2816,Telangana,16,Mahabubabad,ST,Q6732720
+2008,2817,Telangana,17,Khammam,GEN,Q3764091
+2008,1601,Tripura,1,Tripura West,GEN,Q7843879
+2008,1602,Tripura,2,Tripura East,ST,Q7843852
+2008,901,Uttar Pradesh,1,Saharanpur,GEN,Q7399517
+2008,902,Uttar Pradesh,2,Kairana,GEN,Q12420818
+2008,903,Uttar Pradesh,3,Muzaffarnagar,GEN,Q3630669
+2008,904,Uttar Pradesh,4,Bijnor,GEN,Q3633391
+2008,905,Uttar Pradesh,5,Nagina,SC,Q6958833
+2008,906,Uttar Pradesh,6,Moradabad,GEN,Q3635773
+2008,907,Uttar Pradesh,7,Rampur,GEN,Q7290061
+2008,908,Uttar Pradesh,8,Sambhal,GEN,Q7409031
+2008,909,Uttar Pradesh,9,Amroha,GEN,Q3633418
+2008,910,Uttar Pradesh,10,Meerut,GEN,Q12447565
+2008,911,Uttar Pradesh,11,Baghpat,GEN,Q3633352
+2008,912,Uttar Pradesh,12,Ghaziabad,GEN,Q5556091
+2008,913,Uttar Pradesh,13,Gautam Buddha Nagar,GEN,Q5527870
+2008,914,Uttar Pradesh,14,Bulandshahr,SC,Q3634190
+2008,915,Uttar Pradesh,15,Aligarh,GEN,Q371869
+2008,916,Uttar Pradesh,16,Hathras,SC,Q5681557
+2008,917,Uttar Pradesh,17,Mathura,GEN,Q3634234
+2008,918,Uttar Pradesh,18,Agra,SC,Q4693670
+2008,919,Uttar Pradesh,19,Fatehpur Sikri,GEN,Q5437430
+2008,920,Uttar Pradesh,20,Firozabad,GEN,Q5452174
+2008,921,Uttar Pradesh,21,Mainpuri,GEN,Q6736725
+2008,922,Uttar Pradesh,22,Etah,GEN,Q3634262
+2008,923,Uttar Pradesh,23,Badaun,GEN,Q4840644
+2008,924,Uttar Pradesh,24,Aonla,GEN,Q4778703
+2008,925,Uttar Pradesh,25,Bareilly,GEN,Q4860392
+2008,926,Uttar Pradesh,26,Pilibhit,GEN,Q7193997
+2008,927,Uttar Pradesh,27,Shahjahanpur,SC,Q7461799
+2008,928,Uttar Pradesh,28,Kheri,GEN,Q13512175
+2008,929,Uttar Pradesh,29,Dhaurahra,GEN,Q12434696
+2008,930,Uttar Pradesh,30,Sitapur,GEN,Q3630783
+2008,931,Uttar Pradesh,31,Hardoi,SC,Q5656282
+2008,932,Uttar Pradesh,32,Misrikh,SC,Q6875956
+2008,933,Uttar Pradesh,33,Unnao,GEN,Q7897148
+2008,934,Uttar Pradesh,34,Mohanlalganj,SC,Q3823603
+2008,935,Uttar Pradesh,35,Lucknow,GEN,Q6697765
+2008,936,Uttar Pradesh,36,Rae Bareli,GEN,Q7281907
+2008,937,Uttar Pradesh,37,Amethi,GEN,Q4745924
+2008,938,Uttar Pradesh,38,Sultanpur,GEN,Q7636812
+2008,939,Uttar Pradesh,39,Pratapgarh,GEN,Q7238619
+2008,940,Uttar Pradesh,40,Farrukhabad,GEN,Q5436365
+2008,941,Uttar Pradesh,41,Etawah,SC,Q5402455
+2008,942,Uttar Pradesh,42,Kannauj,GEN,Q12418036
+2008,943,Uttar Pradesh,43,Kanpur,GEN,Q11032972
+2008,944,Uttar Pradesh,44,Akbarpur,GEN,Q3633316
+2008,945,Uttar Pradesh,45,Jalaun,SC,Q6126683
+2008,946,Uttar Pradesh,46,Jhansi,GEN,Q3634171
+2008,947,Uttar Pradesh,47,Hamirpur,GEN,Q5645332
+2008,948,Uttar Pradesh,48,Banda,GEN,Q1780136
+2008,949,Uttar Pradesh,49,Fatehpur,GEN,Q5437428
+2008,950,Uttar Pradesh,50,Kaushambi,SC,Q6378946
+2008,951,Uttar Pradesh,51,Phulpur,GEN,Q7188338
+2008,952,Uttar Pradesh,52,Allahabad,GEN,Q4730342
+2008,953,Uttar Pradesh,53,Barabanki,SC,Q3633461
+2008,954,Uttar Pradesh,54,Faizabad,GEN,Q5431351
+2008,955,Uttar Pradesh,55,Ambedkar Nagar,GEN,Q4741186
+2008,956,Uttar Pradesh,56,Bahraich,SC,Q4842725
+2008,957,Uttar Pradesh,57,Kaiserganj,GEN,Q3634204
+2008,958,Uttar Pradesh,58,Shrawasti,GEN,Q7503442
+2008,959,Uttar Pradesh,59,Gonda,GEN,Q12424329
+2008,960,Uttar Pradesh,60,Domariyaganj,GEN,Q5289934
+2008,961,Uttar Pradesh,61,Basti,GEN,Q4868265
+2008,962,Uttar Pradesh,62,Sant Kabir Nagar,GEN,Q7419095
+2008,963,Uttar Pradesh,63,Maharajganj,GEN,Q6733274
+2008,964,Uttar Pradesh,64,Gorakhpur,GEN,Q5584396
+2008,965,Uttar Pradesh,65,Kushi Nagar,GEN,Q12420304
+2008,966,Uttar Pradesh,66,Deoria,GEN,Q3634176
+2008,967,Uttar Pradesh,67,Bansgaon,SC,Q4857123
+2008,968,Uttar Pradesh,68,Lalganj,SC,Q6480280
+2008,969,Uttar Pradesh,69,Azamgarh,GEN,Q16193457
+2008,970,Uttar Pradesh,70,Ghosi,GEN,Q5557002
+2008,971,Uttar Pradesh,71,Salempur,GEN,Q11031937
+2008,972,Uttar Pradesh,72,Ballia,GEN,Q4851665
+2008,973,Uttar Pradesh,73,Jaunpur,GEN,Q6164852
+2008,974,Uttar Pradesh,74,Machhlishahr,SC,Q6723526
+2008,975,Uttar Pradesh,75,Ghazipur,GEN,Q5556103
+2008,976,Uttar Pradesh,76,Chandauli,GEN,Q5070983
+2008,977,Uttar Pradesh,77,Varanasi,GEN,Q3630705
+2008,978,Uttar Pradesh,78,Bhadohi,GEN,Q4900529
+2008,979,Uttar Pradesh,79,Mirzapur,GEN,Q6874958
+2008,980,Uttar Pradesh,80,Robertsganj,SC,Q7352073
+2008,501,Uttarakhand,1,Tehri Garhwal,GEN,Q7694914
+2008,502,Uttarakhand,2,Garhwal,GEN,Q3632618
+2008,503,Uttarakhand,3,Almora,SC,Q3632592
+2008,504,Uttarakhand,4,Nainital-Udhamsingh Nagar,GEN,Q6959714
+2008,505,Uttarakhand,5,Haridwar,GEN,Q5657364
+2008,1901,West Bengal,1,Cooch Behar,SC,Q3351420
+2008,1902,West Bengal,2,Alipurduars,ST,Q4726846
+2008,1903,West Bengal,3,Jalpaiguri,SC,Q3348198
+2008,1904,West Bengal,4,Darjeeling,GEN,Q5223069
+2008,1905,West Bengal,5,Raiganj,GEN,Q12449852
+2008,1906,West Bengal,6,Balurghat,GEN,Q4853085
+2008,1907,West Bengal,7,Maldaha Uttar,GEN,Q6742776
+2008,1908,West Bengal,8,Maldaha Dakshin,GEN,Q6742775
+2008,1909,West Bengal,9,Jangipur,GEN,Q6154054
+2008,1910,West Bengal,10,Baharampur,GEN,Q4842446
+2008,1911,West Bengal,11,Murshidabad,GEN,Q6939683
+2008,1912,West Bengal,12,Krishnanagar,GEN,Q6437565
+2008,1913,West Bengal,13,Ranaghat,SC,Q7290693
+2008,1914,West Bengal,14,Bangaon,SC,Q4855093
+2008,1915,West Bengal,15,Barrackpore,GEN,Q4863171
+2008,1916,West Bengal,16,Dum Dum,GEN,Q5313570
+2008,1917,West Bengal,17,Barasat,GEN,Q4858448
+2008,1918,West Bengal,18,Basirhat,GEN,Q4867561
+2008,1919,West Bengal,19,Jaynagar,SC,Q6167862
+2008,1920,West Bengal,20,Mathurapur,SC,Q6787367
+2008,1921,West Bengal,21,Diamond Harbour,GEN,Q5270807
+2008,1922,West Bengal,22,Jadavpur,GEN,Q12428678
+2008,1923,West Bengal,23,Kolkata Dakshin,GEN,Q3348171
+2008,1924,West Bengal,24,Kolkata Uttar,GEN,Q6427315
+2008,1925,West Bengal,25,Howrah,GEN,Q3348243
+2008,1926,West Bengal,26,Uluberia,GEN,Q3348210
+2008,1927,West Bengal,27,Sreerampur,GEN,Q7585738
+2008,1928,West Bengal,28,Hooghly,GEN,Q12460669
+2008,1929,West Bengal,29,Arambagh,SC,Q4783993
+2008,1930,West Bengal,30,Tamluk,GEN,Q3351485
+2008,1931,West Bengal,31,Kanthi,GEN,Q3351410
+2008,1932,West Bengal,32,Ghatal,GEN,Q5555886
+2008,1933,West Bengal,33,Jhargram,ST,Q6190927
+2008,1934,West Bengal,34,Medinipur,GEN,Q6806969
+2008,1935,West Bengal,35,Purulia,GEN,Q7261625
+2008,1936,West Bengal,36,Bankura,GEN,Q4856799
+2008,1937,West Bengal,37,Bishnupur,SC,Q4917381
+2008,1938,West Bengal,38,Bardhaman Purba,SC,Q4860138
+2008,1939,West Bengal,39,Bardhaman-Durgapur,GEN,Q4860137
+2008,1940,West Bengal,40,Asansol,GEN,Q4803541
+2008,1941,West Bengal,41,Bolpur,SC,Q4940018
+2008,1942,West Bengal,42,Birbhum,GEN,Q4915625
+2023,assam-2023-kokrajhar,Assam,,Kokrajhar,,
+2023,assam-2023-dhubri,Assam,,Dhubri,,
+2023,assam-2023-barpeta,Assam,,Barpeta,,
+2023,assam-2023-darrang-udalguri,Assam,,Darrang-Udalguri,,
+2023,assam-2023-guwahati,Assam,,Guwahati,,
+2023,assam-2023-diphu,Assam,,Diphu,,
+2023,assam-2023-karimganj,Assam,,Karimganj,,
+2023,assam-2023-silchar,Assam,,Silchar,,
+2023,assam-2023-nagaon,Assam,,Nagaon,,
+2023,assam-2023-kaziranga,Assam,,Kaziranga,,
+2023,assam-2023-sonitpur,Assam,,Sonitpur,,
+2023,assam-2023-lakhimpur,Assam,,Lakhimpur,,
+2023,assam-2023-dibrugarh,Assam,,Dibrugarh,,
+2023,assam-2023-jorhat,Assam,,Jorhat,,
+2023,jammu-kashmir-2023-baramulla,Jammu & Kashmir,,Baramulla,,
+2023,jammu-kashmir-2023-srinagar,Jammu & Kashmir,,Srinagar,,
+2023,jammu-kashmir-2023-anantnag-rajouri,Jammu & Kashmir,,Anantnag-Rajouri,,
+2023,jammu-kashmir-2023-udhampur,Jammu & Kashmir,,Udhampur,,
+2023,jammu-kashmir-2023-jammu,Jammu & Kashmir,,Jammu,,

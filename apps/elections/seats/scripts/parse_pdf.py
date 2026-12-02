@@ -31,7 +31,7 @@ STATES = [
     "GUJARAT", "HARYANA", "HIMACHAL PRADESH", "JAMMU & KASHMIR", "JAMMU AND KASHMIR", "KARNATAKA", "KERALA",
     "MADHYA PRADESH", "MAHARASHTRA", "MANIPUR", "MEGHALAYA", "MIZORAM", "NAGALAND", "ORISSA", "ODISHA",
     "PUNJAB", "RAJASTHAN", "SIKKIM", "TAMIL NADU", "TRIPURA", "UTTAR PRADESH", "WEST BENGAL",
-    "CHHATTISGARH", "JHARKHAND", "UTTARANCHAL", "UTTARAKHAND",
+    "CHHATTISGARH", "CHATTISGARH", "JHARKHAND", "UTTARANCHAL", "UTTARAKHAND",
     "ANDAMAN & NICOBAR ISLANDS", "ANDAMAN AND NICOBAR ISLANDS", "ANDAMAN & NICOBAR ISLAND", "CHANDIGARH",
     "DADRA & NAGAR HAVELI", "DADRA AND NAGAR HAVELI", "DAMAN & DIU", "DAMAN AND DIU", "DELHI", "NCT OF DELHI",
     "NATIONAL CAPITAL TERRITORY OF DELHI", "LAKSHADWEEP", "LAKSHADWEEP ISLANDS", "PONDICHERRY", "PUDUCHERRY",
@@ -39,7 +39,9 @@ STATES = [
 ]
 STATE_SET = {s.upper() for s in STATES}
 
-CONST_RE = re.compile(r"^CONSTITUENCY\s*:\s*(\d+)\s*\.?\s*(.+?)\s*(?:\(\s*TOTAL ELECTORS\s*(\d+)?\s*\)?)?\s*$", re.I)
+# "Constituency : 8 . RAJAHMUNDRY", "CONSTITUENCY : 1 . Adilabad ( Total Electors 1131211 )",
+# and 1998/1999's "Constituency 16 BAPATLA" (no colon, no dot).
+CONST_RE = re.compile(r"^CONSTITUENCY\s*:?\s*(\d+)\s*\.?\s*(.+?)\s*(?:\(\s*TOTAL ELECTORS\s*(\d+)?\s*\)?)?\s*$", re.I)
 RESERVED_RE = re.compile(r"\((SC|ST|GEN)\)\s*$", re.I)
 ELECTORS_RE = re.compile(r"ELECTORS\s*:\s*(\d+).*?VOTERS\s*:\s*(\d+)(?:.*?VALID VOTES\s*:\s*(\d+))?", re.I)
 SERIAL_RE = re.compile(r"^(\d+)\s*\.?$")
@@ -80,6 +82,8 @@ def header_columns(rows: list[Row]) -> dict | None:
                 cols["sex"] = w["x0"]
             elif t == "PARTY" and "party" not in cols:
                 cols["party"] = w["x0"]
+            elif t == "SYMBOL" and "symbol" not in cols:  # 2014: party symbol column after the party
+                cols["symbol"] = w["x0"]
     return cols if {"sex", "party"} <= cols.keys() else None
 
 
@@ -106,14 +110,21 @@ def parse_candidate(r: Row, cols: dict) -> dict | None:
     rest = [w for w in ws[i:] if w["x0"] >= sex_x - 6]
     sex = next((w["text"] for w in rest if w["x0"] < sex_x + 24 and w["text"].upper() in SEX), None)
     # Party names can start a little left of the PARTY header (2004: 374 vs 383).
-    party_words = [w["text"] for w in rest if party_x - 16 <= w["x0"] and not INT_RE.match(w["text"].replace(",", ""))
-                   and not w["text"].endswith("%") and not re.match(r"^\d+\.\d+$", w["text"])]
+    sym_x = cols.get("symbol", 1e9)
+    # Unopposed winners are printed with 0 votes and a spreadsheet error after the party
+    # ("INC #Num!"); drop such "#..." tokens.
+    party_words = [w["text"] for w in rest if party_x - 16 <= w["x0"] < sym_x - 4 and not INT_RE.match(w["text"].replace(",", ""))
+                   and not w["text"].endswith("%") and not re.match(r"^\d+\.\d+$", w["text"]) and not w["text"].startswith("#")]
     ints = [int(w["text"].replace(",", "")) for w in rest if w["x0"] > party_x + 20 and INT_RE.match(w["text"].replace(",", ""))]
     if not name or not party_words or not ints:
         return None
     # votes: the TOTAL column where there is one (2004+: general, postal, total), else the only count.
     votes = ints[-1] if len(ints) >= 3 else ints[0] if len(ints) == 1 else max(ints)
-    return {"cand_no": int(first), "name": " ".join(name), "sex": sex, "party": " ".join(party_words), "votes": votes}
+    # 2014: the party's election symbol, printed between the party and the vote columns
+    symbol = " ".join(w["text"] for w in rest if sym_x - 4 <= w["x0"] and not INT_RE.match(w["text"].replace(",", ""))
+                      and not re.match(r"^\d+\.\d+$", w["text"]))
+    return {"cand_no": int(first), "name": " ".join(name), "sex": sex, "party": " ".join(party_words), "votes": votes,
+            "symbol": symbol}
 
 
 def parse_pdf(path: Path, year: str, pages: range | None = None, every_page: bool = False) -> tuple[list[dict], list[dict], list[str]]:
@@ -139,6 +150,12 @@ def parse_pdf(path: Path, year: str, pages: range | None = None, every_page: boo
             pending_electors = None  # 2009 prints "( Total Electors N )"'s number just above its row
             for r in rows:
                 t = r.text
+                # A state name can share a printed line with the first constituency
+                # (2009: "West Bengal CONSTITUENCY : 1 . Cooch behar ..."): take it, then go on.
+                lead = re.match(r"^(.+?)\s+(CONSTITUENCY\s*:.*)$", t, re.I)
+                if lead and state_of(lead.group(1)):
+                    state = state_of(lead.group(1))
+                    t = lead.group(2)
                 me = re.fullmatch(r"(\d{4,})\s*\)", t)
                 if me:
                     pending_electors = int(me.group(1))
@@ -171,6 +188,9 @@ def parse_pdf(path: Path, year: str, pages: range | None = None, every_page: boo
                         pc["valid_votes"] = max(nums)
                     continue
                 c = parse_candidate(r, cols)
+                if c and pc and ("NOTA" in (c["name"].upper(), c["party"].upper()) or c["name"].upper().startswith("NONE OF THE ABOVE")):
+                    pc["nota"] = c["votes"]  # 2014+: "None of the above" is not a candidate
+                    continue
                 if c and pc:
                     cands.append({"year": year, "state": pc["state"], "pc_no": pc["pc_no"], "pc_name": pc["pc_name"],
                                   "reserved": pc["reserved"], **c})
