@@ -307,7 +307,8 @@ function growth() {
   });
 
   // distributions
-  const de = $("dists"), dW = de.clientWidth, dH = 4 * 34 + 40;
+  // Never narrower than the labels plus a plot (a redraw mid-resize can measure ~0).
+  const de = $("dists"), dW = Math.max(de.clientWidth, 280), dH = 4 * 34 + 40;
   const rows = ["2014", "2019"].flatMap((t) => [["aligned", t], ["not_aligned", t]]);
   const vals = rows.flatMap(([a, t]) => T[t].dist[a]);
   const dx = d3.scaleLinear().domain([Math.min(0, d3.min(vals)), d3.max(vals)]).nice().range([140, dW - 16]);
@@ -323,7 +324,7 @@ function growth() {
   ds.append("text").attr("x", dW - 16).attr("y", dH - 4).attr("text-anchor", "end").attr("class", "val").text("growth over the term, %");
 
   // binned scatter
-  const be = $("binned"), bW = be.clientWidth, bH = 240, bins = T.pooled.binned_margin;
+  const be = $("binned"), bW = Math.max(be.clientWidth, 280), bH = 240, bins = T.pooled.binned_margin;
   const bx = d3.scaleLinear().domain(d3.extent(bins, (b) => b.x)).nice().range([44, bW - 12]);
   const by = d3.scaleLinear().domain(d3.extent(bins, (b) => b.y)).nice().range([bH - 30, 10]);
   const bs = d3.select(be).html("").append("svg").attr("width", bW).attr("height", bH).attr("role", "img").attr("aria-label", "Binned scatter of growth against winning margin.");
