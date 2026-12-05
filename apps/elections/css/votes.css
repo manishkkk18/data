@@ -36,9 +36,9 @@
   --tip-ink: #f7f5ef;
   --tip-dim: #cfcbd8;
 
-  --serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --serif: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --sans: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
   --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s7: 56px; --s8: 64px;
   --radius: 10px;
   --gutter: 16px;
@@ -84,7 +84,8 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--sans); }
+/* One family throughout (Montserrat); tabular figures keep numbers aligned in tables and axes. */
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--sans); font-variant-numeric: tabular-nums; }
 img, svg { display: block; max-width: 100%; }
 a { color: var(--accent-ink); text-underline-offset: 3px; }
 a:hover { color: var(--ink); }
